@@ -123,7 +123,7 @@
     .slider-row input[type="range"] { width: 100%; accent-color: #d9a94e; }
 
     .toast {
-      position: fixed; top: 62px; left: 50%; transform: translate(-50%, -8px); z-index: 35;
+      position: fixed; top: 62px; left: 50%; transform: translate(-50%, -8px); z-index: 100;
       max-width: 90vw; padding: 8px 14px;
       background: linear-gradient(180deg, rgba(48, 32, 20, 0.96), rgba(28, 18, 11, 0.97));
       border: 1px solid var(--brass); border-radius: 4px; font-size: 12px; color: var(--brass-light);
@@ -338,9 +338,18 @@
         <button class="close-btn" data-close="addModal" aria-label="Закрыть">&times;</button>
       </div>
       <form id="addForm">
-        <div class="field"><label for="memeFile">Картинка или GIF (до 2 МБ; сжимается в WebP)</label><input type="file" id="memeFile" accept="image/jpeg,image/png,image/webp,image/gif" /></div>
-        <div class="field"><label for="memeUrl">…или ссылка на изображение</label><input type="url" id="memeUrl" placeholder="https://..." /></div>
-        <div class="field"><label for="memeCaption">Надпись на фреске</label><textarea id="memeCaption" rows="2" maxlength="120" placeholder="Оставь слово будущим зодчим"></textarea></div>
+        <div class="field">
+          <label for="memeFile">Картинка / GIF (до 2 МБ) или MP4-видео (до 1 МБ)</label>
+          <input type="file" id="memeFile" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4" />
+        </div>
+        <div class="field">
+          <label for="memeUrl">…или ссылка на картинку / .mp4</label>
+          <input type="url" id="memeUrl" placeholder="https://..." />
+        </div>
+        <div class="field">
+          <label for="memeCaption">Надпись на фреске</label>
+          <textarea id="memeCaption" rows="2" maxlength="120" placeholder="Оставь слово будущим зодчим"></textarea>
+        </div>
         <div class="field">
           <label for="memeDialect">Диалект (язык)</label>
           <select id="memeDialect">
@@ -349,9 +358,12 @@
             <option value="Брейнрот">Брейнрот</option><option value="Древний">Древний</option>
           </select>
         </div>
-        <div class="field"><label for="memeAuthor">Зодчий</label><input type="text" id="memeAuthor" maxlength="24" placeholder="Каменщик из гавани" /></div>
+        <div class="field">
+          <label for="memeAuthor">Зодчий</label>
+          <input type="text" id="memeAuthor" maxlength="24" placeholder="Каменщик из гавани" />
+        </div>
         <div class="error-msg" id="formError"></div>
-        <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;padding:10px;">Отправить на стройку</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;padding:10px;">Поднять краном в стену</button>
       </form>
     </div>
   </div>
@@ -359,7 +371,10 @@
   <!-- Модалка просмотра -->
   <div class="modal-overlay" id="viewModal">
     <div class="modal">
-      <div class="modal-head"><h2 id="viewTitle">Ярус I</h2><button class="close-btn" data-close="viewModal" aria-label="Закрыть">&times;</button></div>
+      <div class="modal-head">
+        <h2 id="viewTitle">Ярус I</h2>
+        <button class="close-btn" data-close="viewModal" aria-label="Закрыть">&times;</button>
+      </div>
       <div id="viewBody"></div>
       <div class="view-footer">
         <div id="viewMeta"></div>
@@ -379,6 +394,8 @@
       initialStatus: "approved",
       maxFetch: 500
     };
+
+    const MAX_MP4_BYTES = 1024 * 1024;
 
     const ART_ASSETS = {
       sky:        { label: "1. Небо (sky.webp)",         src: "./assets/sky.webp",        cutout: false, feather: null },
@@ -424,6 +441,10 @@
       assetStore[key] = { img: null, source: null, ready: false, crop: null, hasWhiteBg: false, previewName: null };
       loadAssetUrl(key, ART_ASSETS[key].src, null);
     }
+
+    let userMovedCam = false;
+    let brickModalOpenedFromParam = false;
+    const pendingBrickParam = new URLSearchParams(location.search).get("brick");
 
     function detectTrimCrop(img, shouldTrim) {
       const full = { x: 0, y: 0, w: img.width, h: img.height, hasWhiteBg: false };
@@ -522,7 +543,10 @@
           : null;
         slot.ready = true;
         renderLayerList();
-        if ((key === "tier" || key === "summit") && !pendingBrickParam) fitWholeTower(false);
+        if ((key === "tier" || key === "summit") && !userMovedCam) {
+          if (pendingBrickParam && memes.length) focusBrick(pendingBrickParam, !brickModalOpenedFromParam);
+          else fitWholeTower(false);
+        }
         if (res.hasWhiteBg) showToast(`⚠️ У ${key} белый фон — нужен прозрачный PNG/WebP!`);
       };
       img.onerror = () => {
@@ -590,9 +614,13 @@
     const ctx = canvas.getContext("2d");
     let viewW = window.innerWidth, viewH = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    let memes = [], likedIds = loadLikedIds(), imgCache = new Map();
+    let memes = [], likedIds = loadLikedIds();
+    const imgCache = new Map();
+    const videoCache = new Map();
+    let activeVideosCount = 0;
+    const MAX_ACTIVE_VIDEOS = 4;
+
     let archHits = [], hoveredArch = null, activeMemeId = null, recentDrop = null, highlightedBrick = null, liveMode = false;
-    const pendingBrickParam = new URLSearchParams(location.search).get("brick");
 
     const cam = { x: 0, y: -220, zoom: 0.72 };
     let targetCam = null;
@@ -690,6 +718,14 @@
       return true;
     }
 
+    function isVideoUrl(url) {
+      return !!url && /\.(mp4|webm|mov)(\?.*)?$/i.test(url);
+    }
+
+    function isModalOpen() {
+      return document.querySelector(".modal-overlay.open") !== null;
+    }
+
     function syncLikeButton(m) {
       const btn = document.getElementById("likeBtn");
       const body = document.getElementById("viewBody");
@@ -713,7 +749,12 @@
         zoom: clamp(Math.min(viewW / 440, viewH / 440, 1.5), 0.9, 1.7)
       };
       highlightedBrick = { id: memes[idx].id, until: time + 5.0 };
-      if (shouldOpenModal) setTimeout(() => openViewModal(memes[idx].id), 580);
+      if (shouldOpenModal && !brickModalOpenedFromParam) {
+        brickModalOpenedFromParam = true;
+        setTimeout(() => {
+          if (!userMovedCam && !isModalOpen()) openViewModal(memes[idx].id);
+        }, 580);
+      }
       return true;
     }
 
@@ -790,7 +831,10 @@
     }
 
     function tierWidth(f) { return 395 + 225 * Math.exp(-(f - 1) * 0.22); }
-    function getTotalTiers() { return Math.max(1, Math.ceil(memes.length / PER_TIER)); }
+
+    function getTotalTiers() {
+      return Math.floor(memes.length / PER_TIER) + 1;
+    }
 
     function getTierStep(f) {
       if (hasArt("tier")) {
@@ -887,6 +931,22 @@
       img.src = url;
       imgCache.set(url, img);
       return img;
+    }
+
+    function getVideo(url) {
+      if (!url) return null;
+      if (videoCache.has(url)) return videoCache.get(url);
+      const v = document.createElement("video");
+      v.muted = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.preload = "auto";
+      v._wantPlay = false;
+      v.addEventListener("loadeddata", () => { v._ready = true; });
+      v.addEventListener("error", () => { v._error = true; });
+      v.src = url;
+      videoCache.set(url, v);
+      return v;
     }
 
     function screenToWorld(sx, sy) {
@@ -1166,17 +1226,50 @@
         ctx.fillText("+", acx, y + h * 0.58);
       } else {
         ctx.save(); ctx.clip();
-        const loadedImg = meme.image_url ? getImage(meme.image_url) : null;
-        if (loadedImg && loadedImg._ready && !loadedImg._error) {
-          const sc = Math.max(w / loadedImg.width, h / loadedImg.height);
-          ctx.drawImage(loadedImg, x + (w - loadedImg.width * sc) / 2, y + (h - loadedImg.height * sc) / 2, loadedImg.width * sc, loadedImg.height * sc);
-          ctx.fillStyle = "rgba(68, 42, 20, 0.08)"; ctx.fillRect(x, y, w, h);
-        } else {
-          const pal = MOTIF_PALETTES[meme.motif || "scroll"] || MOTIF_PALETTES.scroll;
-          const tg = ctx.createLinearGradient(x, y, x, y + h);
-          tg.addColorStop(0, pal[0]); tg.addColorStop(1, pal[1]);
-          ctx.fillStyle = tg; ctx.fillRect(x, y, w, h);
-          drawMiniMotif(acx, y + h * 0.52, Math.min(w, h) * 0.25, meme.motif || "scroll", pal[2]);
+        let isVid = isVideoUrl(meme.image_url);
+        let vidPlaying = false;
+
+        if (isVid) {
+          const vid = getVideo(meme.image_url);
+          if (vid && !vid._error) {
+            const shouldPlay = !isModalOpen() && (cam.zoom >= 0.68 || isHovered) && activeVideosCount < MAX_ACTIVE_VIDEOS;
+            if (shouldPlay) { vid._wantPlay = true; activeVideosCount++; vidPlaying = !vid.paused; }
+            if (vid.readyState >= 2 && vid.videoWidth > 0) {
+              const sc = Math.max(w / vid.videoWidth, h / vid.videoHeight);
+              ctx.drawImage(vid, x + (w - vid.videoWidth * sc) / 2, y + (h - vid.videoHeight * sc) / 2, vid.videoWidth * sc, vid.videoHeight * sc);
+            } else {
+              ctx.fillStyle = "#22160f"; ctx.fillRect(x, y, w, h);
+            }
+          } else {
+            isVid = false;
+          }
+        }
+
+        if (!isVid) {
+          const loadedImg = meme.image_url ? getImage(meme.image_url) : null;
+          if (loadedImg && loadedImg._ready && !loadedImg._error) {
+            const sc = Math.max(w / loadedImg.width, h / loadedImg.height);
+            ctx.drawImage(loadedImg, x + (w - loadedImg.width * sc) / 2, y + (h - loadedImg.height * sc) / 2, loadedImg.width * sc, loadedImg.height * sc);
+            ctx.fillStyle = "rgba(68, 42, 20, 0.08)"; ctx.fillRect(x, y, w, h);
+          } else {
+            const pal = MOTIF_PALETTES[meme.motif || "scroll"] || MOTIF_PALETTES.scroll;
+            const tg = ctx.createLinearGradient(x, y, x, y + h);
+            tg.addColorStop(0, pal[0]); tg.addColorStop(1, pal[1]);
+            ctx.fillStyle = tg; ctx.fillRect(x, y, w, h);
+            drawMiniMotif(acx, y + h * 0.52, Math.min(w, h) * 0.25, meme.motif || "scroll", pal[2]);
+          }
+        }
+
+        if (isVid && !vidPlaying) {
+          ctx.fillStyle = "rgba(22, 14, 8, 0.72)";
+          ctx.beginPath(); ctx.arc(acx, y + h * 0.56, Math.max(6, w * 0.18), 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#f4d78f";
+          const pr = Math.max(3, w * 0.08);
+          ctx.beginPath();
+          ctx.moveTo(acx - pr * 0.55, y + h * 0.56 - pr);
+          ctx.lineTo(acx + pr * 1.15, y + h * 0.56);
+          ctx.lineTo(acx - pr * 0.55, y + h * 0.56 + pr);
+          ctx.closePath(); ctx.fill();
         }
 
         const ao = ctx.createLinearGradient(0, y, 0, y + h * 0.34);
@@ -1365,6 +1458,8 @@
       const visTop = cam.y - (viewH / 2) / cam.zoom - 220;
       const visBot = cam.y + (viewH / 2) / cam.zoom + 220;
       archHits = [];
+      activeVideosCount = 0;
+      for (const v of videoCache.values()) v._wantPlay = false;
 
       ctx.save();
       ctx.translate(viewW / 2, viewH / 2);
@@ -1388,6 +1483,12 @@
       drawForegroundLayer();
 
       ctx.restore();
+
+      for (const v of videoCache.values()) {
+        if (v._error || v.readyState < 2) continue;
+        if (v._wantPlay && v.paused) v.play().catch(() => {});
+        else if (!v._wantPlay && !v.paused) v.pause();
+      }
 
       drawSunMotesScreenSpace();
 
@@ -1478,9 +1579,10 @@
     function updateTooltip(sx, sy) {
       const tip = document.getElementById("tooltip");
       if (!hoveredArch || pointers.size > 0) { tip.classList.remove("show"); return; }
+      const vTag = hoveredArch.meme && isVideoUrl(hoveredArch.meme.image_url) ? " ▶ видео" : "";
       tip.innerHTML = hoveredArch.isEmpty
         ? `<strong>Свободная арка</strong><div class="meta">Ярус ${roman(hoveredArch.floor)} · нажми, чтобы заложить мем</div>`
-        : `<strong>${escapeHtml(hoveredArch.meme.caption || "Без подписи")}</strong><div class="meta">Ярус ${roman(hoveredArch.floor)} · ${escapeHtml(hoveredArch.meme.dialect)} · ${hoveredArch.meme.votes || 0} огн.${likedIds.has(String(hoveredArch.meme.id)) ? " · ✓ вы проголосовали" : ""}</div>`;
+        : `<strong>${escapeHtml(hoveredArch.meme.caption || "Без подписи")}</strong><div class="meta">Ярус ${roman(hoveredArch.floor)} · ${escapeHtml(hoveredArch.meme.dialect)} · ${hoveredArch.meme.votes || 0} огн.${vTag}${likedIds.has(String(hoveredArch.meme.id)) ? " · ✓ вы проголосовали" : ""}</div>`;
       tip.style.left = `${Math.min(viewW - 270, sx + 16)}px`;
       tip.style.top = `${Math.min(viewH - 90, sy + 16)}px`;
       tip.classList.add("show");
@@ -1488,6 +1590,7 @@
 
     canvas.addEventListener("pointerdown", (e) => {
       targetCam = null;
+      userMovedCam = true;
       canvas.setPointerCapture(e.pointerId);
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pointers.size === 1) { dragMoved = 0; lastDrag = { x: e.clientX, y: e.clientY }; canvas.classList.add("dragging"); }
@@ -1540,15 +1643,26 @@
     canvas.addEventListener("wheel", (e) => {
       e.preventDefault();
       targetCam = null;
+      userMovedCam = true;
       const before = screenToWorld(e.clientX, e.clientY);
       cam.zoom = clamp(cam.zoom * (e.deltaY < 0 ? 1.14 : 0.88), 0.3, 4.4);
       cam.x = before.x - (e.clientX - viewW / 2) / cam.zoom;
       cam.y = before.y - (e.clientY - viewH / 2) / cam.zoom;
     }, { passive: false });
 
-    function zoomCenter(factor) { targetCam = { x: cam.x, y: cam.y, zoom: clamp(cam.zoom * factor, 0.3, 4.4) }; }
+    function zoomCenter(factor) { userMovedCam = true; targetCam = { x: cam.x, y: cam.y, zoom: clamp(cam.zoom * factor, 0.3, 4.4) }; }
     function openAddModal() { document.getElementById("formError").textContent = ""; document.getElementById("addModal").classList.add("open"); }
-    function closeModals() { document.querySelectorAll(".modal-overlay").forEach((m) => m.classList.remove("open")); }
+
+    function closeModals() {
+      const mv = document.getElementById("modalVideo");
+      if (mv) {
+        mv.pause();
+        mv.removeAttribute("src");
+        mv.load();
+      }
+      document.querySelectorAll(".modal-overlay").forEach((m) => m.classList.remove("open"));
+    }
+
     function makeUuid() { return (crypto && crypto.randomUUID) ? crypto.randomUUID() : "id-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10); }
 
     function openViewModal(id) {
@@ -1558,10 +1672,21 @@
       activeMemeId = m.id;
       const floor = Math.floor(idx / PER_TIER) + 1;
       document.getElementById("viewTitle").textContent = `Ярус ${roman(floor)} · ${floor * METERS_PER_TIER} м`;
-      document.getElementById("viewBody").innerHTML = m.image_url
-        ? `<img class="frame-img" src="${escapeHtml(m.image_url)}" alt="${escapeHtml(m.caption || "Мем")}" />` + (m.caption ? `<div style="font-size:15px;">${escapeHtml(m.caption)}</div>` : "")
-        : `<div class="frame-tablet">${escapeHtml(m.caption || "Безмолвная фреска")}</div>`;
+
+      const body = document.getElementById("viewBody");
+      const capHtml = m.caption ? `<div style="font-size:15px;">${escapeHtml(m.caption)}</div>` : "";
+      if (isVideoUrl(m.image_url)) {
+        body.innerHTML = `<video id="modalVideo" class="frame-img" src="${escapeHtml(m.image_url)}" controls autoplay loop playsinline></video>` + capHtml;
+        const mv = document.getElementById("modalVideo");
+        if (mv) mv.play().catch(() => { mv.muted = true; mv.play().catch(() => {}); });
+      } else if (m.image_url) {
+        body.innerHTML = `<img class="frame-img" src="${escapeHtml(m.image_url)}" alt="${escapeHtml(m.caption || "Мем")}" />` + capHtml;
+      } else {
+        body.innerHTML = `<div class="frame-tablet">${escapeHtml(m.caption || "Безмолвная фреска")}</div>`;
+      }
+
       document.getElementById("viewMeta").textContent = `Зодчий: ${m.author || "Безымянный"} · ${m.dialect || "Классика"}`;
+      document.getElementById("shareBtn").textContent = "Ссылка";
       syncLikeButton(m);
       document.getElementById("viewModal").classList.add("open");
     }
@@ -1620,17 +1745,31 @@
       const dialect = document.getElementById("memeDialect").value;
       const author = document.getElementById("memeAuthor").value.trim() || "Каменщик из гавани";
       const errEl = document.getElementById("formError"), btn = document.getElementById("submitBtn");
-      if (!file && !url && !caption) { errEl.textContent = "Добавь изображение, ссылку или надпись."; return; }
+
+      if (!file && !url && !caption) { errEl.textContent = "Добавь картинку, видео MP4, ссылку или надпись."; return; }
       if (url && !/^https?:\/\//i.test(url)) { errEl.textContent = "Ссылка должна начинаться с http:// или https://"; return; }
-      btn.disabled = true; btn.classList.add("loading"); btn.textContent = "Отправляем…"; errEl.textContent = "";
+
+      const isMp4File = file && (file.type === "video/mp4" || /\.mp4$/i.test(file.name));
+      if (isMp4File && file.size > MAX_MP4_BYTES) {
+        errEl.textContent = `Видео MP4 должно быть до 1 МБ (твой файл ${(file.size / 1048576).toFixed(2)} МБ).`;
+        return;
+      }
+
+      btn.disabled = true; btn.classList.add("loading"); btn.textContent = "Поднимаем на ярус…"; errEl.textContent = "";
 
       try {
         const motif = Object.keys(MOTIF_PALETTES)[memes.length % Object.keys(MOTIF_PALETTES).length];
         if (liveMode && sb) {
           let imageUrl = url || null;
           if (file) {
-            const { blob, ext, contentType } = await compressToBlob(file, 900, 0.82);
-            if (blob.size > 2 * 1024 * 1024) throw new Error("Файл больше 2 МБ даже после сжатия.");
+            let blob, ext, contentType;
+            if (isMp4File) {
+              blob = file; ext = "mp4"; contentType = "video/mp4";
+            } else {
+              const res = await compressToBlob(file, 900, 0.82);
+              blob = res.blob; ext = res.ext; contentType = res.contentType;
+              if (blob.size > 2 * 1024 * 1024) throw new Error("Файл больше 2 МБ даже после сжатия.");
+            }
             const path = `${makeUuid()}.${ext}`;
             const { error: upErr } = await sb.storage.from(SUPABASE_CONFIG.bucket).upload(path, blob, { contentType, upsert: false });
             if (upErr) throw upErr;
@@ -1663,6 +1802,7 @@
             showToast("Камень заложен в Башню!");
           }
         } else {
+          if (isMp4File) throw new Error("Загрузка MP4 работает только в онлайн-режиме Supabase.");
           let imageUrl = url || null;
           if (file) imageUrl = await compressToDataUrl(file);
           const nm = { id: "loc-" + Date.now(), image_url: imageUrl, motif, caption, author, dialect, votes: 0 };
@@ -1673,16 +1813,19 @@
       } catch (err) {
         errEl.textContent = err.message || "Не удалось заложить камень.";
       } finally {
-        btn.disabled = false; btn.classList.remove("loading"); btn.textContent = "Отправить на стройку";
+        btn.disabled = false; btn.classList.remove("loading"); btn.textContent = "Поднять краном в стену";
       }
     });
 
     document.getElementById("shareBtn").addEventListener("click", async () => {
       if (activeMemeId == null) return;
+      const shareBtn = document.getElementById("shareBtn");
       const shareUrl = `${location.origin}${location.pathname}?brick=${encodeURIComponent(activeMemeId)}`;
       try {
         await navigator.clipboard.writeText(shareUrl);
+        shareBtn.textContent = "✓ Скопировано";
         showToast("Ссылка на арку скопирована!");
+        setTimeout(() => { if (shareBtn) shareBtn.textContent = "Ссылка"; }, 2000);
       } catch (e) {
         prompt("Скопируй ссылку на эту арку:", shareUrl);
       }
@@ -1710,9 +1853,9 @@
     });
 
     document.getElementById("btnAdd").addEventListener("click", openAddModal);
-    document.getElementById("btnFit").addEventListener("click", () => fitWholeTower(false));
-    document.getElementById("btnTop").addEventListener("click", focusSummit);
-    document.getElementById("btnCourt").addEventListener("click", focusCourt);
+    document.getElementById("btnFit").addEventListener("click", () => { userMovedCam = true; fitWholeTower(false); });
+    document.getElementById("btnTop").addEventListener("click", () => { userMovedCam = true; focusSummit(); });
+    document.getElementById("btnCourt").addEventListener("click", () => { userMovedCam = true; focusCourt(); });
     document.getElementById("zoomIn").addEventListener("click", () => zoomCenter(1.25));
     document.getElementById("zoomOut").addEventListener("click", () => zoomCenter(0.8));
     document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeModals));

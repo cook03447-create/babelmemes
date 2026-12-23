@@ -50,7 +50,7 @@
       top: 14px;
       left: 14px;
       z-index: 20;
-      max-width: min(76vw, 455px);
+      max-width: min(86vw, 455px);
       padding: 10px 15px;
       background: linear-gradient(180deg, rgba(44, 30, 20, 0.9), rgba(24, 16, 10, 0.94));
       border: 1.5px solid var(--brass);
@@ -79,12 +79,14 @@
     }
 
     .studio-toggle {
+      display: none;
       position: fixed; top: 14px; right: 14px; z-index: 26;
       font-family: inherit; font-size: 12px; font-weight: 700; padding: 8px 12px;
       color: var(--brass-light); background: rgba(34, 23, 15, 0.9);
       border: 1.5px solid var(--brass); border-radius: 4px; cursor: pointer;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
+    body.studio-mode .studio-toggle { display: block; }
 
     .studio-panel {
       position: fixed; top: 58px; right: 14px; z-index: 25;
@@ -169,9 +171,7 @@
       background: linear-gradient(180deg, #dfba69, #a6742b); color: #211509;
       border-color: #f3d997; padding: 8px 16px; box-shadow: 0 3px 12px rgba(201, 157, 78, 0.35);
     }
-    .btn-primary:hover:not(:disabled) {
-      background: linear-gradient(180deg, #e8c67a, #b58235);
-    }
+    .btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #e8c67a, #b58235); }
 
     .zoom-box {
       position: fixed; right: 14px; bottom: 14px; z-index: 20; display: flex; align-items: center;
@@ -235,12 +235,14 @@
     }
 
     .view-footer {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
       margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(201, 157, 78, 0.28); font-size: 12.5px; color: #d9c39b;
     }
+    .view-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     @media (max-width: 680px) {
-      .cartouche { top: 10px; left: 10px; max-width: calc(100vw - 88px); padding: 7px 10px; }
+      .cartouche { top: 10px; left: 10px; max-width: calc(100vw - 20px); padding: 7px 10px; }
+      body.studio-mode .cartouche { max-width: calc(100vw - 88px); }
       .cartouche h1 { font-size: 13.5px; line-height: 1.15; white-space: normal; }
       .cartouche-top { flex-direction: column; align-items: flex-start; gap: 3px; }
       .cartouche .sub { display: none; }
@@ -255,6 +257,7 @@
       .dock { bottom: 10px; width: calc(100vw - 16px); justify-content: space-between; gap: 4px; padding: 5px; }
       .btn { flex: 1; text-align: center; padding: 9px 4px; font-size: 11.5px; }
       .btn-primary { flex: 1.35; padding: 9px 6px; }
+      .view-actions .btn { flex: 0 1 auto; padding: 8px 12px; }
 
       .zoom-box { bottom: 60px; right: 10px; }
       .zoom-box button { width: 28px; height: 28px; font-size: 15px; }
@@ -348,7 +351,7 @@
         </div>
         <div class="field"><label for="memeAuthor">Зодчий</label><input type="text" id="memeAuthor" maxlength="24" placeholder="Каменщик из гавани" /></div>
         <div class="error-msg" id="formError"></div>
-        <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;padding:10px;">Поднять краном в стену</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;padding:10px;">Отправить на стройку</button>
       </form>
     </div>
   </div>
@@ -358,14 +361,17 @@
     <div class="modal">
       <div class="modal-head"><h2 id="viewTitle">Ярус I</h2><button class="close-btn" data-close="viewModal" aria-label="Закрыть">&times;</button></div>
       <div id="viewBody"></div>
-      <div class="view-footer"><div id="viewMeta"></div><button class="btn btn-primary" id="likeBtn">Огней: 0</button></div>
+      <div class="view-footer">
+        <div id="viewMeta"></div>
+        <div class="view-actions">
+          <button class="btn" id="shareBtn" title="Скопировать ссылку на эту арку">Ссылка</button>
+          <button class="btn btn-primary" id="likeBtn">Огней: 0</button>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. SUPABASE
-    // =========================================================================
     const SUPABASE_CONFIG = {
       url: "https://dpmtipxmxwwphniqcwlh.supabase.co",
       publishableKey: "sb_publishable_2aUHHDMh2CYwXrUkcSlWdA_Zo4rVOEK",
@@ -374,9 +380,6 @@
       maxFetch: 500
     };
 
-    // =========================================================================
-    // 2. МАНИФЕСТ 5 МАСЛЯНЫХ СЛОЁВ
-    // =========================================================================
     const ART_ASSETS = {
       sky:        { label: "1. Небо (sky.webp)",         src: "./assets/sky.webp",        cutout: false, feather: null },
       landscape:  { label: "2. Гавань/долина",           src: "./assets/landscape.webp",  cutout: true,  feather: { left: 0.08, right: 0.08, bottom: 0.09 } },
@@ -385,7 +388,6 @@
       foreground: { label: "5. Нимрод и дуб",            src: "./assets/foreground.webp", cutout: true,  feather: { left: 0.14, right: 0.02, bottom: 0.10 } }
     };
 
-    // Выровненные по крупному плану 5 арок внутри tier.webp
     const TIER_ARCH_SLOTS = [
       { cx: 0.137, top: 0.268, w: 0.056, h: 0.268 },
       { cx: 0.297, top: 0.262, w: 0.072, h: 0.278 },
@@ -417,7 +419,6 @@
       foregroundBottomY: 322
     };
 
-    // --- Загрузка ассетов, автообрезка пустых полей и мягкая растушёвка краёв ---
     const assetStore = {};
     for (const key of Object.keys(ART_ASSETS)) {
       assetStore[key] = { img: null, source: null, ready: false, crop: null, hasWhiteBg: false, previewName: null };
@@ -432,31 +433,39 @@
         const cw = Math.max(1, Math.round(img.width * s));
         const ch = Math.max(1, Math.round(img.height * s));
         const tc = document.createElement("canvas");
-        tc.width = cw; tc.height = ch;
+        tc.width = cw;
+        tc.height = ch;
         const tctx = tc.getContext("2d");
         tctx.drawImage(img, 0, 0, cw, ch);
         const data = tctx.getImageData(0, 0, cw, ch).data;
 
         if (data[3] > 240 && data[0] > 235 && data[1] > 235 && data[2] > 235) {
-          full.hasWhiteBg = true; return full;
+          full.hasWhiteBg = true;
+          return full;
         }
 
         let minX = cw, minY = ch, maxX = -1, maxY = -1;
         for (let y = 0; y < ch; y++) {
           for (let x = 0; x < cw; x++) {
             if (data[(y * cw + x) * 4 + 3] > 24) {
-              if (x < minX) minX = x; if (x > maxX) maxX = x;
-              if (y < minY) minY = y; if (y > maxY) maxY = y;
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
             }
           }
         }
         if (maxX <= minX || maxY <= minY) return full;
         return {
-          x: Math.floor(minX / s), y: Math.floor(minY / s),
-          w: Math.ceil((maxX - minX + 1) / s), h: Math.ceil((maxY - minY + 1) / s),
+          x: Math.floor(minX / s),
+          y: Math.floor(minY / s),
+          w: Math.ceil((maxX - minX + 1) / s),
+          h: Math.ceil((maxY - minY + 1) / s),
           hasWhiteBg: false
         };
-      } catch (e) { return full; }
+      } catch (e) {
+        return full;
+      }
     }
 
     function buildFeatheredSource(img, crop, feather) {
@@ -466,7 +475,8 @@
         const w = Math.max(1, Math.round(crop.w * s));
         const h = Math.max(1, Math.round(crop.h * s));
         const oc = document.createElement("canvas");
-        oc.width = w; oc.height = h;
+        oc.width = w;
+        oc.height = h;
         const octx = oc.getContext("2d");
         octx.drawImage(img, crop.x, crop.y, crop.w, crop.h, 0, 0, w, h);
 
@@ -492,12 +502,15 @@
 
         octx.globalCompositeOperation = "source-over";
         return oc;
-      } catch (e) { return null; }
+      } catch (e) {
+        return null;
+      }
     }
 
     function loadAssetUrl(key, url, previewName) {
       const slot = assetStore[key];
-      slot.ready = false; slot.previewName = previewName;
+      slot.ready = false;
+      slot.previewName = previewName;
       const img = new Image();
       img.onload = () => {
         const res = detectTrimCrop(img, ART_ASSETS[key].cutout);
@@ -509,14 +522,19 @@
           : null;
         slot.ready = true;
         renderLayerList();
-        if (key === "tier" || key === "summit") fitWholeTower(false);
+        if ((key === "tier" || key === "summit") && !pendingBrickParam) fitWholeTower(false);
         if (res.hasWhiteBg) showToast(`⚠️ У ${key} белый фон — нужен прозрачный PNG/WebP!`);
       };
-      img.onerror = () => { slot.ready = false; renderLayerList(); };
+      img.onerror = () => {
+        slot.ready = false;
+        renderLayerList();
+      };
       img.src = url;
     }
 
-    function hasArt(key) { return !!(assetStore[key] && assetStore[key].ready && assetStore[key].img); }
+    function hasArt(key) {
+      return !!(assetStore[key] && assetStore[key].ready && assetStore[key].img);
+    }
 
     function drawTrimmed(slot, dx, dy, dw, dh, cropBottomFrac = 0) {
       if (slot.source) {
@@ -527,7 +545,6 @@
       ctx.drawImage(slot.img, c.x, c.y, c.w, c.h * (1 - cropBottomFrac), dx, dy, dw, dh);
     }
 
-    // --- Supabase ---
     const isSupabaseConfigured =
       SUPABASE_CONFIG.url.startsWith("https://") &&
       !SUPABASE_CONFIG.url.includes("YOUR_PROJECT") &&
@@ -574,7 +591,9 @@
     let viewW = window.innerWidth, viewH = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     let memes = [], likedIds = loadLikedIds(), imgCache = new Map();
-    let archHits = [], hoveredArch = null, activeMemeId = null, recentDrop = null, liveMode = false;
+    let archHits = [], hoveredArch = null, activeMemeId = null, recentDrop = null, highlightedBrick = null, liveMode = false;
+    const pendingBrickParam = new URLSearchParams(location.search).get("brick");
+
     const cam = { x: 0, y: -220, zoom: 0.72 };
     let targetCam = null;
 
@@ -592,13 +611,10 @@
     }));
 
     const rampWalkers = Array.from({ length: 24 }, (_, i) => ({
-      slotIdx: i,
-      progress: (i * 0.213) % 1,
-      dir: i % 2 === 0 ? 1 : -1,
+      slotIdx: i, progress: (i * 0.213) % 1, dir: i % 2 === 0 ? 1 : -1,
       speed: 0.022 + (i % 5) * 0.0085,
       tunic: ["#8f2d22", "#355169", "#b88a42", "#4b5a32", "#75523b", "#9b815f"][i % 6],
-      hasLoad: i % 2 === 0,
-      phase: i * 1.7
+      hasLoad: i % 2 === 0, phase: i * 1.7
     }));
 
     const waterGlints = Array.from({ length: 26 }, (_, i) => {
@@ -631,24 +647,47 @@
 
     function showToast(text) {
       const el = document.getElementById("toast");
-      el.textContent = text; el.classList.add("show");
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+      el.textContent = text;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
     }
+
     function setBadge(mode, text) {
       document.getElementById("connBadge").className = "conn-badge" + (mode ? " " + mode : "");
       document.getElementById("connText").textContent = text;
     }
+
     function loadLocalMemes() {
-      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const p = JSON.parse(raw); if (Array.isArray(p) && p.length) return p; } } catch (e) {}
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (Array.isArray(p) && p.length) return p;
+        }
+      } catch (e) {}
       return [...SEED_MEMES];
     }
-    function saveLocalMemes() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(memes)); return true; } catch (e) { return false; } }
-    function loadLikedIds() { try { return new Set(JSON.parse(localStorage.getItem(LIKED_KEY) || "[]")); } catch (e) { return new Set(); } }
-    function saveLikedIds() { try { localStorage.setItem(LIKED_KEY, JSON.stringify([...likedIds])); } catch (e) {} }
+
+    function saveLocalMemes() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(memes)); return true; }
+      catch (e) { return false; }
+    }
+
+    function loadLikedIds() {
+      try { return new Set(JSON.parse(localStorage.getItem(LIKED_KEY) || "[]")); }
+      catch (e) { return new Set(); }
+    }
+
+    function saveLikedIds() {
+      try { localStorage.setItem(LIKED_KEY, JSON.stringify([...likedIds])); } catch (e) {}
+    }
+
     function upsertMeme(row) {
       const i = memes.findIndex((m) => String(m.id) === String(row.id));
       if (i >= 0) { memes[i] = row; return false; }
-      memes.push(row); return true;
+      memes.push(row);
+      return true;
     }
 
     function syncLikeButton(m) {
@@ -662,10 +701,31 @@
       body.classList.toggle("voted", voted);
     }
 
+    function focusBrick(id, shouldOpenModal = false) {
+      const idx = memes.findIndex((m) => String(m.id) === String(id));
+      if (idx === -1) return false;
+      const f = Math.floor(idx / PER_TIER) + 1;
+      const slot = idx % PER_TIER;
+      const r = computeArchRect(f, slot);
+      targetCam = {
+        x: r.x + r.w / 2,
+        y: r.y + r.h / 2,
+        zoom: clamp(Math.min(viewW / 440, viewH / 440, 1.5), 0.9, 1.7)
+      };
+      highlightedBrick = { id: memes[idx].id, until: time + 5.0 };
+      if (shouldOpenModal) setTimeout(() => openViewModal(memes[idx].id), 580);
+      return true;
+    }
+
+    function handleInitialCamera() {
+      if (pendingBrickParam && focusBrick(pendingBrickParam, true)) return;
+      fitWholeTower(true);
+    }
+
     async function initDataAndRealtime() {
       if (!sb) {
         memes = loadLocalMemes(); liveMode = false; setBadge("", "Демо");
-        updateMetrics(); fitWholeTower(true); return;
+        updateMetrics(); handleInitialCamera(); return;
       }
       setBadge("", "Подключение…");
       try {
@@ -674,37 +734,59 @@
           .eq("status", "approved").order("id", { ascending: true }).limit(SUPABASE_CONFIG.maxFetch);
         if (error) throw error;
         memes = data || []; liveMode = true; setBadge("live", "Онлайн · Supabase");
-        updateMetrics(); fitWholeTower(true);
+        updateMetrics(); handleInitialCamera();
 
         sb.channel("babel-live")
           .on("postgres_changes", { event: "INSERT", schema: "public", table: "memes" }, (payload) => {
             const row = payload.new; if (!row || row.status !== "approved") return;
-            if (upsertMeme(row)) { updateMetrics(); triggerDropEffect(row.id); showToast(`Новый кирпич от ${row.author || "зодчего"}`); }
+            if (upsertMeme(row)) {
+              updateMetrics(); triggerDropEffect(row.id);
+              showToast(`Новый кирпич от ${row.author || "зодчего"}`);
+            }
           })
           .on("postgres_changes", { event: "UPDATE", schema: "public", table: "memes" }, (payload) => {
             const row = payload.new; if (!row) return;
             if (row.status !== "approved") {
               memes = memes.filter((m) => String(m.id) !== String(row.id));
             } else {
-              upsertMeme(row);
+              const wasNew = upsertMeme(row);
+              if (wasNew) triggerDropEffect(row.id);
               if (String(activeMemeId) === String(row.id)) syncLikeButton(row);
             }
+            updateMetrics();
+          })
+          .on("postgres_changes", { event: "DELETE", schema: "public", table: "memes" }, (payload) => {
+            const old = payload.old; if (!old) return;
+            memes = memes.filter((m) => String(m.id) !== String(old.id));
             updateMetrics();
           }).subscribe();
       } catch (err) {
         memes = loadLocalMemes(); liveMode = false; setBadge("err", "Офлайн-демо");
-        showToast("Нет связи с Supabase — демо-режим"); updateMetrics(); fitWholeTower(true);
+        showToast("Нет связи с Supabase — демо-режим"); updateMetrics(); handleInitialCamera();
       }
     }
 
     function escapeHtml(s) {
-      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
-    function seededRand(seed) { let s = Math.abs(seed) % 2147483647 || 1; return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; }
+
+    function seededRand(seed) {
+      let s = Math.abs(seed) % 2147483647 || 1;
+      return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+    }
+
     function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
     function roman(n) {
       const map = [[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
-      let o = ""; for (const [v, k] of map) while (n >= v) { o += k; n -= v; } return o || String(n);
+      let o = "";
+      for (const [v, k] of map) while (n >= v) { o += k; n -= v; }
+      return o || String(n);
     }
 
     function tierWidth(f) { return 395 + 225 * Math.exp(-(f - 1) * 0.22); }
@@ -768,32 +850,48 @@
     }
 
     function generateTextures() {
-      const mc = document.createElement("canvas"); mc.width = 280; mc.height = 176;
-      const mctx = mc.getContext("2d"); mctx.fillStyle = "#39281d"; mctx.fillRect(0, 0, mc.width, mc.height);
+      const mc = document.createElement("canvas");
+      mc.width = 280; mc.height = 176;
+      const mctx = mc.getContext("2d");
+      mctx.fillStyle = "#39281d"; mctx.fillRect(0, 0, mc.width, mc.height);
       const rand = seededRand(1563);
       for (let r = 0; r < 16; r++) {
         const off = r % 2 === 1 ? -14 : 0;
         for (let c = 0; c <= 11; c++) {
           const x = c * 28 + off, y = r * 11, k = rand();
-          mctx.fillStyle = `hsl(${k < 0.26 ? 35+rand()*8 : 18+rand()*11},${k < 0.26 ? 20+rand()*10 : 34+rand()*18}%,${k < 0.26 ? 48+rand()*14 : 28+rand()*16}%)`;
-          mctx.fillRect(x+0.8, y+0.8, 26.4, 9.4);
+          mctx.fillStyle = `hsl(${k < 0.26 ? 35 + rand() * 8 : 18 + rand() * 11},${k < 0.26 ? 20 + rand() * 10 : 34 + rand() * 18}%,${k < 0.26 ? 48 + rand() * 14 : 28 + rand() * 16}%)`;
+          mctx.fillRect(x + 0.8, y + 0.8, 26.4, 9.4);
         }
       }
       masonryPattern = ctx.createPattern(mc, "repeat");
 
-      linenCanvas = document.createElement("canvas"); linenCanvas.width = 180; linenCanvas.height = 180;
+      linenCanvas = document.createElement("canvas");
+      linenCanvas.width = 180; linenCanvas.height = 180;
       const lctx = linenCanvas.getContext("2d");
-      for (let y = 0; y < 180; y += 3) { lctx.fillStyle = y % 6 === 0 ? "rgba(255,244,210,0.035)" : "rgba(35,24,14,0.045)"; lctx.fillRect(0, y, 180, 1); }
-      for (let x = 0; x < 180; x += 3) { lctx.fillStyle = x % 6 === 0 ? "rgba(255,240,205,0.025)" : "rgba(30,20,12,0.04)"; lctx.fillRect(x, 0, 1, 180); }
+      for (let y = 0; y < 180; y += 3) {
+        lctx.fillStyle = y % 6 === 0 ? "rgba(255,244,210,0.035)" : "rgba(35,24,14,0.045)";
+        lctx.fillRect(0, y, 180, 1);
+      }
+      for (let x = 0; x < 180; x += 3) {
+        lctx.fillStyle = x % 6 === 0 ? "rgba(255,240,205,0.025)" : "rgba(30,20,12,0.04)";
+        lctx.fillRect(x, 0, 1, 180);
+      }
     }
 
     function getImage(url) {
       if (!url) return null;
       if (imgCache.has(url)) return imgCache.get(url);
-      const img = new Image(); img.onload = () => { img._ready = true; }; img.onerror = () => { img._error = true; };
-      img.src = url; imgCache.set(url, img); return img;
+      const img = new Image();
+      img.onload = () => { img._ready = true; };
+      img.onerror = () => { img._error = true; };
+      img.src = url;
+      imgCache.set(url, img);
+      return img;
     }
-    function screenToWorld(sx, sy) { return { x: (sx - viewW / 2) / cam.zoom + cam.x, y: (sy - viewH / 2) / cam.zoom + cam.y }; }
+
+    function screenToWorld(sx, sy) {
+      return { x: (sx - viewW / 2) / cam.zoom + cam.x, y: (sy - viewH / 2) / cam.zoom + cam.y };
+    }
 
     function fitWholeTower(instant = false) {
       const tiers = getTotalTiers();
@@ -803,7 +901,8 @@
       const targetW = isPortrait ? 760 : 1180;
       const zoom = clamp(Math.min((viewH * (isPortrait ? 0.78 : 0.88)) / (botY - topY), (viewW * 0.94) / targetW), 0.32, 1.25);
       const goal = { x: 0, y: (topY + botY) / 2, zoom };
-      if (instant) { Object.assign(cam, goal); targetCam = null; } else targetCam = goal;
+      if (instant) { Object.assign(cam, goal); targetCam = null; }
+      else targetCam = goal;
     }
 
     function focusSummit() {
@@ -828,11 +927,17 @@
       const topB = getTierBounds(getTotalTiers());
       const py = topB.yBot - topB.drawH * 0.55;
       for (let i = 0; i < 24; i++) {
-        dustPuffs.push({ x: (Math.random() - 0.5) * 160, y: py + (Math.random() - 0.5) * 24, vx: (Math.random() - 0.5) * 1.8, vy: -0.5 - Math.random() * 1.4, r: 5 + Math.random() * 10, life: 1 });
+        dustPuffs.push({
+          x: (Math.random() - 0.5) * 160,
+          y: py + (Math.random() - 0.5) * 24,
+          vx: (Math.random() - 0.5) * 1.8,
+          vy: -0.5 - Math.random() * 1.4,
+          r: 5 + Math.random() * 10,
+          life: 1
+        });
       }
     }
 
-    // --- СЛОИ ---
     function drawSkyScreenSpace() {
       if (hasArt("sky")) {
         const img = assetStore.sky.img;
@@ -851,9 +956,9 @@
     function drawCloud(x, y, s, warm, alpha) {
       ctx.save(); ctx.translate(x, y); ctx.scale(s, s * 0.62); ctx.globalAlpha = alpha;
       ctx.fillStyle = warm ? "#8a8275" : "#616c73";
-      for (const [px,py,r] of [[-90,18,40],[-36,24,52],[26,20,54],[84,16,42]]) { ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill(); }
+      for (const [px, py, r] of [[-90,18,40],[-36,24,52],[26,20,54],[84,16,42]]) { ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill(); }
       ctx.fillStyle = warm ? "#f3e1bd" : "#d8d3c2";
-      for (const [px,py,r] of [[-70,-8,38],[-20,-16,48],[34,-12,46]]) { ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill(); }
+      for (const [px, py, r] of [[-70,-8,38],[-20,-16,48],[34,-12,46]]) { ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill(); }
       ctx.restore();
     }
 
@@ -898,24 +1003,19 @@
         ctx.ellipse(gx, gy, gl.w * (0.65 + pulse * 0.5), 1.6, 0, 0, Math.PI * 2);
         ctx.fill();
       }
-
       for (const src of smokeSources) {
-        const sx = lr.x + lr.w * src.u;
-        const sy = lr.y + lr.h * src.v;
+        const sx = lr.x + lr.w * src.u, sy = lr.y + lr.h * src.v;
         for (let p = 0; p < 5; p++) {
           const cycle = ((time * 0.14 + p * 0.2) % 1);
           const alpha = Math.sin(cycle * Math.PI) * 0.22;
           const dx = cycle * 38 * src.size + Math.sin(time * 0.8 + p) * 5;
           const dy = -cycle * 86 * src.size;
           const r = (7 + cycle * 22) * src.size;
-
           const sg = ctx.createRadialGradient(sx + dx, sy + dy, r * 0.1, sx + dx, sy + dy, r);
           sg.addColorStop(0, `rgba(226, 214, 190, ${alpha.toFixed(3)})`);
           sg.addColorStop(1, "rgba(226, 214, 190, 0)");
           ctx.fillStyle = sg;
-          ctx.beginPath();
-          ctx.arc(sx + dx, sy + dy, r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(sx + dx, sy + dy, r, 0, Math.PI * 2); ctx.fill();
         }
       }
       ctx.restore();
@@ -930,9 +1030,7 @@
       sg.addColorStop(0.55, "rgba(32, 19, 9, 0.3)");
       sg.addColorStop(1, "rgba(32, 19, 9, 0)");
       ctx.fillStyle = sg;
-      ctx.beginPath();
-      ctx.ellipse(48, baseY, b1.drawW * 0.62, 34, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.beginPath(); ctx.ellipse(48, baseY, b1.drawW * 0.62, 34, 0, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
@@ -942,7 +1040,6 @@
       const b1 = getTierBounds(1);
       const paintedBotY = b1.yBot + b1.drawH * (ART_CONFIG.tierOverlapFrac * 0.4);
       const scale = sink / 28;
-
       const puffs = [
         { x: -0.52, y:  4, rx: 0.46, ry: 48, col: [98,  72, 40],  a: 0.56 },
         { x: -0.26, y: -2, rx: 0.42, ry: 52, col: [132, 98, 56],  a: 0.62 },
@@ -953,7 +1050,6 @@
         { x:  0.16, y: 14, rx: 0.66, ry: 46, col: [104, 76, 42],  a: 0.70 },
         { x:  0.00, y: -8, rx: 0.88, ry: 66, col: [176, 144, 96], a: 0.24 }
       ];
-
       ctx.save();
       for (let i = 0; i < puffs.length; i++) {
         const p = puffs[i];
@@ -963,19 +1059,14 @@
         const rx = b1.drawW * p.rx * (0.85 + scale * 0.25);
         const ry = p.ry * (0.7 + scale * 0.45);
         const [r, g, b] = p.col;
-
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.scale(1, ry / rx);
+        ctx.save(); ctx.translate(cx, cy); ctx.scale(1, ry / rx);
         const grad = ctx.createRadialGradient(0, 0, rx * 0.08, 0, 0, rx);
         grad.addColorStop(0.0,  `rgba(${r},${g},${b},${p.a})`);
         grad.addColorStop(0.42, `rgba(${r},${g},${b},${(p.a * 0.62).toFixed(3)})`);
         grad.addColorStop(0.75, `rgba(${r},${g},${b},${(p.a * 0.18).toFixed(3)})`);
         grad.addColorStop(1.0,  `rgba(${r},${g},${b},0)`);
         ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(0, 0, rx, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
       ctx.restore();
@@ -1022,8 +1113,7 @@
           if (!meme && !(f === totalTiers && i === memes.length - startIdx)) continue;
           const r = computeArchRect(f, i);
           const isHovered = hoveredArch && ((meme && String(hoveredArch.id) === String(meme.id)) || (!meme && hoveredArch.isEmpty));
-          let dropY = 0;
-          let showRope = false;
+          let dropY = 0, showRope = false;
           if (recentDrop && meme && String(recentDrop.id) === String(meme.id)) {
             const p = clamp((time - recentDrop.t) / 0.85, 0, 1);
             if (p < 1) { dropY = -125 * Math.pow(1 - p, 2.2); showRope = true; }
@@ -1098,7 +1188,13 @@
         ctx.restore();
 
         const voted = likedIds.has(String(meme.id));
-        if (voted || isHovered) {
+        const pulsing = highlightedBrick && String(highlightedBrick.id) === String(meme.id) && time < highlightedBrick.until;
+        if (pulsing) {
+          const p = 0.55 + 0.45 * Math.sin(time * 7);
+          ctx.strokeStyle = `rgba(255, 224, 128, ${p.toFixed(3)})`;
+          ctx.lineWidth = 4;
+          ctx.stroke();
+        } else if (voted || isHovered) {
           ctx.strokeStyle = isHovered ? "#fff0be" : "rgba(240, 198, 100, 0.85)";
           ctx.lineWidth = isHovered ? 2.2 : 1.6;
           ctx.stroke();
@@ -1122,16 +1218,17 @@
       ctx.restore();
     }
 
-    function drawRampWalkers(totalTiers) {
+    function drawRampWalkers(totalTiers, visTop, visBot) {
       const count = Math.min(rampWalkers.length, totalTiers * 5);
       for (let i = 0; i < count; i++) {
         const w = rampWalkers[i];
         const f = (w.slotIdx % totalTiers) + 1;
         w.progress = (w.progress + w.speed * 0.016) % 1;
-        const p = w.dir === 1 ? w.progress : 1 - w.progress;
         const b = getTierBounds(f);
-        const drawTop = b.yBot - b.drawH + b.drawH * (ART_CONFIG.tierOverlapFrac * 0.4);
+        if (b.yBot + b.drawH * 0.2 < visTop || b.yBot - b.drawH > visBot) continue;
 
+        const p = w.dir === 1 ? w.progress : 1 - w.progress;
+        const drawTop = b.yBot - b.drawH + b.drawH * (ART_CONFIG.tierOverlapFrac * 0.4);
         const p0x = -0.41 * b.drawW, p0y = drawTop + 0.87 * b.drawH;
         const p1x =  0.12 * b.drawW, p1y = drawTop + 0.72 * b.drawH;
         const p2x =  0.43 * b.drawW, p2y = drawTop + 0.41 * b.drawH;
@@ -1150,15 +1247,11 @@
         ctx.beginPath(); ctx.ellipse(wx, wy + 0.8 * sc, 3.2 * sc, 1.2 * sc, 0, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = "#2b1d12"; ctx.lineWidth = 1.1 * sc;
         ctx.beginPath();
-        ctx.moveTo(wx - 0.8 * sc, wy - 2.4 * sc - bob * 0.3);
-        ctx.lineTo(wx - (0.8 + stride * 1.3) * sc, wy);
-        ctx.moveTo(wx + 0.8 * sc, wy - 2.4 * sc - bob * 0.3);
-        ctx.lineTo(wx + (0.8 + stride * 1.3) * sc, wy);
+        ctx.moveTo(wx - 0.8 * sc, wy - 2.4 * sc - bob * 0.3); ctx.lineTo(wx - (0.8 + stride * 1.3) * sc, wy);
+        ctx.moveTo(wx + 0.8 * sc, wy - 2.4 * sc - bob * 0.3); ctx.lineTo(wx + (0.8 + stride * 1.3) * sc, wy);
         ctx.stroke();
-        ctx.fillStyle = w.tunic;
-        ctx.fillRect(wx - 2.1 * sc, wy - 8.2 * sc - bob, 4.2 * sc, 6.0 * sc);
-        ctx.fillStyle = "#e3be92";
-        ctx.beginPath(); ctx.arc(wx, wy - 9.8 * sc - bob, 1.65 * sc, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = w.tunic; ctx.fillRect(wx - 2.1 * sc, wy - 8.2 * sc - bob, 4.2 * sc, 6.0 * sc);
+        ctx.fillStyle = "#e3be92"; ctx.beginPath(); ctx.arc(wx, wy - 9.8 * sc - bob, 1.65 * sc, 0, Math.PI * 2); ctx.fill();
         if (w.hasLoad) {
           ctx.fillStyle = "#d9c298";
           ctx.fillRect(wx + (w.dir === 1 ? -3.4 : 0.4) * sc, wy - 10.6 * sc - bob, 3.2 * sc, 2.3 * sc);
@@ -1243,15 +1336,11 @@
       ctx.closePath(); ctx.fill();
 
       for (const m of sunMotes) {
-        m.x = (m.x + m.vx * 0.016) % 1;
-        m.y = (m.y + m.vy * 0.016) % 1;
+        m.x = (m.x + m.vx * 0.016) % 1; m.y = (m.y + m.vy * 0.016) % 1;
         const sunWeight = clamp(1.25 - (m.x * 1.1 + m.y * 0.55), 0.1, 1);
         const twinkle = 0.55 + 0.45 * Math.sin(time * 1.6 + m.phase);
-        const alpha = m.a * sunWeight * twinkle;
-        ctx.fillStyle = `rgba(255, 238, 186, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(m.x * viewW, m.y * viewH, m.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = `rgba(255, 238, 186, ${(m.a * sunWeight * twinkle).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(m.x * viewW, m.y * viewH, m.r, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
     }
@@ -1260,7 +1349,9 @@
       time += dt;
       if (targetCam) {
         cam.x += (targetCam.x - cam.x) * 0.1; cam.y += (targetCam.y - cam.y) * 0.1; cam.zoom += (targetCam.zoom - cam.zoom) * 0.1;
-        if (Math.abs(cam.x - targetCam.x) < 0.4 && Math.abs(cam.y - targetCam.y) < 0.4 && Math.abs(cam.zoom - targetCam.zoom) < 0.002) { Object.assign(cam, targetCam); targetCam = null; }
+        if (Math.abs(cam.x - targetCam.x) < 0.4 && Math.abs(cam.y - targetCam.y) < 0.4 && Math.abs(cam.zoom - targetCam.zoom) < 0.002) {
+          Object.assign(cam, targetCam); targetCam = null;
+        }
       }
       document.getElementById("zoomLabel").textContent = `${Math.round(cam.zoom * 100)}%`;
 
@@ -1271,6 +1362,8 @@
 
       const tiers = getTotalTiers();
       const topY = getSummitTopY(tiers);
+      const visTop = cam.y - (viewH / 2) / cam.zoom - 220;
+      const visBot = cam.y + (viewH / 2) / cam.zoom + 220;
       archHits = [];
 
       ctx.save();
@@ -1280,8 +1373,14 @@
 
       drawLandscapeLayer(topY);
       drawTowerGroundShadow();
-      for (let f = 1; f <= tiers; f++) drawTier(f, tiers);
-      if (ART_CONFIG.enableLivingFX) drawRampWalkers(tiers);
+
+      for (let f = 1; f <= tiers; f++) {
+        const b = getTierBounds(f);
+        if (b.yBot + b.drawH * 0.25 < visTop || b.yBot - b.drawH > visBot) continue;
+        drawTier(f, tiers);
+      }
+
+      if (ART_CONFIG.enableLivingFX) drawRampWalkers(tiers, visTop, visBot);
       drawTowerFoundationBerm();
       drawSummitLayer(tiers);
       drawBirds(tiers);
@@ -1298,11 +1397,15 @@
     }
 
     let lastTs = 0;
-    function loop(ts) { renderFrame(Math.min(0.05, (ts - lastTs) / 1000 || 0.016)); lastTs = ts; requestAnimationFrame(loop); }
+    function loop(ts) {
+      renderFrame(Math.min(0.05, (ts - lastTs) / 1000 || 0.016));
+      lastTs = ts;
+      requestAnimationFrame(loop);
+    }
 
-    // --- СТУДИЯ СЛОЁВ ---
     function renderLayerList() {
-      const box = document.getElementById("layerList"); box.innerHTML = "";
+      const box = document.getElementById("layerList");
+      box.innerHTML = "";
       for (const [key, meta] of Object.entries(ART_ASSETS)) {
         const st = assetStore[key];
         let text = "процедурный фолбэк", cls = "";
@@ -1321,8 +1424,12 @@
 
     function bindStudioControls() {
       const panel = document.getElementById("studioPanel");
+      const isStudio = new URLSearchParams(location.search).has("studio");
+      if (isStudio) {
+        document.body.classList.add("studio-mode");
+        panel.classList.add("open");
+      }
       document.getElementById("studioToggle").addEventListener("click", () => panel.classList.toggle("open"));
-      if (new URLSearchParams(location.search).has("studio")) panel.classList.add("open");
 
       document.getElementById("chkLife").addEventListener("change", (e) => ART_CONFIG.enableLivingFX = e.target.checked);
       document.getElementById("chkCutout").addEventListener("change", (e) => ART_CONFIG.tierMaskCutout = e.target.checked);
@@ -1358,7 +1465,6 @@
       renderLayerList();
     }
 
-    // --- ВЗАИМОДЕЙСТВИЕ ---
     function findArchAt(sx, sy) {
       const w = screenToWorld(sx, sy);
       const pad = cam.zoom < 0.78 ? 8 / cam.zoom : 0;
@@ -1375,12 +1481,15 @@
       tip.innerHTML = hoveredArch.isEmpty
         ? `<strong>Свободная арка</strong><div class="meta">Ярус ${roman(hoveredArch.floor)} · нажми, чтобы заложить мем</div>`
         : `<strong>${escapeHtml(hoveredArch.meme.caption || "Без подписи")}</strong><div class="meta">Ярус ${roman(hoveredArch.floor)} · ${escapeHtml(hoveredArch.meme.dialect)} · ${hoveredArch.meme.votes || 0} огн.${likedIds.has(String(hoveredArch.meme.id)) ? " · ✓ вы проголосовали" : ""}</div>`;
-      tip.style.left = `${Math.min(viewW - 270, sx + 16)}px`; tip.style.top = `${Math.min(viewH - 90, sy + 16)}px`;
+      tip.style.left = `${Math.min(viewW - 270, sx + 16)}px`;
+      tip.style.top = `${Math.min(viewH - 90, sy + 16)}px`;
       tip.classList.add("show");
     }
 
     canvas.addEventListener("pointerdown", (e) => {
-      targetCam = null; canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      targetCam = null;
+      canvas.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pointers.size === 1) { dragMoved = 0; lastDrag = { x: e.clientX, y: e.clientY }; canvas.classList.add("dragging"); }
       else lastPinchDist = null;
     });
@@ -1390,37 +1499,51 @@
         pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (pointers.size === 1 && lastDrag) {
           const dx = e.clientX - lastDrag.x, dy = e.clientY - lastDrag.y;
-          dragMoved += Math.hypot(dx, dy); cam.x -= dx / cam.zoom; cam.y -= dy / cam.zoom;
+          dragMoved += Math.hypot(dx, dy);
+          cam.x -= dx / cam.zoom; cam.y -= dy / cam.zoom;
           lastDrag = { x: e.clientX, y: e.clientY };
         } else if (pointers.size === 2) {
-          const pts = [...pointers.values()], dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          const pts = [...pointers.values()];
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
           const mx = (pts[0].x + pts[1].x) / 2, my = (pts[0].y + pts[1].y) / 2;
           if (lastPinchDist) {
-            const before = screenToWorld(mx, my); cam.zoom = clamp(cam.zoom * (dist / lastPinchDist), 0.3, 4.4);
-            cam.x = before.x - (mx - viewW / 2) / cam.zoom; cam.y = before.y - (my - viewH / 2) / cam.zoom;
+            const before = screenToWorld(mx, my);
+            cam.zoom = clamp(cam.zoom * (dist / lastPinchDist), 0.3, 4.4);
+            cam.x = before.x - (mx - viewW / 2) / cam.zoom;
+            cam.y = before.y - (my - viewH / 2) / cam.zoom;
           }
           lastPinchDist = dist; dragMoved = 99;
         }
         hoveredArch = null; updateTooltip(0, 0); return;
       }
-      hoveredArch = findArchAt(e.clientX, e.clientY); canvas.classList.toggle("pointer", !!hoveredArch); updateTooltip(e.clientX, e.clientY);
+      hoveredArch = findArchAt(e.clientX, e.clientY);
+      canvas.classList.toggle("pointer", !!hoveredArch);
+      updateTooltip(e.clientX, e.clientY);
     });
 
     canvas.addEventListener("pointerup", (e) => {
-      const wasSingle = pointers.size === 1; pointers.delete(e.pointerId); canvas.classList.remove("dragging");
+      const wasSingle = pointers.size === 1;
+      pointers.delete(e.pointerId);
+      canvas.classList.remove("dragging");
       if (pointers.size < 2) lastPinchDist = null;
       if (wasSingle && dragMoved < 8) {
         const hit = findArchAt(e.clientX, e.clientY);
         if (hit) hit.isEmpty ? openAddModal() : openViewModal(hit.id);
       }
     });
-    canvas.addEventListener("pointercancel", (e) => { pointers.delete(e.pointerId); canvas.classList.remove("dragging"); });
+
+    canvas.addEventListener("pointercancel", (e) => {
+      pointers.delete(e.pointerId);
+      canvas.classList.remove("dragging");
+    });
 
     canvas.addEventListener("wheel", (e) => {
-      e.preventDefault(); targetCam = null;
+      e.preventDefault();
+      targetCam = null;
       const before = screenToWorld(e.clientX, e.clientY);
       cam.zoom = clamp(cam.zoom * (e.deltaY < 0 ? 1.14 : 0.88), 0.3, 4.4);
-      cam.x = before.x - (e.clientX - viewW / 2) / cam.zoom; cam.y = before.y - (e.clientY - viewH / 2) / cam.zoom;
+      cam.x = before.x - (e.clientX - viewW / 2) / cam.zoom;
+      cam.y = before.y - (e.clientY - viewH / 2) / cam.zoom;
     }, { passive: false });
 
     function zoomCenter(factor) { targetCam = { x: cam.x, y: cam.y, zoom: clamp(cam.zoom * factor, 0.3, 4.4) }; }
@@ -1429,8 +1552,11 @@
     function makeUuid() { return (crypto && crypto.randomUUID) ? crypto.randomUUID() : "id-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10); }
 
     function openViewModal(id) {
-      const idx = memes.findIndex((m) => String(m.id) === String(id)); if (idx === -1) return;
-      const m = memes[idx]; activeMemeId = m.id; const floor = Math.floor(idx / PER_TIER) + 1;
+      const idx = memes.findIndex((m) => String(m.id) === String(id));
+      if (idx === -1) return;
+      const m = memes[idx];
+      activeMemeId = m.id;
+      const floor = Math.floor(idx / PER_TIER) + 1;
       document.getElementById("viewTitle").textContent = `Ярус ${roman(floor)} · ${floor * METERS_PER_TIER} м`;
       document.getElementById("viewBody").innerHTML = m.image_url
         ? `<img class="frame-img" src="${escapeHtml(m.image_url)}" alt="${escapeHtml(m.caption || "Мем")}" />` + (m.caption ? `<div style="font-size:15px;">${escapeHtml(m.caption)}</div>` : "")
@@ -1442,31 +1568,47 @@
 
     function compressToBlob(file, maxW, quality) {
       return new Promise((resolve, reject) => {
-        if (file.type === "image/gif" && file.size < 1.8 * 1024 * 1024) { resolve({ blob: file, ext: "gif", contentType: "image/gif" }); return; }
-        const r = new FileReader(); r.onerror = reject;
+        if (file.type === "image/gif" && file.size < 1.8 * 1024 * 1024) {
+          resolve({ blob: file, ext: "gif", contentType: "image/gif" });
+          return;
+        }
+        const r = new FileReader();
+        r.onerror = reject;
         r.onload = () => {
-          const img = new Image(); img.onerror = reject;
+          const img = new Image();
+          img.onerror = reject;
           img.onload = () => {
-            const sc = Math.min(1, maxW / img.width); const c = document.createElement("canvas");
-            c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+            const sc = Math.min(1, maxW / img.width);
+            const c = document.createElement("canvas");
+            c.width = Math.round(img.width * sc);
+            c.height = Math.round(img.height * sc);
             c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
             c.toBlob((blob) => blob ? resolve({ blob, ext: "webp", contentType: "image/webp" }) : reject(new Error("Ошибка сжатия")), "image/webp", quality);
-          }; img.src = r.result;
-        }; r.readAsDataURL(file);
+          };
+          img.src = r.result;
+        };
+        r.readAsDataURL(file);
       });
     }
 
     function compressToDataUrl(file) {
       return new Promise((resolve, reject) => {
-        const r = new FileReader(); r.onerror = reject;
+        const r = new FileReader();
+        r.onerror = reject;
         r.onload = () => {
-          const img = new Image(); img.onerror = reject;
+          const img = new Image();
+          img.onerror = reject;
           img.onload = () => {
-            const sc = Math.min(1, 420 / img.width); const c = document.createElement("canvas");
-            c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
-            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); resolve(c.toDataURL("image/jpeg", 0.72));
-          }; img.src = r.result;
-        }; r.readAsDataURL(file);
+            const sc = Math.min(1, 420 / img.width);
+            const c = document.createElement("canvas");
+            c.width = Math.round(img.width * sc);
+            c.height = Math.round(img.height * sc);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL("image/jpeg", 0.72));
+          };
+          img.src = r.result;
+        };
+        r.readAsDataURL(file);
       });
     }
 
@@ -1480,7 +1622,7 @@
       const errEl = document.getElementById("formError"), btn = document.getElementById("submitBtn");
       if (!file && !url && !caption) { errEl.textContent = "Добавь изображение, ссылку или надпись."; return; }
       if (url && !/^https?:\/\//i.test(url)) { errEl.textContent = "Ссылка должна начинаться с http:// или https://"; return; }
-      btn.disabled = true; btn.classList.add("loading"); btn.textContent = "Поднимаем на ярус…"; errEl.textContent = "";
+      btn.disabled = true; btn.classList.add("loading"); btn.textContent = "Отправляем…"; errEl.textContent = "";
 
       try {
         const motif = Object.keys(MOTIF_PALETTES)[memes.length % Object.keys(MOTIF_PALETTES).length];
@@ -1494,44 +1636,76 @@
             if (upErr) throw upErr;
             imageUrl = sb.storage.from(SUPABASE_CONFIG.bucket).getPublicUrl(path).data.publicUrl;
           }
-          const { data: inserted, error: insErr } = await sb.from("memes")
-            .insert({ image_url: imageUrl, motif, caption: caption || null, author, dialect, votes: 0, status: SUPABASE_CONFIG.initialStatus })
-            .select("id, image_url, motif, caption, author, dialect, votes, status, created_at").single();
-          if (insErr) throw insErr;
-          closeModals(); e.target.reset();
-          if (inserted.status === "pending") showToast("Отправлено на проверку хранителям!");
-          else { upsertMeme(inserted); updateMetrics(); triggerDropEffect(inserted.id); focusSummit(); showToast("Камень заложен в Башню!"); }
+
+          const rowPayload = {
+            image_url: imageUrl,
+            motif,
+            caption: caption || null,
+            author,
+            dialect,
+            votes: 0,
+            status: SUPABASE_CONFIG.initialStatus
+          };
+
+          if (SUPABASE_CONFIG.initialStatus === "pending") {
+            const { error: insErr } = await sb.from("memes").insert(rowPayload);
+            if (insErr) throw insErr;
+            closeModals(); e.target.reset();
+            showToast("Камень отправлен на проверку хранителям!");
+          } else {
+            const { data: inserted, error: insErr } = await sb.from("memes")
+              .insert(rowPayload)
+              .select("id, image_url, motif, caption, author, dialect, votes, status, created_at")
+              .single();
+            if (insErr) throw insErr;
+            closeModals(); e.target.reset();
+            upsertMeme(inserted); updateMetrics(); triggerDropEffect(inserted.id); focusSummit();
+            showToast("Камень заложен в Башню!");
+          }
         } else {
-          let imageUrl = url || null; if (file) imageUrl = await compressToDataUrl(file);
+          let imageUrl = url || null;
+          if (file) imageUrl = await compressToDataUrl(file);
           const nm = { id: "loc-" + Date.now(), image_url: imageUrl, motif, caption, author, dialect, votes: 0 };
-          memes.push(nm); if (!saveLocalMemes()) { memes.pop(); throw new Error("Память браузера заполнена."); }
+          memes.push(nm);
+          if (!saveLocalMemes()) { memes.pop(); throw new Error("Память браузера заполнена."); }
           updateMetrics(); triggerDropEffect(nm.id); closeModals(); e.target.reset(); focusSummit();
         }
-      } catch (err) { errEl.textContent = err.message || "Не удалось заложить камень."; }
-      finally { btn.disabled = false; btn.classList.remove("loading"); btn.textContent = "Поднять краном в стену"; }
+      } catch (err) {
+        errEl.textContent = err.message || "Не удалось заложить камень.";
+      } finally {
+        btn.disabled = false; btn.classList.remove("loading"); btn.textContent = "Отправить на стройку";
+      }
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      if (activeMemeId == null) return;
+      const shareUrl = `${location.origin}${location.pathname}?brick=${encodeURIComponent(activeMemeId)}`;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast("Ссылка на арку скопирована!");
+      } catch (e) {
+        prompt("Скопируй ссылку на эту арку:", shareUrl);
+      }
     });
 
     document.getElementById("likeBtn").addEventListener("click", async () => {
       const m = memes.find((x) => String(x.id) === String(activeMemeId));
       if (!m || likedIds.has(String(m.id))) return;
       const btn = document.getElementById("likeBtn");
-      btn.disabled = true;
-      btn.classList.add("loading");
+      btn.disabled = true; btn.classList.add("loading");
       if (liveMode && sb) {
         try {
           const { data: nv, error } = await sb.rpc("increment_meme_votes", { meme_id: m.id });
           if (error) throw error;
           m.votes = typeof nv === "number" ? nv : (m.votes || 0) + 1;
-          likedIds.add(String(m.id)); saveLikedIds();
-          syncLikeButton(m);
+          likedIds.add(String(m.id)); saveLikedIds(); syncLikeButton(m);
         } catch (err) {
           btn.disabled = false; btn.classList.remove("loading");
           showToast("Не удалось поставить огонь");
         }
       } else {
         m.votes = (m.votes || 0) + 1; saveLocalMemes();
-        likedIds.add(String(m.id)); saveLikedIds();
-        syncLikeButton(m);
+        likedIds.add(String(m.id)); saveLikedIds(); syncLikeButton(m);
       }
     });
 
@@ -1545,14 +1719,16 @@
     document.querySelectorAll(".modal-overlay").forEach((o) => o.addEventListener("click", (e) => { if (e.target === o) closeModals(); }));
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeModals();
-      if (e.code === "KeyC" && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)) {
+      if (e.code === "KeyC" && document.body.classList.contains("studio-mode") && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
         document.getElementById("studioPanel").classList.toggle("open");
       }
     });
 
     function resize() {
-      viewW = window.innerWidth; viewH = window.innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(viewW * dpr); canvas.height = Math.round(viewH * dpr); generateTextures();
+      viewW = window.innerWidth; viewH = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(viewW * dpr); canvas.height = Math.round(viewH * dpr);
+      generateTextures();
     }
 
     window.addEventListener("resize", resize);

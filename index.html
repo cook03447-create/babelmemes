@@ -421,7 +421,7 @@
     }
 
     // Создаём мягкую альфа-растушёвку краёв для landscape / foreground
-    function buildFeatheredSource(img, crop, feather) {
+  function buildFeatheredSource(img, crop, feather) {
       if (!feather) return null;
       try {
         const s = Math.min(1, 1800 / crop.w);
@@ -434,28 +434,25 @@
 
         octx.globalCompositeOperation = "destination-in";
 
-        if (feather.left > 0) {
-          const fw = w * feather.left;
-          const g = octx.createLinearGradient(0, 0, fw, 0);
-          g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)");
-          octx.fillStyle = g; octx.fillRect(0, 0, fw, h);
-          octx.fillStyle = "#000"; octx.fillRect(fw, 0, w - fw, h);
-        }
-        if (feather.right > 0) {
-          const fw = w * feather.right;
-          const g = octx.createLinearGradient(w - fw, 0, w, 0);
-          g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
-          octx.fillStyle = g; octx.fillRect(w - fw, 0, fw, h);
-          octx.fillStyle = "#000"; octx.fillRect(0, 0, w - fw, h);
+        if (feather.left > 0 || feather.right > 0) {
+          const g = octx.createLinearGradient(0, 0, w, 0);
+          g.addColorStop(0, feather.left > 0 ? "rgba(0,0,0,0)" : "rgba(0,0,0,1)");
+          if (feather.left > 0) g.addColorStop(feather.left, "rgba(0,0,0,1)");
+          if (feather.right > 0) g.addColorStop(1 - feather.right, "rgba(0,0,0,1)");
+          g.addColorStop(1, feather.right > 0 ? "rgba(0,0,0,0)" : "rgba(0,0,0,1)");
+          octx.fillStyle = g;
+          octx.fillRect(0, 0, w, h);
         }
         if (feather.bottom > 0) {
-          const fh = h * feather.bottom;
-          const g = octx.createLinearGradient(0, h - fh, 0, h);
-          g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
-          octx.fillStyle = g; octx.fillRect(0, h - fh, w, fh);
-          octx.fillStyle = "#000"; octx.fillRect(0, 0, w, h - fh);
+          const g = octx.createLinearGradient(0, 0, 0, h);
+          g.addColorStop(0, "rgba(0,0,0,1)");
+          g.addColorStop(1 - feather.bottom, "rgba(0,0,0,1)");
+          g.addColorStop(1, "rgba(0,0,0,0)");
+          octx.fillStyle = g;
+          octx.fillRect(0, 0, w, h);
         }
 
+        octx.globalCompositeOperation = "source-over";
         return oc;
       } catch (e) { return null; }
     }

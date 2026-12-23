@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Модерация — Вавилонская Башня Мемов</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #1d140e;
+      --panel: #2b1d14;
+      --brass: #c99d4e;
+      --brass-light: #edd08c;
+      --parchment: #efe1c4;
+      --ok: #4d8f59;
+      --bad: #96382f;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 0%, #382518 0%, var(--bg) 65%);
+      color: var(--parchment);
+      font-family: Georgia, "Palatino Linotype", serif;
+    }
+
+    .wrap { max-width: 980px; margin: 0 auto; }
+
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(201, 157, 78, 0.35);
+      margin-bottom: 18px;
+    }
+
+    h1 { margin: 0; font-size: 22px; color: var(--brass-light); }
+
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 3px;
+      border: 1px solid rgba(201, 157, 78, 0.5);
+      background: rgba(255, 240, 200, 0.08);
+      color: var(--parchment);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover { background: rgba(255, 240, 200, 0.18); }
+    .btn-gold { background: linear-gradient(180deg, #dfba69, #a6742b); color: #211509; border-color: #f3d997; }
+    .btn-ok { background: var(--ok); border-color: #7cc488; color: #fff; }
+    .btn-bad { background: var(--bad); border-color: #cf6b61; color: #fff; }
+    .btn.active { background: rgba(201, 157, 78, 0.28); border-color: var(--brass-light); color: var(--brass-light); }
+
+    .login-box {
+      max-width: 380px;
+      margin: 70px auto;
+      padding: 24px;
+      background: var(--panel);
+      border: 2px solid var(--brass);
+      border-radius: 4px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .login-box h2 { margin: 0 0 14px; color: var(--brass-light); font-size: 20px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: #d8c196; margin-bottom: 4px; font-style: italic; }
+
+    .field input {
+      width: 100%;
+      padding: 10px;
+      font: inherit;
+      color: #fff3da;
+      background: rgba(14, 9, 5, 0.6);
+      border: 1px solid rgba(201, 157, 78, 0.45);
+      border-radius: 3px;
+    }
+
+    .err { color: #f39d90; font-size: 13px; min-height: 18px; margin-bottom: 8px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--panel);
+      border: 1.5px solid rgba(201, 157, 78, 0.45);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-media {
+      width: 100%;
+      height: 210px;
+      object-fit: contain;
+      background: #140d08;
+      display: block;
+      border-bottom: 1px solid rgba(201, 157, 78, 0.25);
+    }
+
+    .card-text-art {
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      background: #3b2617;
+      color: #f7e6c4;
+      font-size: 15px;
+      border-bottom: 1px solid rgba(201, 157, 78, 0.25);
+    }
+
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; font-size: 13px; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      width: fit-content;
+    }
+
+    .badge.pending { background: rgba(240, 185, 78, 0.2); color: #ffe094; border-color: rgba(240, 185, 78, 0.5); }
+    .badge.approved { background: rgba(88, 180, 104, 0.2); color: #a8f0b5; border-color: rgba(88, 180, 104, 0.5); }
+
+    .meta { font-size: 11.5px; color: #d5be93; font-style: italic; }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+    .actions .btn { flex: 1; text-align: center; padding: 7px 8px; font-size: 12px; }
+    .empty { grid-column: 1 / -1; text-align: center; padding: 48px 16px; color: #c9b288; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <h1>Модерация Вавилонской Башни</h1>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a class="btn" href="./index.html" target="_blank">Открыть башню</a>
+        <button class="btn" id="logoutBtn" style="display:none;">Выйти</button>
+      </div>
+    </div>
+
+    <div id="loginView" class="login-box" style="display:none;">
+      <h2>Вход хранителя</h2>
+      <form id="loginForm">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" required />
+        </div>
+        <div class="field">
+          <label for="password">Пароль</label>
+          <input type="password" id="password" required />
+        </div>
+        <div class="err" id="loginErr"></div>
+        <button type="submit" class="btn btn-gold" style="width:100%;">Войти</button>
+      </form>
+    </div>
+
+    <div id="adminView" style="display:none;">
+      <div class="tabs">
+        <button class="btn active" data-tab="pending" id="tabPending">На проверке (0)</button>
+        <button class="btn" data-tab="approved" id="tabApproved">Одобренные (0)</button>
+        <button class="btn" data-tab="all" id="tabAll">Все (0)</button>
+        <button class="btn" id="refreshBtn" style="margin-left:auto;">Обновить</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_CONFIG = {
+      url: "https://dpmtipxmxwwphniqcwlh.supabase.co",
+      publishableKey: "sb_publishable_2aUHHDMh2CYwXrUkcSlWdA_Zo4rVOEK",
+      bucket: "memes"
+    };
+
+    const sb = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.publishableKey);
+    let rows = [];
+    let currentTab = "approved";
+    let rtChannel = null;
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function loadAll() {
+      const { data, error } = await sb
+        .from("memes")
+        .select("id, image_url, caption, author, dialect, votes, status, created_at")
+        .order("id", { ascending: false })
+        .limit(500);
+
+      if (error) {
+        document.getElementById("grid").innerHTML =
+          `<div class="empty">Ошибка доступа: проверь, что в SQL вписан именно твой User UID.<br>${escapeHtml(error.message)}</div>`;
+        return;
+      }
+      rows = data || [];
+      render();
+    }
+
+    function render() {
+      const pending = rows.filter((r) => r.status === "pending");
+      const approved = rows.filter((r) => r.status === "approved");
+      document.getElementById("tabPending").textContent = `На проверке (${pending.length})`;
+      document.getElementById("tabApproved").textContent = `Одобренные (${approved.length})`;
+      document.getElementById("tabAll").textContent = `Все (${rows.length})`;
+
+      const list = currentTab === "pending" ? pending : currentTab === "approved" ? approved : rows;
+      const grid = document.getElementById("grid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty">Здесь пока пусто ✨</div>`;
+        return;
+      }
+
+      grid.innerHTML = "";
+      for (const m of list) {
+        const card = document.createElement("div");
+        card.className = "card";
+        const safeUrl = m.image_url && /^https?:\/\//i.test(m.image_url) ? m.image_url : null;
+        const media = safeUrl
+          ? `<img class="card-media" loading="lazy" src="${escapeHtml(safeUrl)}" alt="Мем" />`
+          : `<div class="card-text-art">${escapeHtml(m.caption || "Без подписи")}</div>`;
+
+        const dt = m.created_at ? new Date(m.created_at).toLocaleString("ru-RU") : "";
+        card.innerHTML = `
+          ${media}
+          <div class="card-body">
+            <span class="badge ${escapeHtml(m.status)}">${m.status === "approved" ? "Одобрен" : m.status === "pending" ? "На проверке" : escapeHtml(m.status)}</span>
+            <div><strong>${escapeHtml(m.caption || "Без подписи")}</strong></div>
+            <div class="meta">ID #${m.id} · ${escapeHtml(m.author || "Аноним")} · ${escapeHtml(m.dialect || "Классика")} · ${m.votes || 0} огн.</div>
+            <div class="meta">${escapeHtml(dt)}</div>
+            <div class="actions"></div>
+          </div>
+        `;
+
+        const act = card.querySelector(".actions");
+        if (m.status !== "approved") {
+          const okBtn = document.createElement("button");
+          okBtn.className = "btn btn-ok";
+          okBtn.textContent = "✓ Одобрить";
+          okBtn.onclick = () => setStatus(m.id, "approved");
+          act.appendChild(okBtn);
+        } else {
+          const linkBtn = document.createElement("a");
+          linkBtn.className = "btn";
+          linkBtn.textContent = "На башне";
+          linkBtn.href = `./index.html?brick=${encodeURIComponent(m.id)}`;
+          linkBtn.target = "_blank";
+          act.appendChild(linkBtn);
+
+          const hideBtn = document.createElement("button");
+          hideBtn.className = "btn";
+          hideBtn.textContent = "Скрыть";
+          hideBtn.onclick = () => setStatus(m.id, "pending");
+          act.appendChild(hideBtn);
+        }
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn btn-bad";
+        delBtn.textContent = "Удалить";
+        delBtn.onclick = () => removeMeme(m);
+        act.appendChild(delBtn);
+
+        grid.appendChild(card);
+      }
+    }
+
+    async function setStatus(id, status) {
+      const { error } = await sb.from("memes").update({ status }).eq("id", id);
+      if (error) {
+        alert("Ошибка: " + error.message);
+        return;
+      }
+      const item = rows.find((r) => r.id === id);
+      if (item) item.status = status;
+      render();
+    }
+
+    async function removeMeme(m) {
+      if (!confirm(`Точно удалить мем #${m.id} навсегда?`)) return;
+      const { error } = await sb.from("memes").delete().eq("id", m.id);
+      if (error) {
+        alert("Ошибка удаления: " + error.message);
+        return;
+      }
+
+      const marker = `/storage/v1/object/public/${SUPABASE_CONFIG.bucket}/`;
+      if (m.image_url && m.image_url.includes(marker)) {
+        const path = decodeURIComponent(m.image_url.split(marker)[1].split("?")[0]);
+        await sb.storage.from(SUPABASE_CONFIG.bucket).remove([path]);
+      }
+      rows = rows.filter((r) => r.id !== m.id);
+      render();
+    }
+
+    function startRealtime() {
+      if (rtChannel) return;
+      rtChannel = sb.channel("admin-live")
+        .on("postgres_changes", { event: "*", schema: "public", table: "memes" }, () => loadAll())
+        .subscribe();
+    }
+
+    function stopRealtime() {
+      if (rtChannel) {
+        sb.removeChannel(rtChannel);
+        rtChannel = null;
+      }
+    }
+
+    function showApp(session) {
+      const logged = !!session;
+      document.getElementById("loginView").style.display = logged ? "none" : "block";
+      document.getElementById("adminView").style.display = logged ? "block" : "none";
+      document.getElementById("logoutBtn").style.display = logged ? "inline-block" : "none";
+      if (logged) {
+        loadAll();
+        startRealtime();
+      } else {
+        rows = [];
+        stopRealtime();
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("loginErr");
+      errEl.textContent = "";
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        errEl.textContent = "Неверный email или пароль";
+        return;
+      }
+      showApp(data.session);
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      showApp(null);
+    });
+
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentTab = btn.dataset.tab;
+        document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadAll);
+
+    sb.auth.getSession().then(({ data }) => showApp(data.session));
+  </script>
+</body>
+</html>

@@ -215,6 +215,28 @@
       background: rgba(14, 9, 5, 0.55); border: 1px solid rgba(201, 157, 78, 0.45); border-radius: 3px; padding: 9px 10px;
     }
     .field select option { background: #26180f; color: #f6e7c8; }
+
+    .paste-preview {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(201, 157, 78, 0.55);
+      background: rgba(20, 12, 7, 0.65);
+      border-radius: 4px;
+      font-size: 12px;
+      color: #ecd7ad;
+    }
+    .paste-preview.show { display: flex; }
+    .paste-preview img, .paste-preview video {
+      width: 48px; height: 48px; object-fit: cover;
+      border-radius: 3px; border: 1px solid #8a6432; flex-shrink: 0;
+    }
+    .paste-preview-info { flex: 1; min-width: 0; }
+    .paste-preview-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .paste-preview-size { font-size: 10.5px; opacity: 0.8; font-style: italic; }
+
     .error-msg { color: #f3a18d; font-size: 12.5px; min-height: 16px; margin-bottom: 8px; }
 
     .frame-img {
@@ -339,9 +361,10 @@
       </div>
       <form id="addForm">
         <div class="field">
-          <label for="memeFile">Картинка / GIF (до 2 МБ) или MP4-видео (до 1 МБ)</label>
+          <label for="memeFile">Картинка / GIF (до 2 МБ) или MP4 (до 1 МБ) — можно Ctrl+V или перетащить</label>
           <input type="file" id="memeFile" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4" />
         </div>
+        <div class="paste-preview" id="pastePreview"></div>
         <div class="field">
           <label for="memeUrl">…или ссылка на картинку / .mp4</label>
           <input type="url" id="memeUrl" placeholder="https://..." />
@@ -445,6 +468,58 @@
     let userMovedCam = false;
     let brickModalOpenedFromParam = false;
     const pendingBrickParam = new URLSearchParams(location.search).get("brick");
+
+    let pastedFile = null;
+    let previewObjUrl = null;
+
+    function clearPickedFile() {
+      pastedFile = null;
+      if (previewObjUrl) { URL.revokeObjectURL(previewObjUrl); previewObjUrl = null; }
+      const prev = document.getElementById("pastePreview");
+      if (prev) { prev.classList.remove("show"); prev.innerHTML = ""; }
+      const fi = document.getElementById("memeFile");
+      if (fi) fi.value = "";
+    }
+
+    function setPickedFile(file, sourceLabel = "Вставлено из буфера") {
+      if (!file) return;
+      const isVid = file.type === "video/mp4" || /\.mp4$/i.test(file.name || "");
+      const isImg = file.type.startsWith("image/");
+      if (!isVid && !isImg) {
+        document.getElementById("formError").textContent = "Можно вставлять только картинки, GIF или MP4.";
+        return;
+      }
+      document.getElementById("formError").textContent = "";
+      pastedFile = file;
+
+      try {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        document.getElementById("memeFile").files = dt.files;
+      } catch (err) {}
+
+      if (previewObjUrl) URL.revokeObjectURL(previewObjUrl);
+      previewObjUrl = URL.createObjectURL(file);
+
+      const prev = document.getElementById("pastePreview");
+      const thumb = isVid
+        ? `<video src="${previewObjUrl}" muted playsinline></video>`
+        : `<img src="${previewObjUrl}" alt="Предпросмотр" />`;
+      const kb = file.size < 1024 * 1024
+        ? `${Math.max(1, Math.round(file.size / 1024))} КБ`
+        : `${(file.size / 1048576).toFixed(2)} МБ`;
+
+      prev.innerHTML = `
+        ${thumb}
+        <div class="paste-preview-info">
+          <div class="paste-preview-name">${escapeHtml(file.name || "Снимок из буфера")}</div>
+          <div class="paste-preview-size">${escapeHtml(sourceLabel)} · ${kb}</div>
+        </div>
+        <button type="button" class="close-btn" id="clearFileBtn" title="Убрать файл">&times;</button>
+      `;
+      prev.classList.add("show");
+      document.getElementById("clearFileBtn").addEventListener("click", clearPickedFile);
+    }
 
     function detectTrimCrop(img, shouldTrim) {
       const full = { x: 0, y: 0, w: img.width, h: img.height, hasWhiteBg: false };
@@ -1667,7 +1742,12 @@
     }, { passive: false });
 
     function zoomCenter(factor) { userMovedCam = true; targetCam = { x: cam.x, y: cam.y, zoom: clamp(cam.zoom * factor, 0.08, 4.4) }; }
-    function openAddModal() { document.getElementById("formError").textContent = ""; document.getElementById("addModal").classList.add("open"); }
+
+    function openAddModal() {
+      clearPickedFile();
+      document.getElementById("formError").textContent = "";
+      document.getElementById("addModal").classList.add("open");
+    }
 
     function closeModals() {
       const mv = document.getElementById("modalVideo");
@@ -1676,6 +1756,7 @@
         mv.removeAttribute("src");
         mv.load();
       }
+      clearPickedFile();
       document.querySelectorAll(".modal-overlay").forEach((m) => m.classList.remove("open"));
     }
 
@@ -1753,9 +1834,51 @@
       });
     }
 
+    // Выбор файла, Drag & Drop по модалке и вставка из буфера (Ctrl+V)
+    document.getElementById("memeFile").addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      if (f) setPickedFile(f, "Выбран файл");
+      else clearPickedFile();
+    });
+
+    const addModalBox = document.querySelector("#addModal .modal");
+    addModalBox.addEventListener("dragover", (e) => { e.preventDefault(); });
+    addModalBox.addEventListener("drop", (e) => {
+      e.preventDefault();
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) setPickedFile(f, "Перетащено");
+    });
+
+    window.addEventListener("paste", (e) => {
+      const cd = e.clipboardData;
+      if (!cd) return;
+      let file = null;
+      if (cd.items) {
+        for (const item of cd.items) {
+          if (item.kind === "file" && (item.type.startsWith("image/") || item.type === "video/mp4")) {
+            file = item.getAsFile();
+            if (file) break;
+          }
+        }
+      }
+      if (!file && cd.files && cd.files.length) {
+        const candidate = cd.files[0];
+        if (candidate.type.startsWith("image/") || candidate.type === "video/mp4") file = candidate;
+      }
+      if (!file) return;
+
+      e.preventDefault();
+      if (!document.getElementById("addModal").classList.contains("open")) {
+        closeModals();
+        openAddModal();
+      }
+      setPickedFile(file, "Вставлено (Ctrl+V)");
+      showToast("Мем вставлен из буфера!");
+    });
+
     document.getElementById("addForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const file = document.getElementById("memeFile").files[0];
+      const file = pastedFile || document.getElementById("memeFile").files[0];
       const url = document.getElementById("memeUrl").value.trim();
       const caption = document.getElementById("memeCaption").value.trim();
       const dialect = document.getElementById("memeDialect").value;
@@ -1765,7 +1888,7 @@
       if (!file && !url && !caption) { errEl.textContent = "Добавь картинку, видео MP4, ссылку или надпись."; return; }
       if (url && !/^https?:\/\//i.test(url)) { errEl.textContent = "Ссылка должна начинаться с http:// или https://"; return; }
 
-      const isMp4File = file && (file.type === "video/mp4" || /\.mp4$/i.test(file.name));
+      const isMp4File = file && (file.type === "video/mp4" || /\.mp4$/i.test(file.name || ""));
       if (isMp4File && file.size > MAX_MP4_BYTES) {
         errEl.textContent = `Видео MP4 должно быть до 1 МБ (твой файл ${(file.size / 1048576).toFixed(2)} МБ).`;
         return;
@@ -1805,7 +1928,7 @@
           if (SUPABASE_CONFIG.initialStatus === "pending") {
             const { error: insErr } = await sb.from("memes").insert(rowPayload);
             if (insErr) throw insErr;
-            closeModals(); e.target.reset();
+            e.target.reset(); closeModals();
             showToast("Камень отправлен на проверку хранителям!");
           } else {
             const { data: inserted, error: insErr } = await sb.from("memes")
@@ -1813,7 +1936,7 @@
               .select("id, image_url, motif, caption, author, dialect, votes, status, created_at")
               .single();
             if (insErr) throw insErr;
-            closeModals(); e.target.reset();
+            e.target.reset(); closeModals();
             upsertMeme(inserted); updateMetrics(); triggerDropEffect(inserted.id); focusSummit();
             showToast("Камень заложен в Башню!");
           }
@@ -1824,7 +1947,8 @@
           const nm = { id: "loc-" + Date.now(), image_url: imageUrl, motif, caption, author, dialect, votes: 0 };
           memes.push(nm);
           if (!saveLocalMemes()) { memes.pop(); throw new Error("Память браузера заполнена."); }
-          updateMetrics(); triggerDropEffect(nm.id); closeModals(); e.target.reset(); focusSummit();
+          e.target.reset(); closeModals();
+          updateMetrics(); triggerDropEffect(nm.id); focusSummit();
         }
       } catch (err) {
         errEl.textContent = err.message || "Не удалось заложить камень.";

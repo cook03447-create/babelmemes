@@ -375,34 +375,34 @@
       foreground: { label: "5. Нимрод и дуб",            src: "./assets/foreground.webp", cutout: true,  feather: { left: 0.14, right: 0.02, bottom: 0.10 } }
     };
 
-    const TIER_ARCH_SLOTS = [
-      { cx: 0.132, top: 0.220, w: 0.056, h: 0.258 },
-      { cx: 0.284, top: 0.215, w: 0.072, h: 0.268 },
-      { cx: 0.486, top: 0.215, w: 0.088, h: 0.268 },
-      { cx: 0.674, top: 0.215, w: 0.070, h: 0.264 },
-      { cx: 0.804, top: 0.224, w: 0.052, h: 0.250 }
+   const TIER_ARCH_SLOTS = [
+      { cx: 0.137, top: 0.268, w: 0.056, h: 0.268 },
+      { cx: 0.297, top: 0.262, w: 0.072, h: 0.278 },
+      { cx: 0.502, top: 0.262, w: 0.088, h: 0.278 },
+      { cx: 0.713, top: 0.262, w: 0.072, h: 0.278 },
+      { cx: 0.861, top: 0.270, w: 0.056, h: 0.266 }
     ];
 
     const ART_CONFIG = {
       tierMaskCutout: false,
       showGuides: false,
-      foundationSink: 24,      // глубина земляной насыпи поверх среза 1-го яруса
+      foundationSink: 34,      // пыль внизу выше и шире
       tierScaleX: 1.0,
-      tierOverlapFrac: 0.16,
+      tierOverlapFrac: 0.11,   // было 0.16 — ярусы больше не режут нижние арки!
       archOffsetX: 0.0,
       archOffsetY: 0.0,
       archSpreadMul: 1.0,
       archScaleW: 1.0,
       archScaleH: 1.0,
       summitScaleX: 1.0,
-      summitOffsetY: 28,
+      summitOffsetY: 2,        // было 28 — верхушка сидит ровно на карнизе!
       summitCropBottom: 0.20,
       landscapeWorldWidth: 2520,
-      landscapeOffsetX: 55,    // меньше = башня правее на плато
-      landscapeBottomY: 338,   // больше = башня выше относительно долины
+      landscapeOffsetX: 55,
+      landscapeBottomY: 395,   // было 338 — башня выше над долиной
       foregroundWorldWidth: 1360,
       foregroundOffsetX: -255,
-      foregroundBottomY: 298
+      foregroundBottomY: 322   // было 298
     };
 
     // --- Загрузка ассетов, автообрезка пустых полей и мягкая растушёвка краёв ---
@@ -840,29 +840,49 @@
     }
 
     // Мягкая земляная насыпь плато, прячущая плоский нижний срез 1-го яруса
+    // Мягкая широкая пылевая дымка без резких краёв, утапливающая фундамент в плато
     function drawTowerFoundationBerm() {
       const sink = ART_CONFIG.foundationSink;
       if (sink <= 0) return;
       const b1 = getTierBounds(1);
       const paintedBotY = b1.yBot + b1.drawH * (ART_CONFIG.tierOverlapFrac * 0.4);
-      const topEdge = paintedBotY - sink - 16;
-      const botEdge = paintedBotY + 32;
+      const scale = sink / 28;
+
+      const puffs = [
+        { x: -0.52, y:  4, rx: 0.46, ry: 48, col: [98,  72, 40],  a: 0.56 },
+        { x: -0.26, y: -2, rx: 0.42, ry: 52, col: [132, 98, 56],  a: 0.62 },
+        { x:  0.00, y:  2, rx: 0.52, ry: 58, col: [152, 118, 70], a: 0.68 },
+        { x:  0.26, y: -1, rx: 0.44, ry: 52, col: [138, 104, 60], a: 0.62 },
+        { x:  0.54, y:  5, rx: 0.46, ry: 48, col: [110, 82, 46],  a: 0.54 },
+        { x: -0.14, y: 16, rx: 0.68, ry: 44, col: [114, 84, 46],  a: 0.72 },
+        { x:  0.16, y: 14, rx: 0.66, ry: 46, col: [104, 76, 42],  a: 0.70 },
+        { x:  0.00, y: -8, rx: 0.88, ry: 66, col: [176, 144, 96], a: 0.24 }
+      ];
 
       ctx.save();
-      const bg = ctx.createLinearGradient(0, topEdge, 0, botEdge);
-      bg.addColorStop(0.0,  "rgba(126, 94, 54, 0)");
-      bg.addColorStop(0.42, "rgba(116, 84, 46, 0.72)");
-      bg.addColorStop(0.68, "rgba(104, 74, 40, 0.94)");
-      bg.addColorStop(1.0,  "rgba(92, 65, 36, 0)");
-      ctx.fillStyle = bg;
+      for (let i = 0; i < puffs.length; i++) {
+        const p = puffs[i];
+        const drift = Math.sin(time * 0.22 + i * 1.7) * 14;
+        const cx = b1.drawW * p.x + drift;
+        const cy = paintedBotY - sink * 0.35 + p.y * scale;
+        const rx = b1.drawW * p.rx * (0.85 + scale * 0.25);
+        const ry = p.ry * (0.7 + scale * 0.45);
+        const [r, g, b] = p.col;
 
-      ctx.beginPath();
-      ctx.moveTo(-b1.drawW * 0.58, botEdge);
-      ctx.quadraticCurveTo(-b1.drawW * 0.32, topEdge - 6, -b1.drawW * 0.06, topEdge + 4);
-      ctx.quadraticCurveTo(b1.drawW * 0.22, topEdge + 10, b1.drawW * 0.60, topEdge - 2);
-      ctx.lineTo(b1.drawW * 0.64, botEdge);
-      ctx.closePath();
-      ctx.fill();
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(1, ry / rx);
+        const grad = ctx.createRadialGradient(0, 0, rx * 0.08, 0, 0, rx);
+        grad.addColorStop(0.0,  `rgba(${r},${g},${b},${p.a})`);
+        grad.addColorStop(0.42, `rgba(${r},${g},${b},${(p.a * 0.62).toFixed(3)})`);
+        grad.addColorStop(0.75, `rgba(${r},${g},${b},${(p.a * 0.18).toFixed(3)})`);
+        grad.addColorStop(1.0,  `rgba(${r},${g},${b},0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, rx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
       ctx.restore();
     }
 

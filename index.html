@@ -544,8 +544,7 @@
         slot.ready = true;
         renderLayerList();
         if ((key === "tier" || key === "summit") && !userMovedCam) {
-          if (pendingBrickParam && memes.length) focusBrick(pendingBrickParam, !brickModalOpenedFromParam);
-          else fitWholeTower(false);
+          applyDefaultCamera(false);
         }
         if (res.hasWhiteBg) showToast(`⚠️ У ${key} белый фон — нужен прозрачный PNG/WebP!`);
       };
@@ -758,9 +757,26 @@
       return true;
     }
 
+    function applyDefaultCamera(instant = false) {
+      if (pendingBrickParam && memes.length && focusBrick(pendingBrickParam, !brickModalOpenedFromParam)) return;
+      const tiers = getTotalTiers();
+      if (tiers <= 4) {
+        fitWholeTower(instant);
+        return;
+      }
+      const isPortrait = viewH > viewW;
+      const zoom = isPortrait
+        ? clamp(viewW / 620, 0.54, 0.85)
+        : clamp(Math.min(viewW / 1280, viewH / 980), 0.62, 0.76);
+      const topY = getSummitTopY(tiers);
+      const topPadFrac = isPortrait ? 0.40 : 0.44;
+      const goal = { x: 0, y: topY + (viewH * topPadFrac) / zoom, zoom };
+      if (instant) { Object.assign(cam, goal); targetCam = null; }
+      else targetCam = goal;
+    }
+
     function handleInitialCamera() {
-      if (pendingBrickParam && focusBrick(pendingBrickParam, true)) return;
-      fitWholeTower(true);
+      applyDefaultCamera(true);
     }
 
     async function initDataAndRealtime() {
@@ -955,11 +971,11 @@
 
     function fitWholeTower(instant = false) {
       const tiers = getTotalTiers();
-      const topY = getSummitTopY(tiers) - 42;
+      const topY = getSummitTopY(tiers) - 36;
       const isPortrait = viewH > viewW;
-      const botY = isPortrait ? 205 : 265;
-      const targetW = isPortrait ? 760 : 1180;
-      const zoom = clamp(Math.min((viewH * (isPortrait ? 0.78 : 0.88)) / (botY - topY), (viewW * 0.94) / targetW), 0.32, 1.25);
+      const botY = isPortrait ? 165 : 195;
+      const targetW = isPortrait ? 720 : 1080;
+      const zoom = clamp(Math.min((viewH * (isPortrait ? 0.82 : 0.90)) / (botY - topY), (viewW * 0.94) / targetW), 0.08, 1.25);
       const goal = { x: 0, y: (topY + botY) / 2, zoom };
       if (instant) { Object.assign(cam, goal); targetCam = null; }
       else targetCam = goal;
@@ -1611,7 +1627,7 @@
           const mx = (pts[0].x + pts[1].x) / 2, my = (pts[0].y + pts[1].y) / 2;
           if (lastPinchDist) {
             const before = screenToWorld(mx, my);
-            cam.zoom = clamp(cam.zoom * (dist / lastPinchDist), 0.3, 4.4);
+            cam.zoom = clamp(cam.zoom * (dist / lastPinchDist), 0.08, 4.4);
             cam.x = before.x - (mx - viewW / 2) / cam.zoom;
             cam.y = before.y - (my - viewH / 2) / cam.zoom;
           }
@@ -1645,12 +1661,12 @@
       targetCam = null;
       userMovedCam = true;
       const before = screenToWorld(e.clientX, e.clientY);
-      cam.zoom = clamp(cam.zoom * (e.deltaY < 0 ? 1.14 : 0.88), 0.3, 4.4);
+      cam.zoom = clamp(cam.zoom * (e.deltaY < 0 ? 1.14 : 0.88), 0.08, 4.4);
       cam.x = before.x - (e.clientX - viewW / 2) / cam.zoom;
       cam.y = before.y - (e.clientY - viewH / 2) / cam.zoom;
     }, { passive: false });
 
-    function zoomCenter(factor) { userMovedCam = true; targetCam = { x: cam.x, y: cam.y, zoom: clamp(cam.zoom * factor, 0.3, 4.4) }; }
+    function zoomCenter(factor) { userMovedCam = true; targetCam = { x: cam.x, y: cam.y, zoom: clamp(cam.zoom * factor, 0.08, 4.4) }; }
     function openAddModal() { document.getElementById("formError").textContent = ""; document.getElementById("addModal").classList.add("open"); }
 
     function closeModals() {

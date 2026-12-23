@@ -11,7 +11,6 @@
       --parchment: #efe1c4;
       --brass: #c99d4e;
       --brass-light: #edd08c;
-      --umber: #241911;
     }
 
     * { box-sizing: border-box; }
@@ -43,7 +42,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 5;
-      background: radial-gradient(ellipse at 50% 48%, transparent 52%, rgba(16, 11, 7, 0.56) 100%);
+      background: radial-gradient(ellipse at 50% 48%, transparent 56%, rgba(16, 11, 7, 0.48) 100%);
     }
 
     .cartouche {
@@ -60,31 +59,14 @@
       backdrop-filter: blur(6px);
     }
 
-    .cartouche-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .cartouche h1 {
-      margin: 0;
-      font-size: clamp(14px, 3vw, 18px);
-      letter-spacing: 0.4px;
-      color: var(--brass-light);
-    }
+    .cartouche-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .cartouche h1 { margin: 0; font-size: clamp(14px, 3vw, 18px); letter-spacing: 0.4px; color: var(--brass-light); }
 
     .conn-badge {
-      font-size: 10px;
-      padding: 2px 7px;
-      border-radius: 999px;
+      font-size: 10px; padding: 2px 7px; border-radius: 999px;
       border: 1px solid rgba(201, 157, 78, 0.45);
-      color: #e9d1a0;
-      background: rgba(255, 232, 180, 0.08);
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      color: #e9d1a0; background: rgba(255, 232, 180, 0.08);
+      white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
     }
     .conn-dot { width: 6px; height: 6px; border-radius: 50%; background: #d9a14a; }
     .conn-badge.live .conn-dot { background: #64c977; box-shadow: 0 0 6px #64c977; }
@@ -92,322 +74,147 @@
 
     .cartouche .sub { margin-top: 3px; font-size: 11px; color: #d6c29d; font-style: italic; }
     .cartouche .metrics {
-      margin-top: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 11px;
-      color: #ead5ad;
-      border-top: 1px solid rgba(201, 157, 78, 0.28);
-      padding-top: 5px;
+      margin-top: 6px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px;
+      color: #ead5ad; border-top: 1px solid rgba(201, 157, 78, 0.28); padding-top: 5px;
     }
 
-    /* Кнопка студии слоёв */
     .studio-toggle {
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 26;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 8px 12px;
-      color: var(--brass-light);
-      background: rgba(34, 23, 15, 0.9);
-      border: 1.5px solid var(--brass);
-      border-radius: 4px;
-      cursor: pointer;
+      position: fixed; top: 14px; right: 14px; z-index: 26;
+      font-family: inherit; font-size: 12px; font-weight: 700; padding: 8px 12px;
+      color: var(--brass-light); background: rgba(34, 23, 15, 0.9);
+      border: 1.5px solid var(--brass); border-radius: 4px; cursor: pointer;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
-    .studio-toggle:hover { background: rgba(58, 39, 25, 0.95); }
 
-    /* Выдвижная панель калибровки масляных слоёв */
     .studio-panel {
-      position: fixed;
-      top: 58px;
-      right: 14px;
-      z-index: 25;
-      width: min(92vw, 310px);
-      max-height: calc(100vh - 135px);
-      overflow-y: auto;
+      position: fixed; top: 58px; right: 14px; z-index: 25;
+      width: min(92vw, 315px); max-height: calc(100vh - 135px); overflow-y: auto;
       padding: 12px 14px;
-      background: linear-gradient(180deg, rgba(40, 27, 18, 0.95), rgba(22, 14, 9, 0.97));
-      border: 1.5px solid var(--brass);
-      border-radius: 4px;
+      background: linear-gradient(180deg, rgba(40, 27, 18, 0.96), rgba(22, 14, 9, 0.98));
+      border: 1.5px solid var(--brass); border-radius: 4px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
-      display: none;
-      font-size: 12px;
-      user-select: text;
-      -webkit-user-select: text;
+      display: none; font-size: 12px; user-select: text; -webkit-user-select: text;
     }
     .studio-panel.open { display: block; }
     .studio-panel h3 {
-      margin: 0 0 8px;
-      font-size: 13.5px;
-      color: var(--brass-light);
-      border-bottom: 1px solid rgba(201, 157, 78, 0.3);
-      padding-bottom: 5px;
+      margin: 0 0 8px; font-size: 13px; color: var(--brass-light);
+      border-bottom: 1px solid rgba(201, 157, 78, 0.3); padding-bottom: 4px;
     }
 
     .layer-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 0;
-      border-bottom: 1px solid rgba(255, 232, 185, 0.08);
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px;
+      padding: 5px 0; border-bottom: 1px solid rgba(255, 232, 185, 0.08);
     }
     .layer-name { font-weight: 700; color: #f0dfbd; }
     .layer-state { font-size: 10px; color: #d5ba89; font-style: italic; }
     .layer-state.art { color: #7cd48e; }
+    .layer-state.warn { color: #f0a875; }
     .file-pill {
-      font-size: 10.5px;
-      padding: 3px 8px;
-      border: 1px solid rgba(201, 157, 78, 0.5);
-      border-radius: 3px;
-      color: var(--brass-light);
-      background: rgba(255, 232, 175, 0.08);
-      cursor: pointer;
+      font-size: 10.5px; padding: 3px 8px; border: 1px solid rgba(201, 157, 78, 0.5);
+      border-radius: 3px; color: var(--brass-light); background: rgba(255, 232, 175, 0.08); cursor: pointer;
     }
     .file-pill input { display: none; }
 
-    .studio-check {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin: 7px 0;
-      cursor: pointer;
-      color: #e6d1a8;
-    }
-
-    .slider-row {
-      margin: 7px 0;
-    }
-    .slider-row label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: #dfc89b;
-      margin-bottom: 2px;
-    }
-    .slider-row input[type="range"] {
-      width: 100%;
-      accent-color: #d9a94e;
-    }
+    .studio-check { display: flex; align-items: center; gap: 7px; margin: 6px 0; cursor: pointer; color: #e6d1a8; }
+    .slider-row { margin: 6px 0; }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 10.5px; color: #dfc89b; margin-bottom: 1px; }
+    .slider-row input[type="range"] { width: 100%; accent-color: #d9a94e; }
 
     .toast {
-      position: fixed;
-      top: 62px;
-      left: 50%;
-      transform: translate(-50%, -8px);
-      z-index: 35;
-      max-width: 90vw;
-      padding: 8px 14px;
+      position: fixed; top: 62px; left: 50%; transform: translate(-50%, -8px); z-index: 35;
+      max-width: 90vw; padding: 8px 14px;
       background: linear-gradient(180deg, rgba(48, 32, 20, 0.96), rgba(28, 18, 11, 0.97));
-      border: 1px solid var(--brass);
-      border-radius: 4px;
-      font-size: 12px;
-      color: var(--brass-light);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
-      opacity: 0;
-      pointer-events: none;
+      border: 1px solid var(--brass); border-radius: 4px; font-size: 12px; color: var(--brass-light);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55); opacity: 0; pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     .tooltip {
-      position: fixed;
-      z-index: 25;
-      pointer-events: none;
-      max-width: 250px;
-      padding: 7px 10px;
-      background: linear-gradient(180deg, #f3e4c6, #d9bf90);
-      color: var(--ink);
-      border: 1.5px solid #6b4822;
-      border-radius: 3px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      font-size: 12px;
-      line-height: 1.25;
-      opacity: 0;
-      transition: opacity 0.12s ease;
+      position: fixed; z-index: 25; pointer-events: none; max-width: 250px; padding: 7px 10px;
+      background: linear-gradient(180deg, #f3e4c6, #d9bf90); color: var(--ink);
+      border: 1.5px solid #6b4822; border-radius: 3px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      font-size: 12px; line-height: 1.25; opacity: 0; transition: opacity 0.12s ease;
     }
     .tooltip.show { opacity: 1; }
     .tooltip .meta { margin-top: 3px; font-size: 10px; font-style: italic; color: #5c3f20; }
 
     .dock {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 8px;
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 20;
+      display: flex; align-items: center; gap: 6px; padding: 6px 8px;
       background: linear-gradient(180deg, rgba(44, 30, 20, 0.92), rgba(24, 16, 10, 0.95));
-      border: 1.5px solid var(--brass);
-      border-radius: 4px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.58);
-      max-width: 96vw;
+      border: 1.5px solid var(--brass); border-radius: 4px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.58); max-width: 96vw;
     }
 
     .btn {
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 8px 12px;
-      border: 1px solid rgba(201, 157, 78, 0.4);
-      border-radius: 3px;
-      background: rgba(255, 240, 200, 0.08);
-      color: var(--parchment);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s ease, transform 0.12s ease;
+      font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 12px;
+      border: 1px solid rgba(201, 157, 78, 0.4); border-radius: 3px;
+      background: rgba(255, 240, 200, 0.08); color: var(--parchment); cursor: pointer; white-space: nowrap;
     }
     .btn:hover { background: rgba(255, 240, 200, 0.18); }
-    .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.6; cursor: wait; }
-
     .btn-primary {
-      background: linear-gradient(180deg, #dfba69, #a6742b);
-      color: #211509;
-      border-color: #f3d997;
-      padding: 8px 16px;
-      box-shadow: 0 3px 12px rgba(201, 157, 78, 0.35);
+      background: linear-gradient(180deg, #dfba69, #a6742b); color: #211509;
+      border-color: #f3d997; padding: 8px 16px; box-shadow: 0 3px 12px rgba(201, 157, 78, 0.35);
     }
-    .btn-primary:hover { background: linear-gradient(180deg, #ecc97b, #b88334); }
 
     .zoom-box {
-      position: fixed;
-      right: 14px;
-      bottom: 14px;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      background: rgba(30, 20, 13, 0.9);
-      border: 1.5px solid var(--brass);
-      border-radius: 4px;
-      overflow: hidden;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      position: fixed; right: 14px; bottom: 14px; z-index: 20; display: flex; align-items: center;
+      background: rgba(30, 20, 13, 0.9); border: 1.5px solid var(--brass); border-radius: 4px; overflow: hidden;
     }
     .zoom-box button {
-      border: 0;
-      background: transparent;
-      color: var(--brass-light);
-      font-family: inherit;
-      font-size: 16px;
-      width: 30px;
-      height: 30px;
-      cursor: pointer;
+      border: 0; background: transparent; color: var(--brass-light);
+      font-family: inherit; font-size: 16px; width: 30px; height: 30px; cursor: pointer;
     }
-    .zoom-box button:hover { background: rgba(255, 232, 175, 0.12); }
     .zoom-box span {
-      min-width: 44px;
-      text-align: center;
-      font-size: 11px;
-      color: #e4cfa3;
-      border-left: 1px solid rgba(201, 157, 78, 0.3);
-      border-right: 1px solid rgba(201, 157, 78, 0.3);
-      line-height: 30px;
+      min-width: 44px; text-align: center; font-size: 11px; color: #e4cfa3;
+      border-left: 1px solid rgba(201, 157, 78, 0.3); border-right: 1px solid rgba(201, 157, 78, 0.3); line-height: 30px;
     }
 
     .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(16, 10, 6, 0.8);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; z-index: 50; background: rgba(16, 10, 6, 0.8);
+      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-overlay.open { display: flex; }
 
     .modal {
-      width: min(100%, 440px);
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 20px;
-      background: linear-gradient(180deg, #332317, #1f140d);
-      border: 2px solid var(--brass);
+      width: min(100%, 440px); max-height: 90vh; overflow-y: auto; padding: 20px;
+      background: linear-gradient(180deg, #332317, #1f140d); border: 2px solid var(--brass);
       box-shadow: inset 0 0 0 2px #1a110a, inset 0 0 0 3px rgba(237, 208, 140, 0.3), 0 28px 66px rgba(0, 0, 0, 0.75);
-      border-radius: 4px;
-      color: var(--parchment);
-      user-select: text;
-      -webkit-user-select: text;
+      border-radius: 4px; color: var(--parchment); user-select: text; -webkit-user-select: text;
     }
-
     .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(201, 157, 78, 0.35);
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(201, 157, 78, 0.35);
     }
     .modal-head h2 { margin: 0; font-size: 19px; color: var(--brass-light); }
     .close-btn {
-      background: transparent;
-      color: var(--brass-light);
-      border: 1px solid rgba(201, 157, 78, 0.45);
-      width: 30px; height: 30px; border-radius: 3px;
-      font-size: 18px; line-height: 1; cursor: pointer;
+      background: transparent; color: var(--brass-light); border: 1px solid rgba(201, 157, 78, 0.45);
+      width: 30px; height: 30px; border-radius: 3px; font-size: 18px; line-height: 1; cursor: pointer;
     }
 
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 12px; color: #dfc89c; margin-bottom: 4px; font-style: italic; }
     .field input, .field textarea, .field select {
-      width: 100%;
-      font: inherit;
-      font-size: 13.5px;
-      color: #fdf3de;
-      background: rgba(14, 9, 5, 0.55);
-      border: 1px solid rgba(201, 157, 78, 0.45);
-      border-radius: 3px;
-      padding: 9px 10px;
+      width: 100%; font: inherit; font-size: 13.5px; color: #fdf3de;
+      background: rgba(14, 9, 5, 0.55); border: 1px solid rgba(201, 157, 78, 0.45); border-radius: 3px; padding: 9px 10px;
     }
     .field select option { background: #26180f; color: #f6e7c8; }
-
     .error-msg { color: #f3a18d; font-size: 12.5px; min-height: 16px; margin-bottom: 8px; }
 
     .frame-img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: contain;
-      display: block;
-      background: #140d08;
-      border: 3px solid #7d5b2d;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
-      margin-bottom: 10px;
+      width: 100%; max-height: 360px; object-fit: contain; display: block;
+      background: #140d08; border: 3px solid #7d5b2d; margin-bottom: 10px;
     }
     .frame-tablet {
-      width: 100%;
-      min-height: 190px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 26px 20px;
-      border: 3px solid #8a6432;
-      background: linear-gradient(155deg, #4b311e, #2a1a10);
-      color: #f7e6c4;
-      font-size: 19px;
-      line-height: 1.32;
-      margin-bottom: 10px;
-      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.55);
+      width: 100%; min-height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 26px 20px; border: 3px solid #8a6432;
+      background: linear-gradient(155deg, #4b311e, #2a1a10); color: #f7e6c4; font-size: 19px; line-height: 1.32; margin-bottom: 10px;
     }
     .view-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(201, 157, 78, 0.28);
-      font-size: 12.5px;
-      color: #d9c39b;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(201, 157, 78, 0.28); font-size: 12.5px; color: #d9c39b;
     }
 
     @media (max-width: 680px) {
@@ -437,62 +244,30 @@
     </div>
   </aside>
 
-  <button class="studio-toggle" id="studioToggle" title="Подключить масляные слои (клавиша C)">Слои</button>
+  <button class="studio-toggle" id="studioToggle" title="Калибровка слоёв (клавиша C)">Слои</button>
 
-  <!-- Панель гибридных слоёв и калибровки -->
   <aside class="studio-panel" id="studioPanel">
-    <h3>Масляные слои (гибрид)</h3>
+    <h3>Масляные слои</h3>
     <div id="layerList"></div>
 
-    <h3 style="margin-top:12px;">Калибровка арок</h3>
-    <label class="studio-check">
-      <input type="checkbox" id="chkCutout" />
-      <span>Арки с вырезом (tier.png поверх мемов)</span>
-    </label>
-    <label class="studio-check">
-      <input type="checkbox" id="chkRock" checked />
-      <span>Процедурная скала у основания</span>
-    </label>
-    <label class="studio-check">
-      <input type="checkbox" id="chkGuides" />
-      <span>Показать сетку рамок и арок</span>
-    </label>
+    <h3 style="margin-top:10px;">Подгонка слоёв</h3>
+    <label class="studio-check"><input type="checkbox" id="chkCutout" /><span>Арки с вырезом (PNG поверх мемов)</span></label>
+    <label class="studio-check"><input type="checkbox" id="chkGuides" /><span>Показать рамки арок</span></label>
 
-    <div class="slider-row">
-      <label><span>Ширина арок</span><span id="valArchW">0.128</span></label>
-      <input type="range" id="rngArchW" min="0.07" max="0.19" step="0.002" value="0.128" />
-    </div>
-    <div class="slider-row">
-      <label><span>Разнос арок</span><span id="valSpread">0.440</span></label>
-      <input type="range" id="rngSpread" min="0.24" max="0.52" step="0.005" value="0.44" />
-    </div>
-    <div class="slider-row">
-      <label><span>Сдвиг арок вверх/вниз</span><span id="valTop">0.200</span></label>
-      <input type="range" id="rngTop" min="0.04" max="0.55" step="0.005" value="0.2" />
-    </div>
-    <div class="slider-row">
-      <label><span>Высота арок</span><span id="valArchH">0.545</span></label>
-      <input type="range" id="rngArchH" min="0.28" max="0.82" step="0.005" value="0.545" />
-    </div>
-    <div class="slider-row">
-      <label><span>Масштаб tier.webp</span><span id="valTierS">1.08</span></label>
-      <input type="range" id="rngTierS" min="0.85" max="1.35" step="0.01" value="1.08" />
-    </div>
-    <div class="slider-row">
-      <label><span>Смещение landscape Y</span><span id="valLandY">195</span></label>
-      <input type="range" id="rngLandY" min="-150" max="420" step="5" value="195" />
-    </div>
-    <div class="slider-row">
-      <label><span>Смещение summit Y</span><span id="valSumY">34</span></label>
-      <input type="range" id="rngSumY" min="-90" max="140" step="2" value="34" />
-    </div>
+    <div class="slider-row"><label><span>Стык ярусов (overlap)</span><span id="vOverlap">0.15</span></label><input type="range" id="rOverlap" min="0" max="0.38" step="0.01" /></div>
+    <div class="slider-row"><label><span>Арки: сдвиг X</span><span id="vAX">0.000</span></label><input type="range" id="rAX" min="-0.08" max="0.08" step="0.002" /></div>
+    <div class="slider-row"><label><span>Арки: сдвиг Y</span><span id="vAY">0.000</span></label><input type="range" id="rAY" min="-0.15" max="0.15" step="0.002" /></div>
+    <div class="slider-row"><label><span>Арки: разброс</span><span id="vASpr">1.00</span></label><input type="range" id="rASpr" min="0.80" max="1.20" step="0.01" /></div>
+    <div class="slider-row"><label><span>Арки: ширина ×</span><span id="vAW">1.00</span></label><input type="range" id="rAW" min="0.65" max="1.45" step="0.01" /></div>
+    <div class="slider-row"><label><span>Арки: высота ×</span><span id="vAH">1.00</span></label><input type="range" id="rAH" min="0.65" max="1.45" step="0.01" /></div>
+    <div class="slider-row"><label><span>Верхушка: масштаб</span><span id="vSumS">1.08</span></label><input type="range" id="rSumS" min="0.80" max="1.40" step="0.01" /></div>
+    <div class="slider-row"><label><span>Верхушка: сдвиг Y</span><span id="vSumY">44</span></label><input type="range" id="rSumY" min="-60" max="160" step="2" /></div>
+    <div class="slider-row"><label><span>Ландшафт: сдвиг X</span><span id="vLandX">140</span></label><input type="range" id="rLandX" min="-350" max="350" step="5" /></div>
+    <div class="slider-row"><label><span>Ландшафт: сдвиг Y</span><span id="vLandY">245</span></label><input type="range" id="rLandY" min="-60" max="460" step="5" /></div>
+    <div class="slider-row"><label><span>Нимрод: ширина</span><span id="vFgW">1080</span></label><input type="range" id="rFgW" min="700" max="1800" step="10" /></div>
+    <div class="slider-row"><label><span>Нимрод: сдвиг Y</span><span id="vFgY">240</span></label><input type="range" id="rFgY" min="40" max="460" step="5" /></div>
 
-    <button class="btn btn-primary" id="btnCopyConfig" style="width:100%;margin-top:8px;">
-      Скопировать ART_CONFIG
-    </button>
-    <div style="margin-top:6px;font-size:10px;opacity:0.75;line-height:1.3;">
-      Сюда можно подгрузить локальные PNG/WebP для предпросмотра. Чтобы они сохранились навсегда — положи их в папку <code>./assets/</code> и вставь скопированный конфиг в код.
-    </div>
+    <button class="btn btn-primary" id="btnCopyConfig" style="width:100%;margin-top:8px;">Скопировать ART_CONFIG</button>
   </aside>
 
   <div class="toast" id="toast"></div>
@@ -519,37 +294,20 @@
         <button class="close-btn" data-close="addModal" aria-label="Закрыть">&times;</button>
       </div>
       <form id="addForm">
-        <div class="field">
-          <label for="memeFile">Картинка или GIF (до 2 МБ; сжимается в WebP)</label>
-          <input type="file" id="memeFile" accept="image/jpeg,image/png,image/webp,image/gif" />
-        </div>
-        <div class="field">
-          <label for="memeUrl">…или ссылка на изображение</label>
-          <input type="url" id="memeUrl" placeholder="https://..." />
-        </div>
-        <div class="field">
-          <label for="memeCaption">Надпись на фреске</label>
-          <textarea id="memeCaption" rows="2" maxlength="120" placeholder="Оставь слово будущим зодчим"></textarea>
-        </div>
+        <div class="field"><label for="memeFile">Картинка или GIF (до 2 МБ; сжимается в WebP)</label><input type="file" id="memeFile" accept="image/jpeg,image/png,image/webp,image/gif" /></div>
+        <div class="field"><label for="memeUrl">…или ссылка на изображение</label><input type="url" id="memeUrl" placeholder="https://..." /></div>
+        <div class="field"><label for="memeCaption">Надпись на фреске</label><textarea id="memeCaption" rows="2" maxlength="120" placeholder="Оставь слово будущим зодчим"></textarea></div>
         <div class="field">
           <label for="memeDialect">Диалект (язык)</label>
           <select id="memeDialect">
-            <option value="Классика">Классика</option>
-            <option value="Жиза">Жиза</option>
-            <option value="Постирония">Постирония</option>
-            <option value="Абсурд">Абсурд</option>
-            <option value="Брейнрот">Брейнрот</option>
-            <option value="Древний">Древний</option>
+            <option value="Классика">Классика</option><option value="Жиза">Жиза</option>
+            <option value="Постирония">Постирония</option><option value="Абсурд">Абсурд</option>
+            <option value="Брейнрот">Брейнрот</option><option value="Древний">Древний</option>
           </select>
         </div>
-        <div class="field">
-          <label for="memeAuthor">Зодчий</label>
-          <input type="text" id="memeAuthor" maxlength="24" placeholder="Каменщик из гавани" />
-        </div>
+        <div class="field"><label for="memeAuthor">Зодчий</label><input type="text" id="memeAuthor" maxlength="24" placeholder="Каменщик из гавани" /></div>
         <div class="error-msg" id="formError"></div>
-        <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;padding:10px;">
-          Поднять краном в стену
-        </button>
+        <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;padding:10px;">Поднять краном в стену</button>
       </form>
     </div>
   </div>
@@ -557,86 +315,133 @@
   <!-- Модалка просмотра -->
   <div class="modal-overlay" id="viewModal">
     <div class="modal">
-      <div class="modal-head">
-        <h2 id="viewTitle">Ярус I</h2>
-        <button class="close-btn" data-close="viewModal" aria-label="Закрыть">&times;</button>
-      </div>
+      <div class="modal-head"><h2 id="viewTitle">Ярус I</h2><button class="close-btn" data-close="viewModal" aria-label="Закрыть">&times;</button></div>
       <div id="viewBody"></div>
-      <div class="view-footer">
-        <div id="viewMeta"></div>
-        <button class="btn btn-primary" id="likeBtn">Огней: 0</button>
-      </div>
+      <div class="view-footer"><div id="viewMeta"></div><button class="btn btn-primary" id="likeBtn">Огней: 0</button></div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // 1. SUPABASE (вставь ключи из Settings → API Keys; SQL — из прошлого шага)
+    // 1. SUPABASE (твои рабочие настройки с сайта уже вставлены)
     // =========================================================================
     const SUPABASE_CONFIG = {
       url: "https://dpmtipxmxwwphniqcwlh.supabase.co",
       publishableKey: "sb_publishable_2aUHHDMh2CYwXrUkcSlWdA_Zo4rVOEK",
       bucket: "memes",
-      initialStatus: "approved", // поменяй на "pending" для ручной премодерации
+      initialStatus: "approved",
       maxFetch: 500
     };
 
     // =========================================================================
-    // 2. МАНИФЕСТ МАСЛЯНЫХ СЛОЁВ (гибридный движок)
-    // Положи файлы в ./assets/ — движок подхватит их сам!
-    // Если какого-то файла нет, рисуется процедурный брейгелевский слой.
+    // 2. МАНИФЕСТ 5 МАСЛЯНЫХ СЛОЁВ (если .png — замени расширение ниже)
     // =========================================================================
     const ART_ASSETS = {
-      sky:        { label: "1. Небо (sky.webp)",         src: "./assets/sky.webp" },
-      landscape:  { label: "2. Гавань/мир (landscape)",  src: "./assets/landscape.webp" },
-      tier:       { label: "3. Ярус арок (tier.webp)",   src: "./assets/tier.webp" },
-      summit:     { label: "4. Верхушка (summit.webp)",  src: "./assets/summit.webp" },
-      foreground: { label: "5. Нимрод (foreground)",     src: "./assets/foreground.webp" }
+      sky:        { label: "1. Небо (sky.webp)",         src: "./assets/sky.webp",        cutout: false },
+      landscape:  { label: "2. Гавань/долина",           src: "./assets/landscape.webp",  cutout: true },
+      tier:       { label: "3. Ярус с 5 арками",         src: "./assets/tier.webp",       cutout: true },
+      summit:     { label: "4. Верхушка с кранами",      src: "./assets/summit.webp",     cutout: true },
+      foreground: { label: "5. Нимрод и дуб",            src: "./assets/foreground.webp", cutout: true }
     };
 
-    // Параметры подгонки арок под твой нарисованный tier.webp (копируются из панели «Слои»)
+    // Точная раскладка 5 арок внутри твоего обрезанного tier.webp
+    // (координаты 0..1 относительно самой нарисованной стены без пустых полей)
+    const TIER_ARCH_SLOTS = [
+      { cx: 0.126, top: 0.295, w: 0.056, h: 0.32 },
+      { cx: 0.279, top: 0.285, w: 0.072, h: 0.33 },
+      { cx: 0.489, top: 0.285, w: 0.088, h: 0.33 },
+      { cx: 0.697, top: 0.285, w: 0.072, h: 0.33 },
+      { cx: 0.839, top: 0.295, w: 0.056, h: 0.31 }
+    ];
+
     const ART_CONFIG = {
-      tierMaskCutout: false, // true — если в tier.webp арки вырезаны прозрачными
-      showProceduralRock: true,
+      tierMaskCutout: false,
       showGuides: false,
-      tierScaleX: 1.08,
-      tierOverlap: 0.16,
-      archWidthFrac: 0.128,
-      archSpreadFrac: 0.44,
-      archTopFrac: 0.2,
-      archHeightFrac: 0.545,
-      landscapeWorldWidth: 2200,
-      landscapeBottomY: 195,
-      summitScaleX: 1.16,
-      summitOffsetY: 34,
-      foregroundWorldWidth: 1650,
-      foregroundBottomY: 265
+      tierScaleX: 1.0,
+      tierOverlapFrac: 0.15,
+      archOffsetX: 0.0,
+      archOffsetY: 0.0,
+      archSpreadMul: 1.0,
+      archScaleW: 1.0,
+      archScaleH: 1.0,
+      summitScaleX: 1.08,
+      summitOffsetY: 44,
+      landscapeWorldWidth: 2050,
+      landscapeOffsetX: 140,
+      landscapeBottomY: 245,
+      foregroundWorldWidth: 1080,
+      foregroundOffsetX: -120,
+      foregroundBottomY: 240
     };
 
-    // --- Инициализация ассетов ---
+    // --- Загрузка ассетов + автообрезка прозрачных полей ---
     const assetStore = {};
     for (const key of Object.keys(ART_ASSETS)) {
-      assetStore[key] = { img: null, ready: false, failed: false, previewName: null };
+      assetStore[key] = { img: null, ready: false, crop: null, hasWhiteBg: false, previewName: null };
       loadAssetUrl(key, ART_ASSETS[key].src, null);
+    }
+
+    function detectTrimCrop(img, shouldTrim) {
+      const full = { x: 0, y: 0, w: img.width, h: img.height, hasWhiteBg: false };
+      if (!shouldTrim) return full;
+      try {
+        const s = Math.min(1, 420 / Math.max(img.width, img.height));
+        const cw = Math.max(1, Math.round(img.width * s));
+        const ch = Math.max(1, Math.round(img.height * s));
+        const tc = document.createElement("canvas");
+        tc.width = cw; tc.height = ch;
+        const tctx = tc.getContext("2d");
+        tctx.drawImage(img, 0, 0, cw, ch);
+        const data = tctx.getImageData(0, 0, cw, ch).data;
+
+        // Проверяем, не остался ли в углу непрозрачный белый фон
+        const r0 = data[0], g0 = data[1], b0 = data[2], a0 = data[3];
+        if (a0 > 240 && r0 > 235 && g0 > 235 && b0 > 235) {
+          full.hasWhiteBg = true;
+          return full;
+        }
+
+        let minX = cw, minY = ch, maxX = -1, maxY = -1;
+        for (let y = 0; y < ch; y++) {
+          for (let x = 0; x < cw; x++) {
+            const a = data[(y * cw + x) * 4 + 3];
+            if (a > 24) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+        if (maxX <= minX || maxY <= minY) return full;
+
+        return {
+          x: Math.floor(minX / s),
+          y: Math.floor(minY / s),
+          w: Math.ceil((maxX - minX + 1) / s),
+          h: Math.ceil((maxY - minY + 1) / s),
+          hasWhiteBg: false
+        };
+      } catch (e) {
+        return full;
+      }
     }
 
     function loadAssetUrl(key, url, previewName) {
       const slot = assetStore[key];
-      slot.ready = false;
-      slot.failed = false;
-      slot.previewName = previewName;
+      slot.ready = false; slot.previewName = previewName;
       const img = new Image();
       img.onload = () => {
+        const res = detectTrimCrop(img, ART_ASSETS[key].cutout);
         slot.img = img;
+        slot.crop = { x: res.x, y: res.y, w: res.w, h: res.h };
+        slot.hasWhiteBg = res.hasWhiteBg;
         slot.ready = true;
-        slot.failed = false;
         renderLayerList();
+        if (key === "tier" || key === "summit") fitWholeTower(false);
+        if (res.hasWhiteBg) showToast(`⚠️ У ${key} белый фон — лучше сохранить PNG/WebP с прозрачностью!`);
       };
-      img.onerror = () => {
-        slot.ready = false;
-        slot.failed = true;
-        renderLayerList();
-      };
+      img.onerror = () => { slot.ready = false; renderLayerList(); };
       img.src = url;
     }
 
@@ -644,12 +449,16 @@
       return !!(assetStore[key] && assetStore[key].ready && assetStore[key].img);
     }
 
-    // --- Инициализация Supabase ---
+    function drawTrimmed(slot, dx, dy, dw, dh) {
+      const c = slot.crop;
+      ctx.drawImage(slot.img, c.x, c.y, c.w, c.h, dx, dy, dw, dh);
+    }
+
+    // --- Supabase ---
     const isSupabaseConfigured =
       SUPABASE_CONFIG.url.startsWith("https://") &&
       !SUPABASE_CONFIG.url.includes("YOUR_PROJECT") &&
-      SUPABASE_CONFIG.publishableKey.length > 20 &&
-      !SUPABASE_CONFIG.publishableKey.includes("YOUR_PUBLISHABLE_KEY");
+      SUPABASE_CONFIG.publishableKey.length > 20;
 
     const sb = (isSupabaseConfigured && window.supabase)
       ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.publishableKey)
@@ -658,7 +467,7 @@
     const STORAGE_KEY = "babel_bruegel_v2_local";
     const LIKED_KEY = "babel_bruegel_liked_ids";
     const PER_TIER = 5;
-    const TIER_H = 132;
+    const BASE_TIER_H = 132;
     const METERS_PER_TIER = 18;
 
     const SEED_MEMES = [
@@ -679,306 +488,204 @@
     ];
 
     const MOTIF_PALETTES = {
-      crown:     ["#6e4124", "#3b2011", "#e9c46f"],
-      brick:     ["#7a442a", "#412013", "#e2b875"],
-      ship:      ["#384e5c", "#1d2b35", "#e4d1a3"],
-      hourglass: ["#5c4028", "#2c1c11", "#eac676"],
-      cat:       ["#4f4436", "#251f18", "#e7cc8e"],
-      scroll:    ["#634d33", "#312417", "#f0daa0"],
-      eye:       ["#2e4056", "#16212f", "#e8c87a"],
-      moon:      ["#2a324a", "#141827", "#eed89a"],
-      wheel:     ["#603c24", "#2e1b10", "#e2bd74"],
-      flame:     ["#733220", "#39160d", "#f5c066"],
-      tower:     ["#614a35", "#2d2118", "#e9c985"]
+      crown: ["#6e4124","#3b2011","#e9c46f"], brick: ["#7a442a","#412013","#e2b875"],
+      ship: ["#384e5c","#1d2b35","#e4d1a3"], hourglass: ["#5c4028","#2c1c11","#eac676"],
+      cat: ["#4f4436","#251f18","#e7cc8e"], scroll: ["#634d33","#312417","#f0daa0"],
+      eye: ["#2e4056","#16212f","#e8c87a"], moon: ["#2a324a","#141827","#eed89a"],
+      wheel: ["#603c24","#2e1b10","#e2bd74"], flame: ["#733220","#39160d","#f5c066"],
+      tower: ["#614a35","#2d2118","#e9c985"]
     };
 
     const canvas = document.getElementById("worldCanvas");
     const ctx = canvas.getContext("2d");
+    let viewW = window.innerWidth, viewH = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    let viewW = window.innerWidth;
-    let viewH = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    let memes = [];
-    let likedIds = loadLikedIds();
-    const imgCache = new Map();
-    let archHits = [];
-    let hoveredArch = null;
-    let activeMemeId = null;
-    let recentDrop = null;
-    let liveMode = false;
-
-    const cam = { x: 0, y: -165, zoom: 1.0 };
+    let memes = [], likedIds = loadLikedIds(), imgCache = new Map();
+    let archHits = [], hoveredArch = null, activeMemeId = null, recentDrop = null, liveMode = false;
+    const cam = { x: 0, y: -220, zoom: 0.72 };
     let targetCam = null;
 
     const pointers = new Map();
-    let lastPinchDist = null;
-    let dragMoved = 0;
-    let lastDrag = null;
-
-    let masonryPattern = null;
-    let linenCanvas = null;
+    let lastPinchDist = null, dragMoved = 0, lastDrag = null;
+    let masonryPattern = null, linenCanvas = null;
 
     const birds = Array.from({ length: 14 }, (_, i) => ({
-      angle: i * 0.48,
-      radiusX: 160 + (i % 5) * 56,
-      radiusY: 18 + (i % 3) * 14,
-      speed: 0.2 + (i % 5) * 0.055,
-      tierOffset: -18 + (i % 4) * 56,
-      flap: i * 1.3
+      angle: i * 0.48, radiusX: 170 + (i % 5) * 60, radiusY: 22 + (i % 3) * 14,
+      speed: 0.2 + (i % 5) * 0.055, tierOffset: -28 + (i % 4) * 58, flap: i * 1.3
+    }));
+    const clouds = Array.from({ length: 18 }, (_, i) => ({
+      x: -1050 + (i * 130) % 2100, yOffset: -60 - (i % 6) * 80,
+      scale: 0.72 + (i % 4) * 0.36, speed: 2.5 + (i % 5) * 1.4, warm: i % 2 === 0, front: i > 14
+    }));
+    const workers = Array.from({ length: 18 }, (_, i) => ({
+      floor: (i % 3) + 1, progress: (i * 0.19) % 1, dir: i % 2 === 0 ? 1 : -1,
+      speed: 0.02 + (i % 5) * 0.008, tunic: ["#9c2c20","#2f5373","#c9963a","#4e5e32","#75523b"][i % 5]
     }));
 
-    const clouds = Array.from({ length: 22 }, (_, i) => ({
-      x: -1050 + (i * 118) % 2100,
-      yOffset: -55 - (i % 7) * 76,
-      scale: 0.72 + (i % 4) * 0.36,
-      speed: 2.6 + (i % 5) * 1.5,
-      warm: i % 2 === 0,
-      front: i > 17
-    }));
-
-    const workers = Array.from({ length: 20 }, (_, i) => ({
-      floor: (i % 3) + 1,
-      progress: (i * 0.19) % 1,
-      dir: i % 2 === 0 ? 1 : -1,
-      speed: 0.02 + (i % 5) * 0.008,
-      tunic: ["#9c2c20", "#2f5373", "#c9963a", "#4e5e32", "#75523b", "#8a7052"][i % 6],
-      hat: i % 3 === 0
-    }));
-
-    let dustPuffs = [];
-    let time = 0;
-    let toastTimer = null;
+    let dustPuffs = [], time = 0, toastTimer = null;
 
     function showToast(text) {
       const el = document.getElementById("toast");
-      el.textContent = text;
-      el.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+      el.textContent = text; el.classList.add("show");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
     }
-
     function setBadge(mode, text) {
-      const b = document.getElementById("connBadge");
-      b.className = "conn-badge" + (mode ? " " + mode : "");
+      document.getElementById("connBadge").className = "conn-badge" + (mode ? " " + mode : "");
       document.getElementById("connText").textContent = text;
     }
-
     function loadLocalMemes() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
-        }
-      } catch (e) {}
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const p = JSON.parse(raw); if (Array.isArray(p) && p.length) return p; } } catch (e) {}
       return [...SEED_MEMES];
     }
-
-    function saveLocalMemes() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(memes)); return true; }
-      catch (e) { return false; }
-    }
-
-    function loadLikedIds() {
-      try { return new Set(JSON.parse(localStorage.getItem(LIKED_KEY) || "[]")); }
-      catch (e) { return new Set(); }
-    }
-
-    function saveLikedIds() {
-      try { localStorage.setItem(LIKED_KEY, JSON.stringify([...likedIds])); } catch (e) {}
-    }
-
+    function saveLocalMemes() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(memes)); return true; } catch (e) { return false; } }
+    function loadLikedIds() { try { return new Set(JSON.parse(localStorage.getItem(LIKED_KEY) || "[]")); } catch (e) { return new Set(); } }
+    function saveLikedIds() { try { localStorage.setItem(LIKED_KEY, JSON.stringify([...likedIds])); } catch (e) {} }
     function upsertMeme(row) {
-      const idx = memes.findIndex((m) => String(m.id) === String(row.id));
-      if (idx >= 0) { memes[idx] = row; return false; }
-      memes.push(row);
-      return true;
+      const i = memes.findIndex((m) => String(m.id) === String(row.id));
+      if (i >= 0) { memes[i] = row; return false; }
+      memes.push(row); return true;
     }
 
     async function initDataAndRealtime() {
       if (!sb) {
-        memes = loadLocalMemes();
-        liveMode = false;
-        setBadge("", "Демо (локально)");
-        updateMetrics();
-        fitWholeTower(true);
-        return;
+        memes = loadLocalMemes(); liveMode = false; setBadge("", "Демо");
+        updateMetrics(); fitWholeTower(true); return;
       }
-
       setBadge("", "Подключение…");
       try {
-        const { data, error } = await sb
-          .from("memes")
+        const { data, error } = await sb.from("memes")
           .select("id, image_url, motif, caption, author, dialect, votes, created_at")
-          .eq("status", "approved")
-          .order("id", { ascending: true })
-          .limit(SUPABASE_CONFIG.maxFetch);
-
+          .eq("status", "approved").order("id", { ascending: true }).limit(SUPABASE_CONFIG.maxFetch);
         if (error) throw error;
-        memes = data || [];
-        liveMode = true;
-        setBadge("live", "Онлайн · Supabase");
-        updateMetrics();
-        fitWholeTower(true);
+        memes = data || []; liveMode = true; setBadge("live", "Онлайн · Supabase");
+        updateMetrics(); fitWholeTower(true);
 
         sb.channel("babel-live")
           .on("postgres_changes", { event: "INSERT", schema: "public", table: "memes" }, (payload) => {
-            const row = payload.new;
-            if (!row || row.status !== "approved") return;
-            if (upsertMeme(row)) {
-              updateMetrics();
-              triggerDropEffect(row.id);
-              showToast(`Новый кирпич от ${row.author || "зодчего"}`);
-            }
+            const row = payload.new; if (!row || row.status !== "approved") return;
+            if (upsertMeme(row)) { updateMetrics(); triggerDropEffect(row.id); showToast(`Новый кирпич от ${row.author || "зодчего"}`); }
           })
           .on("postgres_changes", { event: "UPDATE", schema: "public", table: "memes" }, (payload) => {
-            const row = payload.new;
-            if (!row) return;
+            const row = payload.new; if (!row) return;
             if (row.status !== "approved") memes = memes.filter((m) => String(m.id) !== String(row.id));
             else upsertMeme(row);
             updateMetrics();
-            if (String(activeMemeId) === String(row.id)) {
-              document.getElementById("likeBtn").textContent = `Огней: ${row.votes || 0}`;
-            }
-          })
-          .subscribe();
+            if (String(activeMemeId) === String(row.id)) document.getElementById("likeBtn").textContent = `Огней: ${row.votes || 0}`;
+          }).subscribe();
       } catch (err) {
-        console.warn("Supabase fallback:", err);
-        memes = loadLocalMemes();
-        liveMode = false;
-        setBadge("err", "Офлайн-демо");
-        showToast("Не удалось связаться с Supabase — включён демо-режим");
-        updateMetrics();
-        fitWholeTower(true);
+        memes = loadLocalMemes(); liveMode = false; setBadge("err", "Офлайн-демо");
+        showToast("Нет связи с Supabase — демо-режим"); updateMetrics(); fitWholeTower(true);
       }
     }
 
     function escapeHtml(s) {
-      return String(s ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
     }
-
-    function seededRand(seed) {
-      let s = Math.abs(seed) % 2147483647;
-      if (s <= 0) s += 2147483646;
-      return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
-    }
-
-    function tierWidth(f) { return 356 + 244 * Math.exp(-(f - 1) * 0.25); }
-    function getTotalTiers() { return Math.max(1, Math.ceil(memes.length / PER_TIER)); }
-
+    function seededRand(seed) { let s = Math.abs(seed) % 2147483647 || 1; return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; }
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
     function roman(n) {
       const map = [[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];
-      let out = "";
-      for (const [v, k] of map) while (n >= v) { out += k; n -= v; }
-      return out || String(n);
+      let o = ""; for (const [v, k] of map) while (n >= v) { o += k; n -= v; } return o || String(n);
     }
 
-    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+    function tierWidth(f) { return 375 + 245 * Math.exp(-(f - 1) * 0.24); }
+    function getTotalTiers() { return Math.max(1, Math.ceil(memes.length / PER_TIER)); }
+
+    // Реальная высота каждого яруса (сохраняет родные пропорции tier.webp!)
+    function getTierStep(f) {
+      if (hasArt("tier")) {
+        const c = assetStore.tier.crop;
+        const drawW = tierWidth(f) * ART_CONFIG.tierScaleX;
+        const drawH = drawW * (c.h / c.w);
+        return { drawW, drawH, stepH: drawH * (1 - ART_CONFIG.tierOverlapFrac) };
+      }
+      return { drawW: tierWidth(f), drawH: BASE_TIER_H, stepH: BASE_TIER_H };
+    }
+
+    function getTierBounds(f) {
+      let yBot = 0;
+      for (let k = 1; k < f; k++) yBot -= getTierStep(k).stepH;
+      const m = getTierStep(f);
+      return { yBot, yTop: yBot - m.stepH, drawW: m.drawW, drawH: m.drawH, stepH: m.stepH };
+    }
+
+    function getSummitTopY(totalTiers) {
+      const topB = getTierBounds(totalTiers);
+      if (hasArt("summit")) {
+        const c = assetStore.summit.crop;
+        const sumW = topB.drawW * ART_CONFIG.summitScaleX;
+        return topB.yTop + ART_CONFIG.summitOffsetY - sumW * (c.h / c.w);
+      }
+      return topB.yTop - 105;
+    }
+
+    // Единая геометрия арки (для tier.webp — точно по 5 нарисованным сводам!)
+    function computeArchRect(f, i) {
+      const b = getTierBounds(f);
+      if (hasArt("tier")) {
+        const s = TIER_ARCH_SLOTS[i];
+        const drawTop = b.yBot - b.drawH + b.drawH * (ART_CONFIG.tierOverlapFrac * 0.4);
+        const cxNorm = 0.5 + (s.cx - 0.5) * ART_CONFIG.archSpreadMul + ART_CONFIG.archOffsetX;
+        const aw = b.drawW * s.w * ART_CONFIG.archScaleW;
+        const ah = b.drawH * s.h * ART_CONFIG.archScaleH;
+        const cx = -b.drawW / 2 + b.drawW * cxNorm;
+        const ay = drawTop + b.drawH * (s.top + ART_CONFIG.archOffsetY);
+        return { x: cx - aw / 2, y: ay, w: aw, h: ah };
+      }
+      const w = b.drawW, bow = 18;
+      const norm = (i / (PER_TIER - 1)) - 0.5;
+      const theta = norm * Math.PI * 0.68;
+      const cx = Math.sin(theta) * (w * 0.44);
+      const perspX = 0.72 + 0.28 * Math.cos(theta);
+      const aw = w * 0.128 * perspX, ah = BASE_TIER_H * 0.545;
+      return { x: cx - aw / 2, y: b.yTop + BASE_TIER_H * 0.2 + Math.cos(theta / 0.75) * bow * 0.48 + (1 - Math.cos(theta)) * 8, w: aw, h: ah };
+    }
 
     function generateTextures() {
-      const mc = document.createElement("canvas");
-      mc.width = 280; mc.height = 176;
-      const mctx = mc.getContext("2d");
-      mctx.fillStyle = "#39281d";
-      mctx.fillRect(0, 0, mc.width, mc.height);
+      const mc = document.createElement("canvas"); mc.width = 280; mc.height = 176;
+      const mctx = mc.getContext("2d"); mctx.fillStyle = "#39281d"; mctx.fillRect(0, 0, mc.width, mc.height);
       const rand = seededRand(1563);
-      const bh = 11, bw = 28;
-      for (let r = 0; r < mc.height / bh; r++) {
-        const off = r % 2 === 1 ? -bw / 2 : 0;
-        for (let c = 0; c <= mc.width / bw + 1; c++) {
-          const x = c * bw + off, y = r * bh, kind = rand();
-          const hue = kind < 0.26 ? 35 + rand() * 8 : kind < 0.85 ? 18 + rand() * 11 : 11 + rand() * 7;
-          const sat = kind < 0.26 ? 18 + rand() * 12 : 34 + rand() * 20;
-          const lit = kind < 0.26 ? 48 + rand() * 14 : kind < 0.85 ? 29 + rand() * 17 : 22 + rand() * 10;
-          mctx.fillStyle = `hsl(${hue},${sat}%,${lit}%)`;
-          mctx.fillRect(x + 0.8, y + 0.8, bw - 1.6, bh - 1.6);
-          mctx.fillStyle = "rgba(255,238,200,0.16)";
-          mctx.fillRect(x + 0.8, y + 0.8, bw - 1.6, 1.5);
-          mctx.fillStyle = "rgba(24,14,8,0.36)";
-          mctx.fillRect(x + 0.8, y + bh - 2.2, bw - 1.6, 1.5);
-          if (rand() < 0.08) {
-            mctx.fillStyle = "rgba(74,94,46,0.42)";
-            mctx.fillRect(x + 1, y + bh - 2.2, 4 + rand() * 6, 2.2);
-          }
-          if (rand() < 0.14) {
-            mctx.strokeStyle = "rgba(26,15,9,0.46)";
-            mctx.lineWidth = 0.8;
-            mctx.beginPath();
-            const sx = x + 6 + rand() * (bw - 12);
-            mctx.moveTo(sx, y + 1); mctx.lineTo(sx + (rand() - 0.5) * 5, y + bh - 1); mctx.stroke();
-          }
+      for (let r = 0; r < 16; r++) {
+        const off = r % 2 === 1 ? -14 : 0;
+        for (let c = 0; c <= 11; c++) {
+          const x = c * 28 + off, y = r * 11, k = rand();
+          mctx.fillStyle = `hsl(${k < 0.26 ? 35+rand()*8 : 18+rand()*11},${k < 0.26 ? 20+rand()*10 : 34+rand()*18}%,${k < 0.26 ? 48+rand()*14 : 28+rand()*16}%)`;
+          mctx.fillRect(x+0.8, y+0.8, 26.4, 9.4);
         }
-      }
-      for (let s = 0; s < 14; s++) {
-        const sx = rand() * mc.width;
-        const sg = mctx.createLinearGradient(0, 0, 0, 32 + rand() * 75);
-        sg.addColorStop(0, "rgba(232,216,184,0.14)");
-        sg.addColorStop(1, "rgba(232,216,184,0)");
-        mctx.fillStyle = sg;
-        mctx.fillRect(sx, 0, 2 + rand() * 3, 95);
       }
       masonryPattern = ctx.createPattern(mc, "repeat");
 
-      linenCanvas = document.createElement("canvas");
-      linenCanvas.width = 180; linenCanvas.height = 180;
+      linenCanvas = document.createElement("canvas"); linenCanvas.width = 180; linenCanvas.height = 180;
       const lctx = linenCanvas.getContext("2d");
-      for (let y = 0; y < 180; y += 3) {
-        lctx.fillStyle = y % 6 === 0 ? "rgba(255,244,210,0.05)" : "rgba(35,24,14,0.07)";
-        lctx.fillRect(0, y, 180, 1);
-      }
-      for (let x = 0; x < 180; x += 3) {
-        lctx.fillStyle = x % 6 === 0 ? "rgba(255,240,205,0.04)" : "rgba(30,20,12,0.06)";
-        lctx.fillRect(x, 0, 1, 180);
-      }
-      const cr = seededRand(1568);
-      lctx.strokeStyle = "rgba(36,24,14,0.14)";
-      lctx.lineWidth = 0.7;
-      for (let i = 0; i < 20; i++) {
-        let px = cr() * 180, py = cr() * 180;
-        lctx.beginPath(); lctx.moveTo(px, py);
-        for (let st = 0; st < 5; st++) { px += (cr() - 0.5) * 44; py += (cr() - 0.5) * 38; lctx.lineTo(px, py); }
-        lctx.stroke();
-      }
+      for (let y = 0; y < 180; y += 3) { lctx.fillStyle = y % 6 === 0 ? "rgba(255,244,210,0.035)" : "rgba(35,24,14,0.045)"; lctx.fillRect(0, y, 180, 1); }
+      for (let x = 0; x < 180; x += 3) { lctx.fillStyle = x % 6 === 0 ? "rgba(255,240,205,0.025)" : "rgba(30,20,12,0.04)"; lctx.fillRect(x, 0, 1, 180); }
     }
 
     function getImage(url) {
       if (!url) return null;
       if (imgCache.has(url)) return imgCache.get(url);
-      const img = new Image();
-      img.onload = () => { img._ready = true; };
-      img.onerror = () => { img._error = true; };
-      img.src = url;
-      imgCache.set(url, img);
-      return img;
+      const img = new Image(); img.onload = () => { img._ready = true; }; img.onerror = () => { img._error = true; };
+      img.src = url; imgCache.set(url, img); return img;
     }
-
-    function screenToWorld(sx, sy) {
-      return { x: (sx - viewW / 2) / cam.zoom + cam.x, y: (sy - viewH / 2) / cam.zoom + cam.y };
-    }
+    function screenToWorld(sx, sy) { return { x: (sx - viewW / 2) / cam.zoom + cam.x, y: (sy - viewH / 2) / cam.zoom + cam.y }; }
 
     function fitWholeTower(instant = false) {
       const tiers = getTotalTiers();
-      const topY = -tiers * TIER_H - 135;
-      const botY = 185;
-      const zoom = clamp(Math.min((viewH * 0.87) / (botY - topY), (viewW * 0.92) / 900), 0.42, 1.32);
+      const topY = getSummitTopY(tiers) - 45;
+      const botY = 230;
+      const zoom = clamp(Math.min((viewH * 0.88) / (botY - topY), (viewW * 0.92) / 1080), 0.3, 1.25);
       const goal = { x: 0, y: (topY + botY) / 2, zoom };
-      if (instant) { Object.assign(cam, goal); targetCam = null; }
-      else targetCam = goal;
+      if (instant) { Object.assign(cam, goal); targetCam = null; } else targetCam = goal;
     }
 
     function focusSummit() {
       const tiers = getTotalTiers();
-      targetCam = { x: 8, y: -tiers * TIER_H + 22, zoom: clamp(Math.min(viewW / 600, 1.45), 0.78, 1.5) };
+      const b = getTierBounds(tiers);
+      targetCam = { x: 0, y: b.yTop + 20, zoom: clamp(Math.min(viewW / 680, 1.2), 0.65, 1.3) };
     }
 
     function focusCourt() {
-      targetCam = { x: -70, y: 24, zoom: clamp(Math.min(viewW / 660, 1.4), 0.75, 1.45) };
+      targetCam = { x: -120, y: 70, zoom: clamp(Math.min(viewW / 760, 1.25), 0.68, 1.3) };
     }
 
     function updateMetrics() {
@@ -990,401 +697,128 @@
 
     function triggerDropEffect(id) {
       recentDrop = { id, t: time };
-      const topF = getTotalTiers();
-      const py = -(topF - 1) * TIER_H - 36;
+      const topB = getTierBounds(getTotalTiers());
+      const py = topB.yBot - topB.drawH * 0.55;
       for (let i = 0; i < 24; i++) {
-        dustPuffs.push({
-          x: (Math.random() - 0.5) * 110,
-          y: py + (Math.random() - 0.5) * 20,
-          vx: (Math.random() - 0.5) * 1.6,
-          vy: -0.45 - Math.random() * 1.3,
-          r: 4 + Math.random() * 9,
-          life: 1
-        });
+        dustPuffs.push({ x: (Math.random() - 0.5) * 160, y: py + (Math.random() - 0.5) * 24, vx: (Math.random() - 0.5) * 1.8, vy: -0.5 - Math.random() * 1.4, r: 5 + Math.random() * 10, life: 1 });
       }
     }
 
-    // --- Единая геометрия арки для рендера, вырезов и кликов ---
-    function computeArchRect(f, i) {
-      const w = tierWidth(f);
-      const yTop = -f * TIER_H;
-      const bow = 18;
-      const norm = (i / (PER_TIER - 1)) - 0.5;
-      const theta = norm * Math.PI * 0.68;
-      const cx = Math.sin(theta) * (w * ART_CONFIG.archSpreadFrac);
-      const perspX = 0.72 + 0.28 * Math.cos(theta);
-      const cyOffset = Math.cos(theta / 0.75) * bow * 0.48;
-      const archW = w * ART_CONFIG.archWidthFrac * perspX;
-      const archH = TIER_H * ART_CONFIG.archHeightFrac;
-      const ax = cx - archW / 2;
-      const ay = yTop + TIER_H * ART_CONFIG.archTopFrac + cyOffset + (1 - Math.cos(theta)) * 8;
-      return { x: ax, y: ay, w: archW, h: archH };
-    }
-
-    // --- СЛОЙ 1: НЕБО (масляный файл sky.webp или процедурное небо) ---
+    // --- СЛОИ ---
     function drawSkyScreenSpace() {
       if (hasArt("sky")) {
         const img = assetStore.sky.img;
-        const scale = Math.max((viewW * 1.12) / img.width, (viewH * 1.12) / img.height);
-        const dw = img.width * scale;
-        const dh = img.height * scale;
-        // Мягкий параллакс неба при панорамировании
-        const ox = clamp(-cam.x * 0.04, -(dw - viewW) * 0.45, (dw - viewW) * 0.45);
-        const oy = clamp((-cam.y - 160) * 0.025, -(dh - viewH) * 0.45, (dh - viewH) * 0.45);
+        const scale = Math.max((viewW * 1.14) / img.width, (viewH * 1.14) / img.height);
+        const dw = img.width * scale, dh = img.height * scale;
+        const ox = clamp(-cam.x * 0.035, -(dw - viewW) * 0.45, (dw - viewW) * 0.45);
+        const oy = clamp((-cam.y - 200) * 0.02, -(dh - viewH) * 0.45, (dh - viewH) * 0.45);
         ctx.drawImage(img, (viewW - dw) / 2 + ox, (viewH - dh) / 2 + oy, dw, dh);
       } else {
         const g = ctx.createLinearGradient(0, 0, 0, viewH);
-        g.addColorStop(0.0, "#314052");
-        g.addColorStop(0.28, "#607784");
-        g.addColorStop(0.55, "#a7b1aa");
-        g.addColorStop(0.8, "#e3cfa3");
-        g.addColorStop(1.0, "#c89d6b");
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, viewW, viewH);
+        g.addColorStop(0, "#314052"); g.addColorStop(0.5, "#a7b1aa"); g.addColorStop(1, "#e3cfa3");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, viewW, viewH);
       }
     }
 
-    function drawPainterlyCloud(x, y, s, warm, alpha) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(s, s * 0.62);
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = warm ? "#847e75" : "#616c73";
-      for (const [px,py,r] of [[-104,18,40],[-54,26,52],[4,22,60],[64,20,48],[118,14,34]]) {
-        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.fillStyle = warm ? "#bfa989" : "#9da3a1";
-      for (const [px,py,r] of [[-86,4,36],[-36,2,46],[22,0,50],[78,4,38]]) {
-        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.fillStyle = warm ? "#f6e5c3" : "#ded9c8";
-      for (const [px,py,r] of [[-78,-8,38],[-26,-18,52],[28,-14,48],[78,-3,36]]) {
-        ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill();
-      }
+    function drawCloud(x, y, s, warm, alpha) {
+      ctx.save(); ctx.translate(x, y); ctx.scale(s, s * 0.62); ctx.globalAlpha = alpha;
+      ctx.fillStyle = warm ? "#8a8275" : "#616c73";
+      for (const [px,py,r] of [[-90,18,40],[-36,24,52],[26,20,54],[84,16,42]]) { ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill(); }
+      ctx.fillStyle = warm ? "#f3e1bd" : "#d8d3c2";
+      for (const [px,py,r] of [[-70,-8,38],[-20,-16,48],[34,-12,46]]) { ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2); ctx.fill(); }
       ctx.restore();
     }
 
-    // --- СЛОЙ 2: ГАВАНЬ, ГОРОД И ДОЛИНА ---
     function drawLandscapeLayer(topY) {
-      // Движущиеся облака позади башни (украшают даже масляное небо)
       for (const c of clouds) {
         if (c.front) continue;
-        const cx = ((c.x + time * c.speed + 1150) % 2300) - 1150;
-        const cy = topY * 0.72 + c.yOffset;
-        drawPainterlyCloud(cx, cy, c.scale, c.warm, hasArt("sky") ? 0.22 : 0.6);
+        drawCloud(((c.x + time * c.speed + 1150) % 2300) - 1150, topY * 0.72 + c.yOffset, c.scale, c.warm, hasArt("sky") ? 0.14 : 0.55);
       }
 
       if (hasArt("landscape")) {
-        const img = assetStore.landscape.img;
+        const slot = assetStore.landscape;
         const dw = ART_CONFIG.landscapeWorldWidth;
-        const dh = dw * (img.height / img.width);
-        ctx.drawImage(img, -dw / 2, ART_CONFIG.landscapeBottomY - dh, dw, dh);
-        // Живой дым из известковых печей поверх картины
-        drawKilnSmoke();
+        const dh = dw * (slot.crop.h / slot.crop.w);
+        drawTrimmed(slot, -dw / 2 + ART_CONFIG.landscapeOffsetX, ART_CONFIG.landscapeBottomY - dh, dw, dh);
         return;
       }
 
-      // Процедурный брейгелевский ландшафт (фолбэк)
-      const sunY = Math.min(-190, topY * 0.58 - 70);
-      const sg = ctx.createRadialGradient(-390, sunY, 20, -390, sunY, 640);
-      sg.addColorStop(0, "rgba(255, 246, 206, 0.7)");
-      sg.addColorStop(0.36, "rgba(245, 210, 142, 0.28)");
-      sg.addColorStop(1, "rgba(220, 178, 120, 0)");
-      ctx.fillStyle = sg;
-      ctx.fillRect(-1600, sunY - 680, 3200, 1360);
-
+      // Процедурный фолбэк (пока landscape.webp не загружен)
       ctx.fillStyle = "#798683";
-      ctx.beginPath();
-      ctx.moveTo(-1900, 120); ctx.quadraticCurveTo(-840, -64, -270, 16);
-      ctx.lineTo(270, 24); ctx.quadraticCurveTo(860, -48, 1900, 58);
-      ctx.lineTo(1900, 440); ctx.lineTo(-1900, 440); ctx.closePath(); ctx.fill();
-
-      ctx.fillStyle = "#626d61";
-      ctx.beginPath();
-      ctx.moveTo(-1700, 46); ctx.quadraticCurveTo(-680, -24, -180, 22);
-      ctx.lineTo(200, 28); ctx.quadraticCurveTo(720, -14, 1700, 48);
-      ctx.lineTo(1700, 320); ctx.lineTo(-1700, 320); ctx.closePath(); ctx.fill();
-
-      const wg = ctx.createLinearGradient(0, 18, 0, 200);
-      wg.addColorStop(0, "#aeb7aa"); wg.addColorStop(0.45, "#7e8e87"); wg.addColorStop(1, "#4f5e5a");
-      ctx.fillStyle = wg; ctx.fillRect(140, 24, 1760, 210);
-
-      for (let i = 0; i < 24; i++) {
-        const wy = 34 + i * 5.8;
-        const wx = 260 + Math.sin(time * 0.75 + i * 1.9) * 16 + (i % 4) * 135;
-        ctx.fillStyle = `rgba(248, 226, 176, ${0.2 - i * 0.006})`;
-        ctx.fillRect(wx, wy, 36 + (i % 5) * 20, 1.8);
-      }
-
-      ctx.fillStyle = "#5c4d3a";
-      ctx.beginPath(); ctx.moveTo(220, 30); ctx.lineTo(940, 8); ctx.lineTo(1040, 48); ctx.lineTo(220, 62); ctx.closePath(); ctx.fill();
-
-      const hr = seededRand(404);
-      for (let i = 0; i < 38; i++) {
-        const bx = 305 + i * 16.5, bh = 12 + hr() * 26, bw = 10 + hr() * 11;
-        ctx.fillStyle = hr() > 0.4 ? "#7f644b" : "#5b4837";
-        ctx.fillRect(bx, 24 - bh, bw, bh + 6);
-        ctx.fillStyle = hr() > 0.5 ? "#8c452d" : "#4a392e";
-        ctx.beginPath(); ctx.moveTo(bx - 1, 24 - bh); ctx.lineTo(bx + bw / 2, 13 - bh); ctx.lineTo(bx + bw + 1, 24 - bh); ctx.fill();
-        if (hr() > 0.55) { ctx.fillStyle = "rgba(255,214,130,0.7)"; ctx.fillRect(bx + bw * 0.35, 24 - bh * 0.55, 2.2, 2.8); }
-      }
-      ctx.fillStyle = "#4d4034"; ctx.fillRect(576, -38, 14, 62);
-      ctx.beginPath(); ctx.moveTo(573, -38); ctx.lineTo(583, -78); ctx.lineTo(593, -38); ctx.fill();
-
-      // Мельница
-      ctx.save(); ctx.translate(768, 2);
-      ctx.fillStyle = "#4b3828";
-      ctx.beginPath(); ctx.moveTo(-8, 18); ctx.lineTo(-5, -8); ctx.lineTo(5, -8); ctx.lineTo(8, 18); ctx.closePath(); ctx.fill();
-      ctx.translate(0, -6); ctx.rotate(time * 0.42);
-      ctx.strokeStyle = "#332215"; ctx.lineWidth = 1.6;
-      for (let s = 0; s < 4; s++) {
-        ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -24); ctx.stroke();
-        ctx.fillStyle = "rgba(232,216,184,0.68)"; ctx.fillRect(1, -22, 4, 15);
-      }
-      ctx.restore();
-
-      const ships = [[345,72,1.05],[448,86,0.85],[534,78,1.1],[635,96,0.92],[748,112,1.15],[855,90,0.78]];
-      for (let i = 0; i < ships.length; i++) {
-        drawDetailedShip(ships[i][0], ships[i][1] + Math.sin(time * 0.85 + i * 1.7) * 1.4, ships[i][2]);
-      }
-
-      ctx.fillStyle = "#6c653e";
-      ctx.beginPath(); ctx.moveTo(-1800, 14); ctx.quadraticCurveTo(-760, -22, -220, 18);
-      ctx.lineTo(-200, 260); ctx.lineTo(-1800, 260); ctx.closePath(); ctx.fill();
-
-      ctx.fillStyle = "#8a7558"; ctx.fillRect(-790, -22, 260, 6); ctx.fillRect(-790, -6, 260, 4);
-      for (let x = -784; x < -536; x += 20) ctx.fillRect(x, -18, 5, 42);
-
-      drawKilnSmoke();
-
-      ctx.fillStyle = "#565130";
-      ctx.beginPath(); ctx.moveTo(-1400, 48); ctx.quadraticCurveTo(-400, 10, 0, 28);
-      ctx.quadraticCurveTo(320, 34, 980, 126); ctx.lineTo(1800, 480); ctx.lineTo(-1800, 480); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = "#9c7e52"; ctx.lineWidth = 10;
-      ctx.beginPath(); ctx.moveTo(-540, 64); ctx.quadraticCurveTo(-240, 44, -20, 36); ctx.stroke();
-    }
-
-    function drawKilnSmoke() {
-      for (const [kx, ky] of [[-466, 14], [-378, 22], [326, 36]]) {
-        for (let p = 0; p < 5; p++) {
-          const lift = ((time * 13 + p * 18) % 92);
-          ctx.fillStyle = `rgba(228, 219, 200, ${(1 - lift / 92) * 0.22})`;
-          ctx.beginPath();
-          ctx.arc(kx + Math.sin(time + p) * 6 + lift * 0.34, ky - lift, 6 + lift * 0.22, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-    }
-
-    function drawDetailedShip(x, y, s) {
-      ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-      ctx.fillStyle = "rgba(32,26,18,0.32)"; ctx.fillRect(-20, 6, 40, 4);
-      ctx.fillStyle = "#392417";
-      ctx.beginPath(); ctx.moveTo(-22,-2); ctx.lineTo(14,-2); ctx.lineTo(22,-8); ctx.lineTo(20,4); ctx.lineTo(12,7); ctx.lineTo(-14,7); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = "#2d1d12"; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.moveTo(-4,-2); ctx.lineTo(-4,-36); ctx.moveTo(10,-2); ctx.lineTo(10,-25); ctx.stroke();
-      ctx.fillStyle = "#e8d6b0";
-      ctx.beginPath(); ctx.moveTo(-4,-32); ctx.quadraticCurveTo(10,-23,-4,-12); ctx.moveTo(10,-23); ctx.quadraticCurveTo(20,-16,10,-8); ctx.fill();
-      ctx.fillStyle = "#8a291f"; ctx.fillRect(-4, -36, 7, 3);
-      ctx.restore();
-    }
-
-    function drawRockCore(tiers) {
-      if (!ART_CONFIG.showProceduralRock) return;
-      const rockH = Math.min(285, tiers * TIER_H * 0.94);
-      ctx.save();
-      ctx.fillStyle = "#8c7e64";
-      ctx.beginPath();
-      ctx.moveTo(-266, 26); ctx.lineTo(-314, -26); ctx.lineTo(-244, -84);
-      ctx.lineTo(-278, -148); ctx.lineTo(-198, -rockH * 0.88); ctx.lineTo(-132, 26); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#484033";
-      ctx.beginPath();
-      ctx.moveTo(192, 28); ctx.lineTo(262, -20); ctx.lineTo(316, -68);
-      ctx.lineTo(256, -134); ctx.lineTo(214, -rockH * 0.76); ctx.lineTo(154, 28); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#46562e";
-      for (const [gx,gy,gr] of [[-276,-30,12],[-248,-84,11],[260,-20,11],[302,-66,12]]) {
-        ctx.beginPath(); ctx.ellipse(gx, gy, gr, gr * 0.42, 0, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    // --- СЛОЙ 3: ЯРУС БАШНИ (tier.webp или процедурная кладка) ---
-    function drawTierArtSprite(f) {
-      const img = assetStore.tier.img;
-      const w = tierWidth(f) * ART_CONFIG.tierScaleX;
-      const h = TIER_H * (1 + ART_CONFIG.tierOverlap);
-      const yBot = -(f - 1) * TIER_H + TIER_H * (ART_CONFIG.tierOverlap * 0.45);
-      ctx.drawImage(img, -w / 2, yBot - h, w, h);
-      if (ART_CONFIG.showGuides) {
-        ctx.save();
-        ctx.strokeStyle = "rgba(80, 220, 255, 0.75)";
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(-w / 2, yBot - h, w, h);
-        ctx.restore();
-      }
+      ctx.beginPath(); ctx.moveTo(-1900, 120); ctx.quadraticCurveTo(-840, -64, -270, 16); ctx.lineTo(270, 24);
+      ctx.quadraticCurveTo(860, -48, 1900, 58); ctx.lineTo(1900, 440); ctx.lineTo(-1900, 440); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#7f8f87"; ctx.fillRect(140, 24, 1760, 220);
+      ctx.fillStyle = "#565130"; ctx.fillRect(-1900, 24, 2140, 420);
     }
 
     function drawProceduralTierBody(f, totalTiers) {
-      const w = tierWidth(f);
-      const nextW = f < totalTiers ? tierWidth(f + 1) : w - 18;
-      const yBot = -(f - 1) * TIER_H;
-      const yTop = -f * TIER_H;
-      const bow = 18;
-
+      const b = getTierBounds(f);
+      const w = b.drawW, nextW = f < totalTiers ? tierWidth(f + 1) : w - 18, bow = 18;
       ctx.save();
       ctx.beginPath();
-      ctx.moveTo(-w / 2, yBot);
-      ctx.quadraticCurveTo(0, yBot + bow, w / 2, yBot);
-      ctx.lineTo(nextW / 2, yTop);
-      ctx.quadraticCurveTo(0, yTop + bow * 0.85, -nextW / 2, yTop);
+      ctx.moveTo(-w / 2, b.yBot); ctx.quadraticCurveTo(0, b.yBot + bow, w / 2, b.yBot);
+      ctx.lineTo(nextW / 2, b.yTop); ctx.quadraticCurveTo(0, b.yTop + bow * 0.85, -nextW / 2, b.yTop);
       ctx.closePath();
-
-      ctx.fillStyle = masonryPattern || "#7c4b2c";
-      ctx.fill();
-
+      ctx.fillStyle = masonryPattern || "#7c4b2c"; ctx.fill();
       const cyl = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
-      cyl.addColorStop(0.0, "rgba(250,214,148,0.36)");
-      cyl.addColorStop(0.24, "rgba(232,178,108,0.12)");
-      cyl.addColorStop(0.56, "rgba(38,24,15,0.08)");
-      cyl.addColorStop(0.84, "rgba(20,14,10,0.45)");
-      cyl.addColorStop(1.0, "rgba(13,9,7,0.72)");
+      cyl.addColorStop(0, "rgba(250,214,148,0.34)"); cyl.addColorStop(0.55, "rgba(38,24,15,0.08)"); cyl.addColorStop(1, "rgba(13,9,7,0.7)");
       ctx.fillStyle = cyl; ctx.fill();
-
-      // Тень облака, ползущая по кладке
-      ctx.save(); ctx.clip();
-      const csx = Math.sin(time * 0.09 + f * 0.8) * 260;
-      const cs = ctx.createLinearGradient(csx - 120, yTop, csx + 120, yBot);
-      cs.addColorStop(0, "rgba(18,18,24,0)"); cs.addColorStop(0.5, "rgba(18,18,24,0.16)"); cs.addColorStop(1, "rgba(18,18,24,0)");
-      ctx.fillStyle = cs; ctx.fillRect(-w, yTop - 10, w * 2, TIER_H + 40);
+      ctx.strokeStyle = "rgba(34,21,12,0.72)"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-nextW / 2 - 8, b.yTop + 7); ctx.quadraticCurveTo(0, b.yTop + bow * 0.85 + 7, nextW / 2 + 8, b.yTop + 7);
+      ctx.lineTo(nextW / 2 + 8, b.yTop - 3); ctx.quadraticCurveTo(0, b.yTop + bow * 0.85 - 3, -nextW / 2 - 8, b.yTop - 3);
+      ctx.closePath(); ctx.fillStyle = "#cfa56f"; ctx.fill();
       ctx.restore();
+    }
 
-      ctx.strokeStyle = "rgba(34,21,12,0.75)"; ctx.lineWidth = 1.6; ctx.stroke();
-
-      // Мелкие аркады и огоньки
-      for (let i = 0; i < 17; i++) {
-        const th = ((i + 0.5) / 17 - 0.5) * Math.PI * 0.78;
-        const mx = Math.sin(th) * (w * 0.53);
-        const my = yBot - 14 + Math.cos(th / 0.78) * bow * 0.55;
-        ctx.fillStyle = "rgba(20,12,8,0.72)";
-        ctx.beginPath(); ctx.moveTo(mx-3, my+4); ctx.lineTo(mx-3, my-4); ctx.arc(mx, my-4, 3, Math.PI, 0); ctx.lineTo(mx+3, my+4); ctx.closePath(); ctx.fill();
-        if ((f * 7 + i * 5) % 9 === 0) {
-          ctx.fillStyle = `rgba(255,198,92,${0.5 + Math.sin(time * 3 + i) * 0.25})`;
-          ctx.fillRect(mx - 1.2, my - 2.5, 2.4, 3);
-        }
+    function drawTierSprite(f) {
+      const slot = assetStore.tier;
+      const b = getTierBounds(f);
+      const drawTop = b.yBot - b.drawH + b.drawH * (ART_CONFIG.tierOverlapFrac * 0.4);
+      drawTrimmed(slot, -b.drawW / 2, drawTop, b.drawW, b.drawH);
+      if (ART_CONFIG.showGuides) {
+        ctx.save(); ctx.strokeStyle = "rgba(80,220,255,0.8)"; ctx.lineWidth = 1.6;
+        ctx.strokeRect(-b.drawW / 2, drawTop, b.drawW, b.drawH); ctx.restore();
       }
-
-      // Спиральный пандус
-      const leftUp = f % 2 === 1;
-      const rx1 = leftUp ? -w / 2 - 4 : w / 2 + 4;
-      const rx2 = leftUp ? nextW / 2 + 2 : -nextW / 2 - 2;
-      ctx.beginPath(); ctx.moveTo(rx1, yBot - 4); ctx.quadraticCurveTo(0, (yBot + yTop) / 2 + bow + 12, rx2, yTop + 26);
-      ctx.lineTo(rx2, yTop + 13); ctx.quadraticCurveTo(0, (yBot + yTop) / 2 + bow - 2, rx1, yBot - 17); ctx.closePath();
-      ctx.fillStyle = leftUp ? "rgba(204,164,110,0.62)" : "rgba(116,86,58,0.6)"; ctx.fill();
-
-      // Контрфорсы
-      for (const side of [-1, 1]) {
-        const bx = side * (w / 2 - 2), topBx = side * (nextW / 2 - 2);
-        ctx.fillStyle = side === -1 ? "#aa784c" : "#3f2e22";
-        ctx.beginPath(); ctx.moveTo(bx, yBot); ctx.lineTo(bx + side * 16, yBot + 2); ctx.lineTo(topBx + side * 11, yTop + 4); ctx.lineTo(topBx, yTop); ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = "#2b1c12"; ctx.lineWidth = 1.2; ctx.stroke();
-      }
-
-      // Карниз
-      ctx.beginPath(); ctx.moveTo(-nextW / 2 - 9, yTop + 7); ctx.quadraticCurveTo(0, yTop + bow * 0.85 + 7, nextW / 2 + 9, yTop + 7);
-      ctx.lineTo(nextW / 2 + 9, yTop - 3); ctx.quadraticCurveTo(0, yTop + bow * 0.85 - 3, -nextW / 2 - 9, yTop - 3); ctx.closePath();
-      ctx.fillStyle = "#cfa56f"; ctx.fill(); ctx.strokeStyle = "#3f2a19"; ctx.lineWidth = 1.2; ctx.stroke();
-
-      if (f === totalTiers && !hasArt("summit")) {
-        ctx.fillStyle = "#7d5131";
-        for (let k = 0; k < 8; k++) {
-          const tx = -nextW / 2 + k * (nextW / 8);
-          const th = (k % 3 === 0 ? 18 : k % 2 === 0 ? 9 : 24);
-          ctx.fillRect(tx, yTop - th + 6, nextW / 8 - 4, th);
-        }
-        drawScaffolding(nextW / 2 + 4, yTop + 2, 46, TIER_H - 12);
-        drawScaffolding(-nextW / 2 - 42, yTop + 14, 38, TIER_H - 28);
-      }
-
-      ctx.restore();
     }
 
     function drawTier(f, totalTiers) {
       const startIdx = (f - 1) * PER_TIER;
-      const tierHasSprite = hasArt("tier");
-      const cutoutMode = tierHasSprite && ART_CONFIG.tierMaskCutout;
+      const hasSprite = hasArt("tier");
+      const cutout = hasSprite && ART_CONFIG.tierMaskCutout;
 
-      const drawArchesPass = () => {
+      const drawArches = () => {
         for (let i = 0; i < PER_TIER; i++) {
           const meme = memes[startIdx + i] || null;
           if (!meme && !(f === totalTiers && i === memes.length - startIdx)) continue;
           const r = computeArchRect(f, i);
           const isHovered = hoveredArch && ((meme && String(hoveredArch.id) === String(meme.id)) || (!meme && hoveredArch.isEmpty));
-          const isDropping = recentDrop && meme && String(recentDrop.id) === String(meme.id);
           let dropY = 0;
-          if (isDropping) {
+          if (recentDrop && meme && String(recentDrop.id) === String(meme.id)) {
             const p = clamp((time - recentDrop.t) / 0.6, 0, 1);
-            if (p < 1) dropY = -100 * Math.pow(1 - p, 2.4);
-            else recentDrop = null;
+            if (p < 1) dropY = -100 * Math.pow(1 - p, 2.4); else recentDrop = null;
           }
-          drawMemeArch(r.x, r.y + dropY, r.w, r.h, meme, isHovered, tierHasSprite);
+          drawMemeArch(r.x, r.y + dropY, r.w, r.h, meme, isHovered, hasSprite);
           archHits.push({ id: meme ? meme.id : null, meme, floor: f, slot: i, isEmpty: !meme, ...r });
-
           if (ART_CONFIG.showGuides) {
-            ctx.save();
-            ctx.strokeStyle = "rgba(255, 80, 140, 0.9)";
-            ctx.setLineDash([4, 3]);
-            ctx.lineWidth = 1.6;
-            ctx.strokeRect(r.x, r.y, r.w, r.h);
-            ctx.restore();
+            ctx.save(); ctx.strokeStyle = "rgba(255,70,130,0.95)"; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.6;
+            ctx.strokeRect(r.x, r.y, r.w, r.h); ctx.restore();
           }
         }
       };
 
-      if (cutoutMode) {
-        drawArchesPass();         // мемы ПОД прозрачными вырезами арок в tier.webp
-        drawTierArtSprite(f);
-      } else {
-        if (tierHasSprite) drawTierArtSprite(f);
-        else drawProceduralTierBody(f, totalTiers);
-        drawArchesPass();         // мемы СВЕРХУ в каменных обрамлениях
-      }
-
-      if (!tierHasSprite) {
-        ctx.save();
-        ctx.fillStyle = "rgba(248, 228, 184, 0.78)";
-        ctx.font = "bold 9px Georgia, serif";
-        ctx.textAlign = "center";
-        ctx.fillText(`ЯРУС ${roman(f)}`, 0, -f * TIER_H + 26);
-        ctx.restore();
-      }
+      if (cutout) { drawArches(); drawTierSprite(f); }
+      else { if (hasSprite) drawTierSprite(f); else drawProceduralTierBody(f, totalTiers); drawArches(); }
     }
 
-    function drawScaffolding(x, y, w, h) {
-      ctx.save();
-      ctx.strokeStyle = "#52351f"; ctx.lineWidth = 2.4;
-      for (const px of [x, x + w * 0.5, x + w]) { ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(px, y + h); ctx.stroke(); }
-      ctx.lineWidth = 2;
-      for (const py of [y + 18, y + h * 0.5, y + h - 8]) { ctx.beginPath(); ctx.moveTo(x - 4, py); ctx.lineTo(x + w + 4, py); ctx.stroke(); }
-      ctx.strokeStyle = "rgba(136, 98, 56, 0.85)"; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(x, y + 18); ctx.lineTo(x + w, y + h * 0.5); ctx.moveTo(x + w, y + 18); ctx.lineTo(x, y + h * 0.5); ctx.stroke();
-      ctx.restore();
-    }
-
-    function drawMemeArch(x, y, w, h, meme, isHovered, overPaintedSprite) {
+    function drawMemeArch(x, y, w, h, meme, isHovered, overArt) {
       ctx.save();
       const rad = w / 2, acx = x + rad, acy = y + rad;
-      const drawStoneRing = !(overPaintedSprite && ART_CONFIG.tierMaskCutout);
 
-      if (drawStoneRing) {
-        ctx.fillStyle = isHovered ? "#d9b066" : "#8f6741";
-        ctx.fillRect(x - 4.5, acy, 4.5, h - rad + 2);
-        ctx.fillRect(x + w, acy, 4.5, h - rad + 2);
-        const stones = 9;
-        for (let k = 0; k < stones; k++) {
-          const a0 = Math.PI + (k / stones) * Math.PI;
-          const a1 = Math.PI + ((k + 1) / stones) * Math.PI;
-          const rOut = rad + (k === 4 ? 8 : 5.6);
-          ctx.beginPath(); ctx.arc(acx, acy, rOut, a0, a1); ctx.arc(acx, acy, rad, a1, a0, true); ctx.closePath();
+      // Процедурные каменные клинья рисуем ТОЛЬКО если нет готового tier.webp
+      if (!overArt) {
+        for (let k = 0; k < 9; k++) {
+          const a0 = Math.PI + (k / 9) * Math.PI, a1 = Math.PI + ((k + 1) / 9) * Math.PI;
+          ctx.beginPath(); ctx.arc(acx, acy, rad + (k === 4 ? 8 : 5.5), a0, a1); ctx.arc(acx, acy, rad, a1, a0, true); ctx.closePath();
           ctx.fillStyle = isHovered ? "#f5d78c" : (k === 4 ? "#dfbe87" : k % 2 === 0 ? "#c39660" : "#9c6d42");
           ctx.fill(); ctx.strokeStyle = "#312014"; ctx.lineWidth = 0.7; ctx.stroke();
         }
@@ -1395,18 +829,17 @@
       ctx.arc(acx, acy, rad, Math.PI, 0, false); ctx.lineTo(x + w, y + h); ctx.closePath();
 
       if (!meme) {
-        ctx.fillStyle = isHovered ? "rgba(235, 198, 118, 0.34)" : "rgba(24, 15, 10, 0.6)";
+        ctx.fillStyle = isHovered ? "rgba(235, 198, 118, 0.34)" : "rgba(20, 13, 9, 0.56)";
         ctx.fill(); ctx.setLineDash([4, 3]); ctx.strokeStyle = "#f0c874"; ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = "#f5d78f"; ctx.font = "bold 22px Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = "#f5d78f"; ctx.font = "bold 20px Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText("+", acx, y + h * 0.56);
       } else {
         ctx.save(); ctx.clip();
         const loadedImg = meme.image_url ? getImage(meme.image_url) : null;
         if (loadedImg && loadedImg._ready && !loadedImg._error) {
-          const scale = Math.max(w / loadedImg.width, h / loadedImg.height);
-          const dw = loadedImg.width * scale, dh = loadedImg.height * scale;
-          ctx.drawImage(loadedImg, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
-          ctx.fillStyle = "rgba(80, 48, 22, 0.08)"; ctx.fillRect(x, y, w, h);
+          const sc = Math.max(w / loadedImg.width, h / loadedImg.height);
+          ctx.drawImage(loadedImg, x + (w - loadedImg.width * sc) / 2, y + (h - loadedImg.height * sc) / 2, loadedImg.width * sc, loadedImg.height * sc);
+          ctx.fillStyle = "rgba(68, 42, 20, 0.09)"; ctx.fillRect(x, y, w, h);
         } else {
           const pal = MOTIF_PALETTES[meme.motif || "scroll"] || MOTIF_PALETTES.scroll;
           const tg = ctx.createLinearGradient(x, y, x, y + h);
@@ -1414,186 +847,89 @@
           ctx.fillStyle = tg; ctx.fillRect(x, y, w, h);
           drawMiniMotif(acx, y + h * 0.42, Math.min(w, h) * 0.25, meme.motif || "scroll", pal[2]);
           if (cam.zoom > 0.72 && meme.caption) {
-            ctx.fillStyle = `rgba(248, 232, 198, ${clamp((cam.zoom - 0.72) / 0.5, 0, 1)})`;
-            ctx.font = "bold 7.2px Georgia, serif"; ctx.textAlign = "center";
-            ctx.fillText(meme.caption.slice(0, 18) + (meme.caption.length > 18 ? "…" : ""), acx, y + h - 8);
+            ctx.fillStyle = `rgba(248,232,198,${clamp((cam.zoom - 0.72) / 0.5, 0, 1)})`;
+            ctx.font = "bold 6.8px Georgia, serif"; ctx.textAlign = "center";
+            ctx.fillText(meme.caption.slice(0, 15) + (meme.caption.length > 15 ? "…" : ""), acx, y + h - 8);
           }
         }
-        const ao = ctx.createLinearGradient(0, y, 0, y + 20);
-        ao.addColorStop(0, "rgba(18, 10, 6, 0.6)"); ao.addColorStop(1, "rgba(18, 10, 6, 0)");
-        ctx.fillStyle = ao; ctx.fillRect(x, y, w, 22);
+        // Глубокая тень под сводом арки — чтобы мем выглядел встроенным внутрь камня!
+        const ao = ctx.createLinearGradient(0, y, 0, y + h * 0.34);
+        ao.addColorStop(0, "rgba(14, 9, 6, 0.72)"); ao.addColorStop(1, "rgba(14, 9, 6, 0)");
+        ctx.fillStyle = ao; ctx.fillRect(x, y, w, h * 0.34);
+        const sideS = ctx.createLinearGradient(x, 0, x + w, 0);
+        sideS.addColorStop(0, "rgba(14,9,6,0.38)"); sideS.addColorStop(0.18, "rgba(0,0,0,0)"); sideS.addColorStop(0.82, "rgba(0,0,0,0)"); sideS.addColorStop(1, "rgba(14,9,6,0.45)");
+        ctx.fillStyle = sideS; ctx.fillRect(x, y, w, h);
         ctx.restore();
-      }
 
-      if (drawStoneRing) {
-        ctx.fillStyle = isHovered ? "#e8c47a" : "#bd925c";
-        ctx.fillRect(x - 5.5, y + h, w + 11, 5);
-        ctx.strokeStyle = "#2b1b11"; ctx.lineWidth = 0.85; ctx.strokeRect(x - 5.5, y + h, w + 11, 5);
-      }
-
-      if (meme && cam.zoom >= 0.95) {
-        ctx.fillStyle = "rgba(38, 24, 14, 0.85)"; ctx.fillRect(acx - 16, y + h + 1, 32, 8);
-        ctx.fillStyle = "#f2d38a"; ctx.font = "bold 6.2px Georgia, serif"; ctx.textAlign = "center";
-        ctx.fillText(`${meme.votes || 0} огн.`, acx, y + h + 7);
+        if (isHovered) {
+          ctx.strokeStyle = "#f7da92"; ctx.lineWidth = 2; ctx.stroke();
+        }
       }
       ctx.restore();
     }
 
     function drawMiniMotif(cx, cy, r, motif, col) {
-      ctx.save(); ctx.translate(cx, cy); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.6;
-      if (motif === "crown") {
-        ctx.beginPath(); ctx.moveTo(-r, r*0.5); ctx.lineTo(-r, -r*0.5); ctx.lineTo(-r*0.35, 0); ctx.lineTo(0, -r*0.7); ctx.lineTo(r*0.35, 0); ctx.lineTo(r, -r*0.5); ctx.lineTo(r, r*0.5); ctx.closePath(); ctx.stroke();
-      } else if (motif === "eye") {
-        ctx.beginPath(); ctx.ellipse(0, 0, r*1.1, r*0.58, 0, 0, Math.PI*2); ctx.stroke();
-        ctx.beginPath(); ctx.arc(0, 0, r*0.28, 0, Math.PI*2); ctx.fill();
-      } else if (motif === "moon") {
-        ctx.beginPath(); ctx.arc(0, 0, r*0.75, 0.4, Math.PI*1.7); ctx.quadraticCurveTo(-r*0.2, 0, r*0.7, r*0.3); ctx.fill();
-      } else if (motif === "wheel") {
-        ctx.beginPath(); ctx.arc(0, 0, r*0.78, 0, Math.PI*2); ctx.stroke();
-        for (let a = 0; a < 4; a++) {
-          ctx.beginPath(); ctx.moveTo(Math.cos(a*Math.PI/4)*r*0.78, Math.sin(a*Math.PI/4)*r*0.78);
-          ctx.lineTo(-Math.cos(a*Math.PI/4)*r*0.78, -Math.sin(a*Math.PI/4)*r*0.78); ctx.stroke();
-        }
-      } else if (motif === "tower") {
-        ctx.strokeRect(-r*0.7, r*0.15, r*1.4, r*0.55); ctx.strokeRect(-r*0.5, -r*0.32, r, r*0.47); ctx.strokeRect(-r*0.28, -r*0.72, r*0.56, r*0.4);
-      } else if (motif === "ship") {
-        ctx.beginPath(); ctx.moveTo(-r, r*0.2); ctx.lineTo(r, r*0.2); ctx.lineTo(r*0.65, r*0.65); ctx.lineTo(-r*0.65, r*0.65); ctx.closePath(); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(0, r*0.2); ctx.lineTo(0, -r*0.8); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(0, -r*0.75); ctx.quadraticCurveTo(r*0.7, -r*0.3, 0, 0); ctx.fill();
-      } else if (motif === "flame") {
-        ctx.beginPath(); ctx.moveTo(0, -r*0.9); ctx.quadraticCurveTo(r*0.9, -r*0.1, 0, r*0.8); ctx.quadraticCurveTo(-r*0.9, -r*0.1, 0, -r*0.9); ctx.fill();
-      } else if (motif === "hourglass") {
-        ctx.beginPath(); ctx.moveTo(-r*0.65, -r*0.7); ctx.lineTo(r*0.65, -r*0.7); ctx.lineTo(-r*0.65, r*0.7); ctx.lineTo(r*0.65, r*0.7); ctx.closePath(); ctx.stroke();
-      } else if (motif === "cat") {
-        ctx.beginPath(); ctx.arc(0, r*0.1, r*0.55, 0, Math.PI*2); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(-r*0.45,-r*0.2); ctx.lineTo(-r*0.5,-r*0.75); ctx.lineTo(-r*0.12,-r*0.4); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(r*0.45,-r*0.2); ctx.lineTo(r*0.5,-r*0.75); ctx.lineTo(r*0.12,-r*0.4); ctx.stroke();
-      } else {
-        ctx.strokeRect(-r*0.65, -r*0.55, r*1.3, r*1.1);
-        ctx.beginPath(); ctx.moveTo(-r*0.4, -r*0.15); ctx.lineTo(r*0.4, -r*0.15); ctx.moveTo(-r*0.4, r*0.2); ctx.lineTo(r*0.25, r*0.2); ctx.stroke();
-      }
+      ctx.save(); ctx.translate(cx, cy); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.5;
+      if (motif === "crown") { ctx.beginPath(); ctx.moveTo(-r, r*0.5); ctx.lineTo(-r, -r*0.5); ctx.lineTo(-r*0.35, 0); ctx.lineTo(0, -r*0.7); ctx.lineTo(r*0.35, 0); ctx.lineTo(r, -r*0.5); ctx.lineTo(r, r*0.5); ctx.closePath(); ctx.stroke(); }
+      else if (motif === "eye") { ctx.beginPath(); ctx.ellipse(0, 0, r*1.1, r*0.58, 0, 0, Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, r*0.26, 0, Math.PI*2); ctx.fill(); }
+      else if (motif === "moon") { ctx.beginPath(); ctx.arc(0, 0, r*0.72, 0.4, Math.PI*1.7); ctx.quadraticCurveTo(-r*0.2, 0, r*0.7, r*0.3); ctx.fill(); }
+      else if (motif === "wheel") { ctx.beginPath(); ctx.arc(0, 0, r*0.76, 0, Math.PI*2); ctx.stroke(); for (let a = 0; a < 4; a++) { ctx.beginPath(); ctx.moveTo(Math.cos(a*Math.PI/4)*r*0.76, Math.sin(a*Math.PI/4)*r*0.76); ctx.lineTo(-Math.cos(a*Math.PI/4)*r*0.76, -Math.sin(a*Math.PI/4)*r*0.76); ctx.stroke(); } }
+      else if (motif === "tower") { ctx.strokeRect(-r*0.7, r*0.15, r*1.4, r*0.55); ctx.strokeRect(-r*0.5, -r*0.32, r, r*0.47); ctx.strokeRect(-r*0.28, -r*0.72, r*0.56, r*0.4); }
+      else if (motif === "ship") { ctx.beginPath(); ctx.moveTo(-r, r*0.2); ctx.lineTo(r, r*0.2); ctx.lineTo(r*0.65, r*0.65); ctx.lineTo(-r*0.65, r*0.65); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(0, r*0.2); ctx.lineTo(0, -r*0.8); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, -r*0.75); ctx.quadraticCurveTo(r*0.7, -r*0.3, 0, 0); ctx.fill(); }
+      else if (motif === "flame") { ctx.beginPath(); ctx.moveTo(0, -r*0.9); ctx.quadraticCurveTo(r*0.9, -r*0.1, 0, r*0.8); ctx.quadraticCurveTo(-r*0.9, -r*0.1, 0, -r*0.9); ctx.fill(); }
+      else if (motif === "hourglass") { ctx.beginPath(); ctx.moveTo(-r*0.65, -r*0.7); ctx.lineTo(r*0.65, -r*0.7); ctx.lineTo(-r*0.65, r*0.7); ctx.lineTo(r*0.65, r*0.7); ctx.closePath(); ctx.stroke(); }
+      else if (motif === "cat") { ctx.beginPath(); ctx.arc(0, r*0.1, r*0.52, 0, Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-r*0.42,-r*0.2); ctx.lineTo(-r*0.48,-r*0.72); ctx.lineTo(-r*0.1,-r*0.38); ctx.stroke(); ctx.beginPath(); ctx.moveTo(r*0.42,-r*0.2); ctx.lineTo(r*0.48,-r*0.72); ctx.lineTo(r*0.1,-r*0.38); ctx.stroke(); }
+      else { ctx.strokeRect(-r*0.62, -r*0.55, r*1.24, r*1.1); ctx.beginPath(); ctx.moveTo(-r*0.38,-r*0.15); ctx.lineTo(r*0.38,-r*0.15); ctx.moveTo(-r*0.38,r*0.2); ctx.lineTo(r*0.22,r*0.2); ctx.stroke(); }
       ctx.restore();
     }
 
-    // --- СЛОЙ 4: ВЕРХУШКА С КРАНАМИ ---
-    function drawSummitLayer(tiers) {
-      const topW = tierWidth(tiers);
-      const topY = -tiers * TIER_H;
-
+    function drawSummitLayer(totalTiers) {
+      const topB = getTierBounds(totalTiers);
       if (hasArt("summit")) {
-        const img = assetStore.summit.img;
-        const dw = topW * ART_CONFIG.summitScaleX;
-        const dh = dw * (img.height / img.width);
-        ctx.drawImage(img, -dw / 2, topY + ART_CONFIG.summitOffsetY - dh, dw, dh);
+        const slot = assetStore.summit;
+        const dw = topB.drawW * ART_CONFIG.summitScaleX;
+        const dh = dw * (slot.crop.h / slot.crop.w);
+        drawTrimmed(slot, -dw / 2, topB.yTop + ART_CONFIG.summitOffsetY - dh, dw, dh);
         return;
       }
-
-      const sway = Math.sin(time * 1.1) * 0.045;
-      ctx.save();
-      ctx.translate(topW * 0.22, topY + 2);
-      ctx.strokeStyle = "#4d311d"; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -72); ctx.stroke();
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(-22, -32); ctx.lineTo(72, -80); ctx.moveTo(0, -58); ctx.lineTo(52, -68); ctx.stroke();
-      ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(-14, -18, 12, 0, Math.PI * 2); ctx.stroke();
-      for (let s = 0; s < 3; s++) {
-        const ang = time * 0.5 + s * Math.PI / 3;
-        ctx.beginPath(); ctx.moveTo(-14 + Math.cos(ang)*12, -18 + Math.sin(ang)*12); ctx.lineTo(-14 - Math.cos(ang)*12, -18 - Math.sin(ang)*12); ctx.stroke();
-      }
-      ctx.save(); ctx.translate(68, -78); ctx.rotate(sway);
-      ctx.strokeStyle = "#dfc386"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 44); ctx.stroke();
-      ctx.fillStyle = "#b8905c"; ctx.fillRect(-12, 44, 24, 13); ctx.strokeStyle = "#3c2617"; ctx.lineWidth = 1; ctx.strokeRect(-12, 44, 24, 13);
-      ctx.restore(); ctx.restore();
-
-      ctx.save();
-      ctx.translate(-topW * 0.28, topY + 2);
-      ctx.strokeStyle = "#4d311d"; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -54); ctx.moveTo(0, -48); ctx.lineTo(-36, -58); ctx.stroke();
-      const fw = Math.sin(time * 2.8) * 3;
-      ctx.fillStyle = "#8a291f"; ctx.beginPath(); ctx.moveTo(0, -54); ctx.lineTo(26, -47 + fw); ctx.lineTo(0, -40); ctx.closePath(); ctx.fill();
+      ctx.save(); ctx.translate(topB.drawW * 0.2, topB.yTop + 2);
+      ctx.strokeStyle = "#4d311d"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -72); ctx.stroke();
+      ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-22, -32); ctx.lineTo(72, -80); ctx.stroke();
       ctx.restore();
     }
 
-    // --- СЛОЙ 5: ПЕРЕДНИЙ ПЛАН (НИМРОД И ДУБ) ---
     function drawForegroundLayer() {
       if (hasArt("foreground")) {
-        const img = assetStore.foreground.img;
+        const slot = assetStore.foreground;
         const dw = ART_CONFIG.foregroundWorldWidth;
-        const dh = dw * (img.height / img.width);
-        ctx.drawImage(img, -dw / 2, ART_CONFIG.foregroundBottomY - dh, dw, dh);
+        const dh = dw * (slot.crop.h / slot.crop.w);
+        drawTrimmed(slot, -dw / 2 + ART_CONFIG.foregroundOffsetX, ART_CONFIG.foregroundBottomY - dh, dw, dh);
         return;
       }
-
-      ctx.save();
       ctx.fillStyle = "#342f1e";
-      ctx.beginPath(); ctx.moveTo(-1250, 190); ctx.quadraticCurveTo(-530, 36, -130, 118);
-      ctx.quadraticCurveTo(60, 166, 240, 270); ctx.lineTo(-1250, 340); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#1c1811";
-      ctx.beginPath(); ctx.moveTo(-1250, 224); ctx.quadraticCurveTo(-540, 88, -190, 194);
-      ctx.lineTo(-1250, 380); ctx.closePath(); ctx.fill();
-
-      ctx.fillStyle = "#b8a37e";
-      ctx.fillRect(-360, 88, 22, 11); ctx.fillRect(-332, 93, 16, 10); ctx.fillRect(-344, 78, 13, 10);
-
-      const drawPerson = (px, py, cloak, scale = 1) => {
-        ctx.fillStyle = cloak;
-        ctx.beginPath(); ctx.moveTo(px - 4*scale, py); ctx.lineTo(px + 4*scale, py);
-        ctx.lineTo(px + 2*scale, py - 14*scale); ctx.lineTo(px - 2*scale, py - 14*scale); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = "#e6c396"; ctx.beginPath(); ctx.arc(px, py - 16*scale, 2.5*scale, 0, Math.PI*2); ctx.fill();
-      };
-      drawPerson(-258, 98, "#8c2119", 1.25); ctx.fillStyle = "#f0c965"; ctx.fillRect(-261, 74, 6, 2.5);
-      drawPerson(-276, 100, "#474d33", 1.0); drawPerson(-242, 101, "#5e462d", 0.95);
-      drawPerson(-228, 104, "#394859", 1.0); drawPerson(-214, 107, "#7d5b34", 0.9);
-      ctx.strokeStyle = "#191510"; ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.moveTo(-273, 98); ctx.lineTo(-273, 66); ctx.moveTo(-225, 102); ctx.lineTo(-225, 72); ctx.stroke();
-
-      ctx.fillStyle = "#1f1a12";
-      ctx.beginPath(); ctx.moveTo(-452, 118); ctx.lineTo(-434, 118); ctx.lineTo(-438, 10);
-      ctx.lineTo(-414, -22); ctx.lineTo(-422, -26); ctx.lineTo(-442, -2); ctx.lineTo(-462, -32);
-      ctx.lineTo(-470, -28); ctx.lineTo(-448, 8); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = "#2b301c";
-      for (const [lx,ly,r] of [[-452,-22,36],[-422,-18,28],[-476,-8,26],[-442,-44,28],[-408,-36,22]]) {
-        ctx.beginPath(); ctx.arc(lx, ly, r, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.restore();
+      ctx.beginPath(); ctx.moveTo(-1250, 190); ctx.quadraticCurveTo(-530, 36, -130, 118); ctx.quadraticCurveTo(60, 166, 240, 270); ctx.lineTo(-1250, 340); ctx.closePath(); ctx.fill();
     }
 
-    function drawWorkersAndOxCart(totalTiers) {
+    function drawProceduralWorkers(totalTiers) {
       for (const w of workers) {
         const f = ((w.floor - 1) % totalTiers) + 1;
         w.progress = (w.progress + w.speed * 0.016) % 1;
         const p = w.dir === 1 ? w.progress : 1 - w.progress;
-        const tw = tierWidth(f);
-        const yBot = -(f - 1) * TIER_H, yTop = -f * TIER_H;
-        const leftUp = f % 2 === 1;
-        const x1 = leftUp ? -tw / 2 : tw / 2, x2 = leftUp ? tw / 2 : -tw / 2;
-        const wx = x1 + (x2 - x1) * p;
-        const wy = (yBot - 8) + ((yTop + 22) - (yBot - 8)) * p + Math.sin(p * Math.PI) * 16;
-        const hop = Math.abs(Math.sin(time * 7 + w.progress * 20)) * 1.3;
-        ctx.fillStyle = w.tunic; ctx.fillRect(wx - 2, wy - 7 - hop, 4, 6);
-        ctx.fillStyle = "#e6c39a"; ctx.beginPath(); ctx.arc(wx, wy - 9 - hop, 1.8, 0, Math.PI * 2); ctx.fill();
-        if (w.hat) { ctx.fillStyle = "#2b1c12"; ctx.fillRect(wx - 2.4, wy - 11.2 - hop, 4.8, 1.3); }
+        const b = getTierBounds(f);
+        const wx = -b.drawW / 2 + b.drawW * p;
+        const wy = b.yBot - 8 - (b.stepH - 22) * p + Math.sin(p * Math.PI) * 14;
+        ctx.fillStyle = w.tunic; ctx.fillRect(wx - 2, wy - 7, 4, 6);
+        ctx.fillStyle = "#e6c39a"; ctx.beginPath(); ctx.arc(wx, wy - 9, 1.8, 0, Math.PI * 2); ctx.fill();
       }
-
-      const cp = (time * 0.028) % 1;
-      const w1 = tierWidth(1);
-      ctx.save();
-      ctx.translate(-w1 / 2 + w1 * cp, -8 - (TIER_H - 32) * cp + Math.sin(cp * Math.PI) * 15);
-      ctx.fillStyle = "#4d341f"; ctx.fillRect(-10, -8, 16, 6);
-      ctx.fillStyle = "#c9b389"; ctx.fillRect(-8, -12, 12, 4);
-      ctx.strokeStyle = "#26170c"; ctx.lineWidth = 1.4;
-      for (const wx of [-7, 4]) { ctx.beginPath(); ctx.arc(wx, -1, 3, 0, Math.PI * 2); ctx.stroke(); }
-      ctx.fillStyle = "#6e4e35"; ctx.fillRect(9, -6, 8, 5);
-      ctx.restore();
     }
 
     function drawBirds(tiers) {
-      const baseTop = -tiers * TIER_H - 36;
+      const topY = getSummitTopY(tiers);
       ctx.strokeStyle = "rgba(30, 22, 16, 0.72)"; ctx.lineWidth = 1.4;
       for (const b of birds) {
         const ang = b.angle + time * b.speed;
         const bx = Math.cos(ang) * b.radiusX;
-        const by = baseTop + b.tierOffset + Math.sin(ang) * b.radiusY;
+        const by = topY + 25 + b.tierOffset + Math.sin(ang) * b.radiusY;
         const wing = Math.sin(time * 7 + b.flap) * 3.4;
         ctx.beginPath(); ctx.moveTo(bx - 6, by + wing); ctx.quadraticCurveTo(bx - 2, by - 3, bx, by); ctx.quadraticCurveTo(bx + 2, by - 3, bx + 6, by + wing); ctx.stroke();
       }
@@ -1611,23 +947,18 @@
     function renderFrame(dt) {
       time += dt;
       if (targetCam) {
-        cam.x += (targetCam.x - cam.x) * 0.1;
-        cam.y += (targetCam.y - cam.y) * 0.1;
-        cam.zoom += (targetCam.zoom - cam.zoom) * 0.1;
-        if (Math.abs(cam.x - targetCam.x) < 0.4 && Math.abs(cam.y - targetCam.y) < 0.4 && Math.abs(cam.zoom - targetCam.zoom) < 0.002) {
-          Object.assign(cam, targetCam); targetCam = null;
-        }
+        cam.x += (targetCam.x - cam.x) * 0.1; cam.y += (targetCam.y - cam.y) * 0.1; cam.zoom += (targetCam.zoom - cam.zoom) * 0.1;
+        if (Math.abs(cam.x - targetCam.x) < 0.4 && Math.abs(cam.y - targetCam.y) < 0.4 && Math.abs(cam.zoom - targetCam.zoom) < 0.002) { Object.assign(cam, targetCam); targetCam = null; }
       }
       document.getElementById("zoomLabel").textContent = `${Math.round(cam.zoom * 100)}%`;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, viewW, viewH);
 
-      // 1. Небо (в экранных координатах с мягким параллаксом)
       drawSkyScreenSpace();
 
       const tiers = getTotalTiers();
-      const topY = -tiers * TIER_H;
+      const topY = getSummitTopY(tiers);
       archHits = [];
 
       ctx.save();
@@ -1635,71 +966,43 @@
       ctx.scale(cam.zoom, cam.zoom);
       ctx.translate(-cam.x, -cam.y);
 
-      // 2. Дальний план и гавань
       drawLandscapeLayer(topY);
-      drawRockCore(tiers);
-
-      // 3. Ярусы башни и мемы
       for (let f = 1; f <= tiers; f++) drawTier(f, tiers);
-
-      // 4. Живые рабочие, волы, кран/верхушка и птицы
-      if (!hasArt("tier")) drawWorkersAndOxCart(tiers);
+      if (!hasArt("tier")) drawProceduralWorkers(tiers);
       drawSummitLayer(tiers);
       drawBirds(tiers);
 
-      // Лёгкие дымки облаков поверх вершины
       for (const c of clouds) {
         if (!c.front) continue;
-        const cx = ((c.x + time * c.speed * 1.4 + 1050) % 2100) - 1050;
-        drawPainterlyCloud(cx, topY + 26 + c.yOffset * 0.25, c.scale * 0.78, true, 0.2);
+        drawCloud(((c.x + time * c.speed * 1.4 + 1050) % 2100) - 1050, topY + 60 + c.yOffset * 0.25, c.scale * 0.78, true, 0.14);
       }
 
       drawDustPuffs();
-
-      // 5. Передний план (холм Нимрода)
       drawForegroundLayer();
-
       ctx.restore();
 
-      // Общая фактура льняного холста
-      if (linenCanvas) {
-        ctx.save();
-        ctx.fillStyle = ctx.createPattern(linenCanvas, "repeat");
-        ctx.fillRect(0, 0, viewW, viewH);
-        ctx.restore();
+      if (linenCanvas && !hasArt("sky")) {
+        ctx.save(); ctx.fillStyle = ctx.createPattern(linenCanvas, "repeat"); ctx.fillRect(0, 0, viewW, viewH); ctx.restore();
       }
     }
 
     let lastTs = 0;
-    function loop(ts) {
-      renderFrame(Math.min(0.05, (ts - lastTs) / 1000 || 0.016));
-      lastTs = ts;
-      requestAnimationFrame(loop);
-    }
+    function loop(ts) { renderFrame(Math.min(0.05, (ts - lastTs) / 1000 || 0.016)); lastTs = ts; requestAnimationFrame(loop); }
 
-    // --- ПАНЕЛЬ СТУДИИ СЛОЁВ ---
+    // --- СТУДИЯ СЛОЁВ ---
     function renderLayerList() {
-      const box = document.getElementById("layerList");
-      box.innerHTML = "";
+      const box = document.getElementById("layerList"); box.innerHTML = "";
       for (const [key, meta] of Object.entries(ART_ASSETS)) {
         const st = assetStore[key];
-        const statusText = st.ready
-          ? (st.previewName ? `предпросмотр: ${escapeHtml(st.previewName)}` : "масляный слой загружен")
-          : "процедурный слой";
+        let text = "процедурный фолбэк", cls = "";
+        if (st.ready && st.hasWhiteBg) { text = "⚠️ белый фон (нужен прозрачный PNG/WebP)"; cls = "warn"; }
+        else if (st.ready) { text = st.previewName ? `предпросмотр: ${escapeHtml(st.previewName)}` : "загружен ✓"; cls = "art"; }
         const row = document.createElement("div");
         row.className = "layer-row";
-        row.innerHTML = `
-          <div>
-            <div class="layer-name">${meta.label}</div>
-            <div class="layer-state ${st.ready ? "art" : ""}">${statusText}</div>
-          </div>
-          <label class="file-pill">Выбрать<input type="file" accept="image/*" data-layer="${key}" /></label>
-        `;
+        row.innerHTML = `<div><div class="layer-name">${meta.label}</div><div class="layer-state ${cls}">${text}</div></div><label class="file-pill">Выбрать<input type="file" accept="image/*" /></label>`;
         row.querySelector("input").addEventListener("change", (e) => {
-          const f = e.target.files[0];
-          if (!f) return;
+          const f = e.target.files[0]; if (!f) return;
           loadAssetUrl(key, URL.createObjectURL(f), f.name);
-          showToast(`Загружен предпросмотр: ${f.name}`);
         });
         box.appendChild(row);
       }
@@ -1707,51 +1010,43 @@
 
     function bindStudioControls() {
       const panel = document.getElementById("studioPanel");
-      const toggle = () => panel.classList.toggle("open");
-      document.getElementById("studioToggle").addEventListener("click", toggle);
+      document.getElementById("studioToggle").addEventListener("click", () => panel.classList.toggle("open"));
       if (new URLSearchParams(location.search).has("studio")) panel.classList.add("open");
 
       document.getElementById("chkCutout").addEventListener("change", (e) => ART_CONFIG.tierMaskCutout = e.target.checked);
-      document.getElementById("chkRock").addEventListener("change", (e) => ART_CONFIG.showProceduralRock = e.target.checked);
       document.getElementById("chkGuides").addEventListener("change", (e) => ART_CONFIG.showGuides = e.target.checked);
 
-      const bindRange = (id, labelId, prop, digits = 3) => {
-        const el = document.getElementById(id);
-        const lb = document.getElementById(labelId);
-        el.value = ART_CONFIG[prop];
-        lb.textContent = Number(ART_CONFIG[prop]).toFixed(digits);
-        el.addEventListener("input", () => {
-          ART_CONFIG[prop] = parseFloat(el.value);
-          lb.textContent = ART_CONFIG[prop].toFixed(digits);
-        });
+      const bindR = (id, vid, prop, d) => {
+        const el = document.getElementById(id), lb = document.getElementById(vid);
+        el.value = ART_CONFIG[prop]; lb.textContent = Number(ART_CONFIG[prop]).toFixed(d);
+        el.addEventListener("input", () => { ART_CONFIG[prop] = parseFloat(el.value); lb.textContent = ART_CONFIG[prop].toFixed(d); });
       };
-      bindRange("rngArchW", "valArchW", "archWidthFrac", 3);
-      bindRange("rngSpread", "valSpread", "archSpreadFrac", 3);
-      bindRange("rngTop", "valTop", "archTopFrac", 3);
-      bindRange("rngArchH", "valArchH", "archHeightFrac", 3);
-      bindRange("rngTierS", "valTierS", "tierScaleX", 2);
-      bindRange("rngLandY", "valLandY", "landscapeBottomY", 0);
-      bindRange("rngSumY", "valSumY", "summitOffsetY", 0);
+      bindR("rOverlap", "vOverlap", "tierOverlapFrac", 2);
+      bindR("rAX", "vAX", "archOffsetX", 3);
+      bindR("rAY", "vAY", "archOffsetY", 3);
+      bindR("rASpr", "vASpr", "archSpreadMul", 2);
+      bindR("rAW", "vAW", "archScaleW", 2);
+      bindR("rAH", "vAH", "archScaleH", 2);
+      bindR("rSumS", "vSumS", "summitScaleX", 2);
+      bindR("rSumY", "vSumY", "summitOffsetY", 0);
+      bindR("rLandX", "vLandX", "landscapeOffsetX", 0);
+      bindR("rLandY", "vLandY", "landscapeBottomY", 0);
+      bindR("rFgW", "vFgW", "foregroundWorldWidth", 0);
+      bindR("rFgY", "vFgY", "foregroundBottomY", 0);
 
       document.getElementById("btnCopyConfig").addEventListener("click", async () => {
-        const snippet = `const ART_CONFIG = ${JSON.stringify(ART_CONFIG, null, 2)};`;
-        try {
-          await navigator.clipboard.writeText(snippet);
-          showToast("ART_CONFIG скопирован в буфер!");
-        } catch (e) {
-          prompt("Скопируй ART_CONFIG вручную:", snippet);
-        }
+        const txt = `const ART_CONFIG = ${JSON.stringify(ART_CONFIG, null, 2)};`;
+        try { await navigator.clipboard.writeText(txt); showToast("ART_CONFIG скопирован!"); }
+        catch (e) { prompt("Скопируй ART_CONFIG:", txt); }
       });
-
       renderLayerList();
     }
 
-    // --- ИНТЕРАКТИВ КАМЕРЫ И МОДАЛОК ---
+    // --- ВЗАИМОДЕЙСТВИЕ ---
     function findArchAt(sx, sy) {
       const w = screenToWorld(sx, sy);
       for (let i = archHits.length - 1; i >= 0; i--) {
-        const a = archHits[i];
-        if (w.x >= a.x && w.x <= a.x + a.w && w.y >= a.y && w.y <= a.y + a.h) return a;
+        const a = archHits[i]; if (w.x >= a.x && w.x <= a.x + a.w && w.y >= a.y && w.y <= a.y + a.h) return a;
       }
       return null;
     }
@@ -1759,21 +1054,15 @@
     function updateTooltip(sx, sy) {
       const tip = document.getElementById("tooltip");
       if (!hoveredArch || pointers.size > 0) { tip.classList.remove("show"); return; }
-      if (hoveredArch.isEmpty) {
-        tip.innerHTML = `<strong>Свободная арка</strong><div class="meta">Ярус ${roman(hoveredArch.floor)} · нажми, чтобы заложить мем</div>`;
-      } else {
-        const m = hoveredArch.meme;
-        tip.innerHTML = `<strong>${escapeHtml(m.caption || "Без подписи")}</strong><div class="meta">Ярус ${roman(hoveredArch.floor)} · ${escapeHtml(m.dialect)} · ${m.votes || 0} огн.</div>`;
-      }
-      tip.style.left = `${Math.min(viewW - 260, sx + 16)}px`;
-      tip.style.top = `${Math.min(viewH - 90, sy + 16)}px`;
+      tip.innerHTML = hoveredArch.isEmpty
+        ? `<strong>Свободная арка</strong><div class="meta">Ярус ${roman(hoveredArch.floor)} · нажми, чтобы заложить мем</div>`
+        : `<strong>${escapeHtml(hoveredArch.meme.caption || "Без подписи")}</strong><div class="meta">Ярус ${roman(hoveredArch.floor)} · ${escapeHtml(hoveredArch.meme.dialect)} · ${hoveredArch.meme.votes || 0} огн.</div>`;
+      tip.style.left = `${Math.min(viewW - 260, sx + 16)}px`; tip.style.top = `${Math.min(viewH - 90, sy + 16)}px`;
       tip.classList.add("show");
     }
 
     canvas.addEventListener("pointerdown", (e) => {
-      targetCam = null;
-      canvas.setPointerCapture(e.pointerId);
-      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      targetCam = null; canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pointers.size === 1) { dragMoved = 0; lastDrag = { x: e.clientX, y: e.clientY }; canvas.classList.add("dragging"); }
       else lastPinchDist = null;
     });
@@ -1783,114 +1072,85 @@
         pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (pointers.size === 1 && lastDrag) {
           const dx = e.clientX - lastDrag.x, dy = e.clientY - lastDrag.y;
-          dragMoved += Math.hypot(dx, dy);
-          cam.x -= dx / cam.zoom; cam.y -= dy / cam.zoom;
+          dragMoved += Math.hypot(dx, dy); cam.x -= dx / cam.zoom; cam.y -= dy / cam.zoom;
           lastDrag = { x: e.clientX, y: e.clientY };
         } else if (pointers.size === 2) {
-          const pts = [...pointers.values()];
-          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-          const midX = (pts[0].x + pts[1].x) / 2, midY = (pts[0].y + pts[1].y) / 2;
+          const pts = [...pointers.values()], dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          const mx = (pts[0].x + pts[1].x) / 2, my = (pts[0].y + pts[1].y) / 2;
           if (lastPinchDist) {
-            const before = screenToWorld(midX, midY);
-            cam.zoom = clamp(cam.zoom * (dist / lastPinchDist), 0.4, 4.4);
-            cam.x = before.x - (midX - viewW / 2) / cam.zoom;
-            cam.y = before.y - (midY - viewH / 2) / cam.zoom;
+            const before = screenToWorld(mx, my); cam.zoom = clamp(cam.zoom * (dist / lastPinchDist), 0.3, 4.4);
+            cam.x = before.x - (mx - viewW / 2) / cam.zoom; cam.y = before.y - (my - viewH / 2) / cam.zoom;
           }
           lastPinchDist = dist; dragMoved = 99;
         }
         hoveredArch = null; updateTooltip(0, 0); return;
       }
-      hoveredArch = findArchAt(e.clientX, e.clientY);
-      canvas.classList.toggle("pointer", !!hoveredArch);
-      updateTooltip(e.clientX, e.clientY);
+      hoveredArch = findArchAt(e.clientX, e.clientY); canvas.classList.toggle("pointer", !!hoveredArch); updateTooltip(e.clientX, e.clientY);
     });
 
     canvas.addEventListener("pointerup", (e) => {
-      const wasSingle = pointers.size === 1;
-      pointers.delete(e.pointerId);
-      canvas.classList.remove("dragging");
+      const wasSingle = pointers.size === 1; pointers.delete(e.pointerId); canvas.classList.remove("dragging");
       if (pointers.size < 2) lastPinchDist = null;
       if (wasSingle && dragMoved < 6) {
         const hit = findArchAt(e.clientX, e.clientY);
         if (hit) hit.isEmpty ? openAddModal() : openViewModal(hit.id);
       }
     });
-
     canvas.addEventListener("pointercancel", (e) => { pointers.delete(e.pointerId); canvas.classList.remove("dragging"); });
 
     canvas.addEventListener("wheel", (e) => {
       e.preventDefault(); targetCam = null;
       const before = screenToWorld(e.clientX, e.clientY);
-      cam.zoom = clamp(cam.zoom * (e.deltaY < 0 ? 1.14 : 0.88), 0.4, 4.4);
-      cam.x = before.x - (e.clientX - viewW / 2) / cam.zoom;
-      cam.y = before.y - (e.clientY - viewH / 2) / cam.zoom;
+      cam.zoom = clamp(cam.zoom * (e.deltaY < 0 ? 1.14 : 0.88), 0.3, 4.4);
+      cam.x = before.x - (e.clientX - viewW / 2) / cam.zoom; cam.y = before.y - (e.clientY - viewH / 2) / cam.zoom;
     }, { passive: false });
 
-    function zoomCenter(factor) { targetCam = { x: cam.x, y: cam.y, zoom: clamp(cam.zoom * factor, 0.4, 4.4) }; }
-
+    function zoomCenter(factor) { targetCam = { x: cam.x, y: cam.y, zoom: clamp(cam.zoom * factor, 0.3, 4.4) }; }
     function openAddModal() { document.getElementById("formError").textContent = ""; document.getElementById("addModal").classList.add("open"); }
-
-    function openViewModal(id) {
-      const idx = memes.findIndex((m) => String(m.id) === String(id));
-      if (idx === -1) return;
-      const m = memes[idx];
-      activeMemeId = m.id;
-      const floor = Math.floor(idx / PER_TIER) + 1;
-      document.getElementById("viewTitle").textContent = `Ярус ${roman(floor)} · ${floor * METERS_PER_TIER} м`;
-      const body = document.getElementById("viewBody");
-      body.innerHTML = m.image_url
-        ? `<img class="frame-img" src="${escapeHtml(m.image_url)}" alt="${escapeHtml(m.caption || "Мем")}" />` + (m.caption ? `<div style="font-size:15px;line-height:1.35;">${escapeHtml(m.caption)}</div>` : "")
-        : `<div class="frame-tablet">${escapeHtml(m.caption || "Безмолвная фреска")}</div>`;
-      document.getElementById("viewMeta").textContent = `Зодчий: ${m.author || "Безымянный"} · ${m.dialect || "Классика"}`;
-      const likeBtn = document.getElementById("likeBtn");
-      likeBtn.textContent = likedIds.has(String(m.id)) ? `Отмечено (${m.votes || 0})` : `Огней: ${m.votes || 0}`;
-      likeBtn.disabled = likedIds.has(String(m.id));
-      document.getElementById("viewModal").classList.add("open");
-    }
-
     function closeModals() { document.querySelectorAll(".modal-overlay").forEach((m) => m.classList.remove("open")); }
     function makeUuid() { return (crypto && crypto.randomUUID) ? crypto.randomUUID() : "id-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10); }
 
+    function openViewModal(id) {
+      const idx = memes.findIndex((m) => String(m.id) === String(id)); if (idx === -1) return;
+      const m = memes[idx]; activeMemeId = m.id; const floor = Math.floor(idx / PER_TIER) + 1;
+      document.getElementById("viewTitle").textContent = `Ярус ${roman(floor)} · ${floor * METERS_PER_TIER} м`;
+      document.getElementById("viewBody").innerHTML = m.image_url
+        ? `<img class="frame-img" src="${escapeHtml(m.image_url)}" alt="${escapeHtml(m.caption || "Мем")}" />` + (m.caption ? `<div style="font-size:15px;">${escapeHtml(m.caption)}</div>` : "")
+        : `<div class="frame-tablet">${escapeHtml(m.caption || "Безмолвная фреска")}</div>`;
+      document.getElementById("viewMeta").textContent = `Зодчий: ${m.author || "Безымянный"} · ${m.dialect || "Классика"}`;
+      const btn = document.getElementById("likeBtn");
+      btn.textContent = likedIds.has(String(m.id)) ? `Отмечено (${m.votes || 0})` : `Огней: ${m.votes || 0}`;
+      btn.disabled = likedIds.has(String(m.id));
+      document.getElementById("viewModal").classList.add("open");
+    }
+
     function compressToBlob(file, maxW, quality) {
       return new Promise((resolve, reject) => {
-        if (file.type === "image/gif" && file.size < 1.8 * 1024 * 1024) {
-          resolve({ blob: file, ext: "gif", contentType: "image/gif" }); return;
-        }
-        const reader = new FileReader();
-        reader.onerror = reject;
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = reject;
+        if (file.type === "image/gif" && file.size < 1.8 * 1024 * 1024) { resolve({ blob: file, ext: "gif", contentType: "image/gif" }); return; }
+        const r = new FileReader(); r.onerror = reject;
+        r.onload = () => {
+          const img = new Image(); img.onerror = reject;
           img.onload = () => {
-            const scale = Math.min(1, maxW / img.width);
-            const c = document.createElement("canvas");
-            c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+            const sc = Math.min(1, maxW / img.width); const c = document.createElement("canvas");
+            c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
             c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
             c.toBlob((blob) => blob ? resolve({ blob, ext: "webp", contentType: "image/webp" }) : reject(new Error("Ошибка сжатия")), "image/webp", quality);
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
+          }; img.src = r.result;
+        }; r.readAsDataURL(file);
       });
     }
 
     function compressToDataUrl(file) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = reject;
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = reject;
+        const r = new FileReader(); r.onerror = reject;
+        r.onload = () => {
+          const img = new Image(); img.onerror = reject;
           img.onload = () => {
-            const scale = Math.min(1, 420 / img.width);
-            const c = document.createElement("canvas");
-            c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
-            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-            resolve(c.toDataURL("image/jpeg", 0.72));
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
+            const sc = Math.min(1, 420 / img.width); const c = document.createElement("canvas");
+            c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); resolve(c.toDataURL("image/jpeg", 0.72));
+          }; img.src = r.result;
+        }; r.readAsDataURL(file);
       });
     }
 
@@ -1901,15 +1161,10 @@
       const caption = document.getElementById("memeCaption").value.trim();
       const dialect = document.getElementById("memeDialect").value;
       const author = document.getElementById("memeAuthor").value.trim() || "Каменщик из гавани";
-      const errEl = document.getElementById("formError");
-      const btn = document.getElementById("submitBtn");
-
+      const errEl = document.getElementById("formError"), btn = document.getElementById("submitBtn");
       if (!file && !url && !caption) { errEl.textContent = "Добавь изображение, ссылку или надпись."; return; }
       if (url && !/^https?:\/\//i.test(url)) { errEl.textContent = "Ссылка должна начинаться с http:// или https://"; return; }
-
-      btn.disabled = true;
-      btn.textContent = liveMode ? "Отправляем в башню…" : "Поднимаем на ярус…";
-      errEl.textContent = "";
+      btn.disabled = true; btn.textContent = "Поднимаем на ярус…"; errEl.textContent = "";
 
       try {
         const motif = Object.keys(MOTIF_PALETTES)[memes.length % Object.keys(MOTIF_PALETTES).length];
@@ -1923,41 +1178,32 @@
             if (upErr) throw upErr;
             imageUrl = sb.storage.from(SUPABASE_CONFIG.bucket).getPublicUrl(path).data.publicUrl;
           }
-          const { data: inserted, error: insErr } = await sb
-            .from("memes")
+          const { data: inserted, error: insErr } = await sb.from("memes")
             .insert({ image_url: imageUrl, motif, caption: caption || null, author, dialect, votes: 0, status: SUPABASE_CONFIG.initialStatus })
-            .select("id, image_url, motif, caption, author, dialect, votes, status, created_at")
-            .single();
+            .select("id, image_url, motif, caption, author, dialect, votes, status, created_at").single();
           if (insErr) throw insErr;
           closeModals(); e.target.reset();
-          if (inserted.status === "pending") showToast("Камень отправлен на проверку хранителям!");
+          if (inserted.status === "pending") showToast("Отправлено на проверку хранителям!");
           else { upsertMeme(inserted); updateMetrics(); triggerDropEffect(inserted.id); focusSummit(); showToast("Камень заложен в Башню!"); }
         } else {
-          let imageUrl = url || null;
-          if (file) imageUrl = await compressToDataUrl(file);
-          const newMeme = { id: "loc-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6), image_url: imageUrl, motif, caption, author, dialect, votes: 0 };
-          memes.push(newMeme);
-          if (!saveLocalMemes()) { memes.pop(); throw new Error("Память браузера заполнена — подключи Supabase."); }
-          updateMetrics(); triggerDropEffect(newMeme.id); closeModals(); e.target.reset(); focusSummit();
+          let imageUrl = url || null; if (file) imageUrl = await compressToDataUrl(file);
+          const nm = { id: "loc-" + Date.now(), image_url: imageUrl, motif, caption, author, dialect, votes: 0 };
+          memes.push(nm); if (!saveLocalMemes()) { memes.pop(); throw new Error("Память браузера заполнена."); }
+          updateMetrics(); triggerDropEffect(nm.id); closeModals(); e.target.reset(); focusSummit();
         }
-      } catch (err) {
-        console.error(err);
-        errEl.textContent = err.message || "Не удалось заложить камень.";
-      } finally {
-        btn.disabled = false; btn.textContent = "Поднять краном в стену";
-      }
+      } catch (err) { errEl.textContent = err.message || "Не удалось заложить камень."; }
+      finally { btn.disabled = false; btn.textContent = "Поднять краном в стену"; }
     });
 
     document.getElementById("likeBtn").addEventListener("click", async () => {
       const m = memes.find((x) => String(x.id) === String(activeMemeId));
       if (!m || likedIds.has(String(m.id))) return;
-      const btn = document.getElementById("likeBtn");
-      btn.disabled = true;
+      const btn = document.getElementById("likeBtn"); btn.disabled = true;
       if (liveMode && sb) {
         try {
-          const { data: newVotes, error } = await sb.rpc("increment_meme_votes", { meme_id: m.id });
+          const { data: nv, error } = await sb.rpc("increment_meme_votes", { meme_id: m.id });
           if (error) throw error;
-          m.votes = typeof newVotes === "number" ? newVotes : (m.votes || 0) + 1;
+          m.votes = typeof nv === "number" ? nv : (m.votes || 0) + 1;
           likedIds.add(String(m.id)); saveLikedIds(); btn.textContent = `Отмечено (${m.votes})`;
         } catch (err) { btn.disabled = false; showToast("Не удалось поставить огонь"); }
       } else {
@@ -1971,30 +1217,22 @@
     document.getElementById("btnCourt").addEventListener("click", focusCourt);
     document.getElementById("zoomIn").addEventListener("click", () => zoomCenter(1.25));
     document.getElementById("zoomOut").addEventListener("click", () => zoomCenter(0.8));
-
     document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeModals));
     document.querySelectorAll(".modal-overlay").forEach((o) => o.addEventListener("click", (e) => { if (e.target === o) closeModals(); }));
-
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeModals();
-      const tag = document.activeElement?.tagName;
-      if (e.code === "KeyC" && !["INPUT", "TEXTAREA", "SELECT"].includes(tag)) {
+      if (e.code === "KeyC" && !["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)) {
         document.getElementById("studioPanel").classList.toggle("open");
       }
     });
 
     function resize() {
-      viewW = window.innerWidth; viewH = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(viewW * dpr); canvas.height = Math.round(viewH * dpr);
-      generateTextures();
+      viewW = window.innerWidth; viewH = window.innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(viewW * dpr); canvas.height = Math.round(viewH * dpr); generateTextures();
     }
 
     window.addEventListener("resize", resize);
-    resize();
-    bindStudioControls();
-    initDataAndRealtime();
-    requestAnimationFrame(loop);
+    resize(); bindStudioControls(); initDataAndRealtime(); requestAnimationFrame(loop);
   </script>
 </body>
 </html>

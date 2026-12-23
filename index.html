@@ -147,6 +147,8 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.58); max-width: 96vw;
     }
 
+    .label-short { display: none; }
+
     .btn {
       font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 8px 12px;
       border: 1px solid rgba(201, 157, 78, 0.4); border-radius: 3px;
@@ -218,13 +220,37 @@
     }
 
     @media (max-width: 680px) {
-      .zoom-box { bottom: 68px; right: 10px; }
-      .cartouche { top: 10px; left: 10px; padding: 8px 11px; }
-      .cartouche h1 { white-space: normal; }
+      .cartouche {
+        top: 10px; left: 10px;
+        max-width: calc(100vw - 88px);
+        padding: 7px 10px;
+      }
+      .cartouche h1 { font-size: 13.5px; line-height: 1.15; white-space: normal; }
       .cartouche-top { flex-direction: column; align-items: flex-start; gap: 3px; }
-      .studio-toggle { top: 10px; right: 10px; padding: 7px 9px; font-size: 11px; }
-      .btn { padding: 7px 9px; font-size: 11.5px; }
-      .btn-primary { padding: 7px 12px; }
+      .cartouche .sub { display: none; }
+      .cartouche .metrics { font-size: 10px; gap: 7px; margin-top: 4px; padding-top: 4px; }
+
+      .studio-toggle { top: 10px; right: 10px; padding: 7px 10px; font-size: 11px; }
+      .studio-panel { top: 50px; right: 10px; width: calc(100vw - 20px); max-height: calc(100vh - 130px); }
+
+      .label-full { display: none; }
+      .label-short { display: inline; }
+
+      .dock {
+        bottom: 10px;
+        width: calc(100vw - 16px);
+        justify-content: space-between;
+        gap: 4px;
+        padding: 5px;
+      }
+      .btn { flex: 1; text-align: center; padding: 9px 4px; font-size: 11.5px; }
+      .btn-primary { flex: 1.35; padding: 9px 6px; }
+
+      .zoom-box { bottom: 60px; right: 10px; }
+      .zoom-box button { width: 28px; height: 28px; font-size: 15px; }
+      .zoom-box span { min-width: 40px; line-height: 28px; font-size: 10.5px; }
+
+      .tooltip { display: none; }
     }
   </style>
 </head>
@@ -255,6 +281,7 @@
     <label class="studio-check"><input type="checkbox" id="chkCutout" /><span>Арки с вырезом (PNG поверх мемов)</span></label>
     <label class="studio-check"><input type="checkbox" id="chkGuides" /><span>Показать рамки арок</span></label>
 
+    <div class="slider-row"><label><span>Фундамент: утопить</span><span id="vSink">24</span></label><input type="range" id="rSink" min="0" max="60" step="2" /></div>
     <div class="slider-row"><label><span>Стык ярусов (overlap)</span><span id="vOverlap">0.16</span></label><input type="range" id="rOverlap" min="0" max="0.38" step="0.01" /></div>
     <div class="slider-row"><label><span>Арки: сдвиг X</span><span id="vAX">0.000</span></label><input type="range" id="rAX" min="-0.08" max="0.08" step="0.002" /></div>
     <div class="slider-row"><label><span>Арки: сдвиг Y</span><span id="vAY">0.000</span></label><input type="range" id="rAY" min="-0.15" max="0.15" step="0.002" /></div>
@@ -264,12 +291,12 @@
     <div class="slider-row"><label><span>Верхушка: масштаб</span><span id="vSumS">1.00</span></label><input type="range" id="rSumS" min="0.75" max="1.35" step="0.01" /></div>
     <div class="slider-row"><label><span>Верхушка: сдвиг Y</span><span id="vSumY">28</span></label><input type="range" id="rSumY" min="-60" max="160" step="2" /></div>
     <div class="slider-row"><label><span>Верхушка: подрез низа</span><span id="vSumCrop">0.20</span></label><input type="range" id="rSumCrop" min="0" max="0.35" step="0.01" /></div>
-    <div class="slider-row"><label><span>Ландшафт: ширина</span><span id="vLandW">2450</span></label><input type="range" id="rLandW" min="1600" max="3600" step="25" /></div>
-    <div class="slider-row"><label><span>Ландшафт: сдвиг X</span><span id="vLandX">145</span></label><input type="range" id="rLandX" min="-350" max="350" step="5" /></div>
-    <div class="slider-row"><label><span>Ландшафт: сдвиг Y</span><span id="vLandY">285</span></label><input type="range" id="rLandY" min="0" max="520" step="5" /></div>
+    <div class="slider-row"><label><span>Ландшафт: ширина</span><span id="vLandW">2520</span></label><input type="range" id="rLandW" min="1600" max="3600" step="25" /></div>
+    <div class="slider-row"><label><span>Ландшафт: сдвиг X</span><span id="vLandX">55</span></label><input type="range" id="rLandX" min="-420" max="420" step="5" /></div>
+    <div class="slider-row"><label><span>Ландшафт: сдвиг Y</span><span id="vLandY">338</span></label><input type="range" id="rLandY" min="0" max="600" step="5" /></div>
     <div class="slider-row"><label><span>Нимрод: ширина</span><span id="vFgW">1360</span></label><input type="range" id="rFgW" min="800" max="2200" step="10" /></div>
-    <div class="slider-row"><label><span>Нимрод: сдвиг X</span><span id="vFgX">-240</span></label><input type="range" id="rFgX" min="-520" max="220" step="5" /></div>
-    <div class="slider-row"><label><span>Нимрод: сдвиг Y</span><span id="vFgY">285</span></label><input type="range" id="rFgY" min="60" max="520" step="5" /></div>
+    <div class="slider-row"><label><span>Нимрод: сдвиг X</span><span id="vFgX">-255</span></label><input type="range" id="rFgX" min="-560" max="220" step="5" /></div>
+    <div class="slider-row"><label><span>Нимрод: сдвиг Y</span><span id="vFgY">298</span></label><input type="range" id="rFgY" min="60" max="540" step="5" /></div>
 
     <button class="btn btn-primary" id="btnCopyConfig" style="width:100%;margin-top:8px;">Скопировать ART_CONFIG</button>
   </aside>
@@ -278,10 +305,10 @@
   <div class="tooltip" id="tooltip"></div>
 
   <nav class="dock">
-    <button class="btn" id="btnFit">Вся картина</button>
-    <button class="btn" id="btnTop">К кранам</button>
-    <button class="btn btn-primary" id="btnAdd">+ Заложить мем</button>
-    <button class="btn" id="btnCourt">Ко двору</button>
+    <button class="btn" id="btnFit"><span class="label-full">Вся картина</span><span class="label-short">Вся</span></button>
+    <button class="btn" id="btnTop"><span class="label-full">К кранам</span><span class="label-short">Краны</span></button>
+    <button class="btn btn-primary" id="btnAdd"><span class="label-full">+ Заложить мем</span><span class="label-short">+ Мем</span></button>
+    <button class="btn" id="btnCourt"><span class="label-full">Ко двору</span><span class="label-short">Двор</span></button>
   </nav>
 
   <div class="zoom-box">
@@ -348,7 +375,6 @@
       foreground: { label: "5. Нимрод и дуб",            src: "./assets/foreground.webp", cutout: true,  feather: { left: 0.14, right: 0.02, bottom: 0.10 } }
     };
 
-    // Уточнённая посадка 5 арок внутри tier.webp (ровно над 5 маленькими бойницами!)
     const TIER_ARCH_SLOTS = [
       { cx: 0.132, top: 0.220, w: 0.056, h: 0.258 },
       { cx: 0.284, top: 0.215, w: 0.072, h: 0.268 },
@@ -360,6 +386,7 @@
     const ART_CONFIG = {
       tierMaskCutout: false,
       showGuides: false,
+      foundationSink: 24,      // глубина земляной насыпи поверх среза 1-го яруса
       tierScaleX: 1.0,
       tierOverlapFrac: 0.16,
       archOffsetX: 0.0,
@@ -369,13 +396,13 @@
       archScaleH: 1.0,
       summitScaleX: 1.0,
       summitOffsetY: 28,
-      summitCropBottom: 0.20, // временно срезает наклонный серый низ; после перегенерации поставь 0!
-      landscapeWorldWidth: 2450,
-      landscapeOffsetX: 145,
-      landscapeBottomY: 285,
+      summitCropBottom: 0.20,
+      landscapeWorldWidth: 2520,
+      landscapeOffsetX: 55,    // меньше = башня правее на плато
+      landscapeBottomY: 338,   // больше = башня выше относительно долины
       foregroundWorldWidth: 1360,
-      foregroundOffsetX: -240,
-      foregroundBottomY: 285
+      foregroundOffsetX: -255,
+      foregroundBottomY: 298
     };
 
     // --- Загрузка ассетов, автообрезка пустых полей и мягкая растушёвка краёв ---
@@ -420,8 +447,7 @@
       } catch (e) { return full; }
     }
 
-    // Создаём мягкую альфа-растушёвку краёв для landscape / foreground
-  function buildFeatheredSource(img, crop, feather) {
+    function buildFeatheredSource(img, crop, feather) {
       if (!feather) return null;
       try {
         const s = Math.min(1, 1800 / crop.w);
@@ -710,8 +736,10 @@
     function fitWholeTower(instant = false) {
       const tiers = getTotalTiers();
       const topY = getSummitTopY(tiers) - 42;
-      const botY = 265;
-      const zoom = clamp(Math.min((viewH * 0.88) / (botY - topY), (viewW * 0.92) / 1180), 0.3, 1.25);
+      const isPortrait = viewH > viewW;
+      const botY = isPortrait ? 205 : 265;
+      const targetW = isPortrait ? 760 : 1180;
+      const zoom = clamp(Math.min((viewH * (isPortrait ? 0.78 : 0.88)) / (botY - topY), (viewW * 0.94) / targetW), 0.32, 1.25);
       const goal = { x: 0, y: (topY + botY) / 2, zoom };
       if (instant) { Object.assign(cam, goal); targetCam = null; } else targetCam = goal;
     }
@@ -719,11 +747,11 @@
     function focusSummit() {
       const tiers = getTotalTiers();
       const b = getTierBounds(tiers);
-      targetCam = { x: 0, y: b.yTop + 20, zoom: clamp(Math.min(viewW / 680, 1.2), 0.65, 1.3) };
+      targetCam = { x: 0, y: b.yTop + 20, zoom: clamp(Math.min(viewW / 640, 1.2), 0.62, 1.3) };
     }
 
     function focusCourt() {
-      targetCam = { x: -160, y: 95, zoom: clamp(Math.min(viewW / 780, 1.25), 0.68, 1.3) };
+      targetCam = { x: -165, y: 105, zoom: clamp(Math.min(viewW / 740, 1.25), 0.64, 1.3) };
     }
 
     function updateMetrics() {
@@ -768,15 +796,13 @@
     }
 
     function drawLandscapeLayer(topY) {
-      // Процедурные облака рисуем ТОЛЬКО если нет масляного неба sky.webp!
       if (!hasArt("sky")) {
         for (const c of clouds) {
           drawCloud(((c.x + time * c.speed + 1150) % 2300) - 1150, topY * 0.72 + c.yOffset, c.scale, c.warm, 0.52);
         }
       }
 
-      // Тёплая земляная подложка под горизонтом, чтобы небо никогда не светило снизу
-      const earthG = ctx.createLinearGradient(0, ART_CONFIG.landscapeBottomY - 60, 0, 900);
+      const earthG = ctx.createLinearGradient(0, ART_CONFIG.landscapeBottomY - 60, 0, 920);
       earthG.addColorStop(0, "rgba(58, 43, 24, 0)");
       earthG.addColorStop(0.14, "rgba(44, 32, 18, 0.88)");
       earthG.addColorStop(1, "rgba(22, 16, 10, 1)");
@@ -800,14 +826,42 @@
 
     function drawTowerGroundShadow() {
       const b1 = getTierBounds(1);
+      const baseY = b1.yBot + b1.drawH * (ART_CONFIG.tierOverlapFrac * 0.4) - ART_CONFIG.foundationSink * 0.4;
       ctx.save();
-      const sg = ctx.createRadialGradient(0, 6, 30, 0, 6, b1.drawW * 0.56);
-      sg.addColorStop(0, "rgba(24, 14, 7, 0.65)");
-      sg.addColorStop(0.6, "rgba(32, 19, 9, 0.34)");
+      const sg = ctx.createRadialGradient(48, baseY, 34, 48, baseY, b1.drawW * 0.62);
+      sg.addColorStop(0, "rgba(24, 14, 7, 0.62)");
+      sg.addColorStop(0.55, "rgba(32, 19, 9, 0.3)");
       sg.addColorStop(1, "rgba(32, 19, 9, 0)");
       ctx.fillStyle = sg;
       ctx.beginPath();
-      ctx.ellipse(0, 6, b1.drawW * 0.56, 32, 0, 0, Math.PI * 2);
+      ctx.ellipse(48, baseY, b1.drawW * 0.62, 34, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Мягкая земляная насыпь плато, прячущая плоский нижний срез 1-го яруса
+    function drawTowerFoundationBerm() {
+      const sink = ART_CONFIG.foundationSink;
+      if (sink <= 0) return;
+      const b1 = getTierBounds(1);
+      const paintedBotY = b1.yBot + b1.drawH * (ART_CONFIG.tierOverlapFrac * 0.4);
+      const topEdge = paintedBotY - sink - 16;
+      const botEdge = paintedBotY + 32;
+
+      ctx.save();
+      const bg = ctx.createLinearGradient(0, topEdge, 0, botEdge);
+      bg.addColorStop(0.0,  "rgba(126, 94, 54, 0)");
+      bg.addColorStop(0.42, "rgba(116, 84, 46, 0.72)");
+      bg.addColorStop(0.68, "rgba(104, 74, 40, 0.94)");
+      bg.addColorStop(1.0,  "rgba(92, 65, 36, 0)");
+      ctx.fillStyle = bg;
+
+      ctx.beginPath();
+      ctx.moveTo(-b1.drawW * 0.58, botEdge);
+      ctx.quadraticCurveTo(-b1.drawW * 0.32, topEdge - 6, -b1.drawW * 0.06, topEdge + 4);
+      ctx.quadraticCurveTo(b1.drawW * 0.22, topEdge + 10, b1.drawW * 0.60, topEdge - 2);
+      ctx.lineTo(b1.drawW * 0.64, botEdge);
+      ctx.closePath();
       ctx.fill();
       ctx.restore();
     }
@@ -908,7 +962,6 @@
           drawMiniMotif(acx, y + h * 0.52, Math.min(w, h) * 0.25, meme.motif || "scroll", pal[2]);
         }
 
-        // Тень свода арки и боковых откосов
         const ao = ctx.createLinearGradient(0, y, 0, y + h * 0.34);
         ao.addColorStop(0, "rgba(14, 9, 6, 0.72)"); ao.addColorStop(1, "rgba(14, 9, 6, 0)");
         ctx.fillStyle = ao; ctx.fillRect(x, y, w, h * 0.34);
@@ -1024,6 +1077,7 @@
       drawLandscapeLayer(topY);
       drawTowerGroundShadow();
       for (let f = 1; f <= tiers; f++) drawTier(f, tiers);
+      drawTowerFoundationBerm();
       if (!hasArt("tier")) drawProceduralWorkers(tiers);
       drawSummitLayer(tiers);
       drawBirds(tiers);
@@ -1072,6 +1126,7 @@
         el.value = ART_CONFIG[prop]; lb.textContent = Number(ART_CONFIG[prop]).toFixed(d);
         el.addEventListener("input", () => { ART_CONFIG[prop] = parseFloat(el.value); lb.textContent = ART_CONFIG[prop].toFixed(d); });
       };
+      bindR("rSink", "vSink", "foundationSink", 0);
       bindR("rOverlap", "vOverlap", "tierOverlapFrac", 2);
       bindR("rAX", "vAX", "archOffsetX", 3);
       bindR("rAY", "vAY", "archOffsetY", 3);
@@ -1099,8 +1154,10 @@
     // --- ВЗАИМОДЕЙСТВИЕ ---
     function findArchAt(sx, sy) {
       const w = screenToWorld(sx, sy);
+      const pad = cam.zoom < 0.78 ? 8 / cam.zoom : 0; // удобнее попадать пальцем на телефоне
       for (let i = archHits.length - 1; i >= 0; i--) {
-        const a = archHits[i]; if (w.x >= a.x && w.x <= a.x + a.w && w.y >= a.y && w.y <= a.y + a.h) return a;
+        const a = archHits[i];
+        if (w.x >= a.x - pad && w.x <= a.x + a.w + pad && w.y >= a.y - pad && w.y <= a.y + a.h + pad) return a;
       }
       return null;
     }
@@ -1145,7 +1202,7 @@
     canvas.addEventListener("pointerup", (e) => {
       const wasSingle = pointers.size === 1; pointers.delete(e.pointerId); canvas.classList.remove("dragging");
       if (pointers.size < 2) lastPinchDist = null;
-      if (wasSingle && dragMoved < 6) {
+      if (wasSingle && dragMoved < 8) {
         const hit = findArchAt(e.clientX, e.clientY);
         if (hit) hit.isEmpty ? openAddModal() : openViewModal(hit.id);
       }

@@ -20,7 +20,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #2b241c;
+      background: #231911;
       font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
       color: var(--parchment);
       user-select: none;
@@ -42,7 +42,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 5;
-      background: radial-gradient(ellipse at 50% 48%, transparent 56%, rgba(16, 11, 7, 0.48) 100%);
+      background: radial-gradient(ellipse at 50% 48%, transparent 56%, rgba(16, 11, 7, 0.45) 100%);
     }
 
     .cartouche {
@@ -50,7 +50,7 @@
       top: 14px;
       left: 14px;
       z-index: 20;
-      max-width: min(74vw, 410px);
+      max-width: min(76vw, 455px);
       padding: 10px 15px;
       background: linear-gradient(180deg, rgba(44, 30, 20, 0.9), rgba(24, 16, 10, 0.94));
       border: 1.5px solid var(--brass);
@@ -59,8 +59,8 @@
       backdrop-filter: blur(6px);
     }
 
-    .cartouche-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .cartouche h1 { margin: 0; font-size: clamp(14px, 3vw, 18px); letter-spacing: 0.4px; color: var(--brass-light); }
+    .cartouche-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .cartouche h1 { margin: 0; font-size: clamp(14px, 2.8vw, 18px); letter-spacing: 0.3px; color: var(--brass-light); white-space: nowrap; }
 
     .conn-badge {
       font-size: 10px; padding: 2px 7px; border-radius: 999px;
@@ -220,6 +220,7 @@
     @media (max-width: 680px) {
       .zoom-box { bottom: 68px; right: 10px; }
       .cartouche { top: 10px; left: 10px; padding: 8px 11px; }
+      .cartouche h1 { white-space: normal; }
       .cartouche-top { flex-direction: column; align-items: flex-start; gap: 3px; }
       .studio-toggle { top: 10px; right: 10px; padding: 7px 9px; font-size: 11px; }
       .btn { padding: 7px 9px; font-size: 11.5px; }
@@ -254,18 +255,21 @@
     <label class="studio-check"><input type="checkbox" id="chkCutout" /><span>Арки с вырезом (PNG поверх мемов)</span></label>
     <label class="studio-check"><input type="checkbox" id="chkGuides" /><span>Показать рамки арок</span></label>
 
-    <div class="slider-row"><label><span>Стык ярусов (overlap)</span><span id="vOverlap">0.15</span></label><input type="range" id="rOverlap" min="0" max="0.38" step="0.01" /></div>
+    <div class="slider-row"><label><span>Стык ярусов (overlap)</span><span id="vOverlap">0.16</span></label><input type="range" id="rOverlap" min="0" max="0.38" step="0.01" /></div>
     <div class="slider-row"><label><span>Арки: сдвиг X</span><span id="vAX">0.000</span></label><input type="range" id="rAX" min="-0.08" max="0.08" step="0.002" /></div>
     <div class="slider-row"><label><span>Арки: сдвиг Y</span><span id="vAY">0.000</span></label><input type="range" id="rAY" min="-0.15" max="0.15" step="0.002" /></div>
     <div class="slider-row"><label><span>Арки: разброс</span><span id="vASpr">1.00</span></label><input type="range" id="rASpr" min="0.80" max="1.20" step="0.01" /></div>
     <div class="slider-row"><label><span>Арки: ширина ×</span><span id="vAW">1.00</span></label><input type="range" id="rAW" min="0.65" max="1.45" step="0.01" /></div>
     <div class="slider-row"><label><span>Арки: высота ×</span><span id="vAH">1.00</span></label><input type="range" id="rAH" min="0.65" max="1.45" step="0.01" /></div>
-    <div class="slider-row"><label><span>Верхушка: масштаб</span><span id="vSumS">1.08</span></label><input type="range" id="rSumS" min="0.80" max="1.40" step="0.01" /></div>
-    <div class="slider-row"><label><span>Верхушка: сдвиг Y</span><span id="vSumY">44</span></label><input type="range" id="rSumY" min="-60" max="160" step="2" /></div>
-    <div class="slider-row"><label><span>Ландшафт: сдвиг X</span><span id="vLandX">140</span></label><input type="range" id="rLandX" min="-350" max="350" step="5" /></div>
-    <div class="slider-row"><label><span>Ландшафт: сдвиг Y</span><span id="vLandY">245</span></label><input type="range" id="rLandY" min="-60" max="460" step="5" /></div>
-    <div class="slider-row"><label><span>Нимрод: ширина</span><span id="vFgW">1080</span></label><input type="range" id="rFgW" min="700" max="1800" step="10" /></div>
-    <div class="slider-row"><label><span>Нимрод: сдвиг Y</span><span id="vFgY">240</span></label><input type="range" id="rFgY" min="40" max="460" step="5" /></div>
+    <div class="slider-row"><label><span>Верхушка: масштаб</span><span id="vSumS">1.00</span></label><input type="range" id="rSumS" min="0.75" max="1.35" step="0.01" /></div>
+    <div class="slider-row"><label><span>Верхушка: сдвиг Y</span><span id="vSumY">28</span></label><input type="range" id="rSumY" min="-60" max="160" step="2" /></div>
+    <div class="slider-row"><label><span>Верхушка: подрез низа</span><span id="vSumCrop">0.20</span></label><input type="range" id="rSumCrop" min="0" max="0.35" step="0.01" /></div>
+    <div class="slider-row"><label><span>Ландшафт: ширина</span><span id="vLandW">2450</span></label><input type="range" id="rLandW" min="1600" max="3600" step="25" /></div>
+    <div class="slider-row"><label><span>Ландшафт: сдвиг X</span><span id="vLandX">145</span></label><input type="range" id="rLandX" min="-350" max="350" step="5" /></div>
+    <div class="slider-row"><label><span>Ландшафт: сдвиг Y</span><span id="vLandY">285</span></label><input type="range" id="rLandY" min="0" max="520" step="5" /></div>
+    <div class="slider-row"><label><span>Нимрод: ширина</span><span id="vFgW">1360</span></label><input type="range" id="rFgW" min="800" max="2200" step="10" /></div>
+    <div class="slider-row"><label><span>Нимрод: сдвиг X</span><span id="vFgX">-240</span></label><input type="range" id="rFgX" min="-520" max="220" step="5" /></div>
+    <div class="slider-row"><label><span>Нимрод: сдвиг Y</span><span id="vFgY">285</span></label><input type="range" id="rFgY" min="60" max="520" step="5" /></div>
 
     <button class="btn btn-primary" id="btnCopyConfig" style="width:100%;margin-top:8px;">Скопировать ART_CONFIG</button>
   </aside>
@@ -323,7 +327,7 @@
 
   <script>
     // =========================================================================
-    // 1. SUPABASE (твои рабочие настройки с сайта уже вставлены)
+    // 1. SUPABASE
     // =========================================================================
     const SUPABASE_CONFIG = {
       url: "https://dpmtipxmxwwphniqcwlh.supabase.co",
@@ -334,50 +338,50 @@
     };
 
     // =========================================================================
-    // 2. МАНИФЕСТ 5 МАСЛЯНЫХ СЛОЁВ (если .png — замени расширение ниже)
+    // 2. МАНИФЕСТ 5 МАСЛЯНЫХ СЛОЁВ
     // =========================================================================
     const ART_ASSETS = {
-      sky:        { label: "1. Небо (sky.webp)",         src: "./assets/sky.webp",        cutout: false },
-      landscape:  { label: "2. Гавань/долина",           src: "./assets/landscape.webp",  cutout: true },
-      tier:       { label: "3. Ярус с 5 арками",         src: "./assets/tier.webp",       cutout: true },
-      summit:     { label: "4. Верхушка с кранами",      src: "./assets/summit.webp",     cutout: true },
-      foreground: { label: "5. Нимрод и дуб",            src: "./assets/foreground.webp", cutout: true }
+      sky:        { label: "1. Небо (sky.webp)",         src: "./assets/sky.webp",        cutout: false, feather: null },
+      landscape:  { label: "2. Гавань/долина",           src: "./assets/landscape.webp",  cutout: true,  feather: { left: 0.08, right: 0.08, bottom: 0.09 } },
+      tier:       { label: "3. Ярус с 5 арками",         src: "./assets/tier.webp",       cutout: true,  feather: null },
+      summit:     { label: "4. Верхушка с кранами",      src: "./assets/summit.webp",     cutout: true,  feather: null },
+      foreground: { label: "5. Нимрод и дуб",            src: "./assets/foreground.webp", cutout: true,  feather: { left: 0.14, right: 0.02, bottom: 0.10 } }
     };
 
-    // Точная раскладка 5 арок внутри твоего обрезанного tier.webp
-    // (координаты 0..1 относительно самой нарисованной стены без пустых полей)
+    // Уточнённая посадка 5 арок внутри tier.webp (ровно над 5 маленькими бойницами!)
     const TIER_ARCH_SLOTS = [
-      { cx: 0.126, top: 0.295, w: 0.056, h: 0.32 },
-      { cx: 0.279, top: 0.285, w: 0.072, h: 0.33 },
-      { cx: 0.489, top: 0.285, w: 0.088, h: 0.33 },
-      { cx: 0.697, top: 0.285, w: 0.072, h: 0.33 },
-      { cx: 0.839, top: 0.295, w: 0.056, h: 0.31 }
+      { cx: 0.132, top: 0.220, w: 0.056, h: 0.258 },
+      { cx: 0.284, top: 0.215, w: 0.072, h: 0.268 },
+      { cx: 0.486, top: 0.215, w: 0.088, h: 0.268 },
+      { cx: 0.674, top: 0.215, w: 0.070, h: 0.264 },
+      { cx: 0.804, top: 0.224, w: 0.052, h: 0.250 }
     ];
 
     const ART_CONFIG = {
       tierMaskCutout: false,
       showGuides: false,
       tierScaleX: 1.0,
-      tierOverlapFrac: 0.15,
+      tierOverlapFrac: 0.16,
       archOffsetX: 0.0,
       archOffsetY: 0.0,
       archSpreadMul: 1.0,
       archScaleW: 1.0,
       archScaleH: 1.0,
-      summitScaleX: 1.08,
-      summitOffsetY: 44,
-      landscapeWorldWidth: 2050,
-      landscapeOffsetX: 140,
-      landscapeBottomY: 245,
-      foregroundWorldWidth: 1080,
-      foregroundOffsetX: -120,
-      foregroundBottomY: 240
+      summitScaleX: 1.0,
+      summitOffsetY: 28,
+      summitCropBottom: 0.20, // временно срезает наклонный серый низ; после перегенерации поставь 0!
+      landscapeWorldWidth: 2450,
+      landscapeOffsetX: 145,
+      landscapeBottomY: 285,
+      foregroundWorldWidth: 1360,
+      foregroundOffsetX: -240,
+      foregroundBottomY: 285
     };
 
-    // --- Загрузка ассетов + автообрезка прозрачных полей ---
+    // --- Загрузка ассетов, автообрезка пустых полей и мягкая растушёвка краёв ---
     const assetStore = {};
     for (const key of Object.keys(ART_ASSETS)) {
-      assetStore[key] = { img: null, ready: false, crop: null, hasWhiteBg: false, previewName: null };
+      assetStore[key] = { img: null, source: null, ready: false, crop: null, hasWhiteBg: false, previewName: null };
       loadAssetUrl(key, ART_ASSETS[key].src, null);
     }
 
@@ -394,37 +398,66 @@
         tctx.drawImage(img, 0, 0, cw, ch);
         const data = tctx.getImageData(0, 0, cw, ch).data;
 
-        // Проверяем, не остался ли в углу непрозрачный белый фон
-        const r0 = data[0], g0 = data[1], b0 = data[2], a0 = data[3];
-        if (a0 > 240 && r0 > 235 && g0 > 235 && b0 > 235) {
-          full.hasWhiteBg = true;
-          return full;
+        if (data[3] > 240 && data[0] > 235 && data[1] > 235 && data[2] > 235) {
+          full.hasWhiteBg = true; return full;
         }
 
         let minX = cw, minY = ch, maxX = -1, maxY = -1;
         for (let y = 0; y < ch; y++) {
           for (let x = 0; x < cw; x++) {
-            const a = data[(y * cw + x) * 4 + 3];
-            if (a > 24) {
-              if (x < minX) minX = x;
-              if (x > maxX) maxX = x;
-              if (y < minY) minY = y;
-              if (y > maxY) maxY = y;
+            if (data[(y * cw + x) * 4 + 3] > 24) {
+              if (x < minX) minX = x; if (x > maxX) maxX = x;
+              if (y < minY) minY = y; if (y > maxY) maxY = y;
             }
           }
         }
         if (maxX <= minX || maxY <= minY) return full;
-
         return {
-          x: Math.floor(minX / s),
-          y: Math.floor(minY / s),
-          w: Math.ceil((maxX - minX + 1) / s),
-          h: Math.ceil((maxY - minY + 1) / s),
+          x: Math.floor(minX / s), y: Math.floor(minY / s),
+          w: Math.ceil((maxX - minX + 1) / s), h: Math.ceil((maxY - minY + 1) / s),
           hasWhiteBg: false
         };
-      } catch (e) {
-        return full;
-      }
+      } catch (e) { return full; }
+    }
+
+    // Создаём мягкую альфа-растушёвку краёв для landscape / foreground
+    function buildFeatheredSource(img, crop, feather) {
+      if (!feather) return null;
+      try {
+        const s = Math.min(1, 1800 / crop.w);
+        const w = Math.max(1, Math.round(crop.w * s));
+        const h = Math.max(1, Math.round(crop.h * s));
+        const oc = document.createElement("canvas");
+        oc.width = w; oc.height = h;
+        const octx = oc.getContext("2d");
+        octx.drawImage(img, crop.x, crop.y, crop.w, crop.h, 0, 0, w, h);
+
+        octx.globalCompositeOperation = "destination-in";
+
+        if (feather.left > 0) {
+          const fw = w * feather.left;
+          const g = octx.createLinearGradient(0, 0, fw, 0);
+          g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,1)");
+          octx.fillStyle = g; octx.fillRect(0, 0, fw, h);
+          octx.fillStyle = "#000"; octx.fillRect(fw, 0, w - fw, h);
+        }
+        if (feather.right > 0) {
+          const fw = w * feather.right;
+          const g = octx.createLinearGradient(w - fw, 0, w, 0);
+          g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
+          octx.fillStyle = g; octx.fillRect(w - fw, 0, fw, h);
+          octx.fillStyle = "#000"; octx.fillRect(0, 0, w - fw, h);
+        }
+        if (feather.bottom > 0) {
+          const fh = h * feather.bottom;
+          const g = octx.createLinearGradient(0, h - fh, 0, h);
+          g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
+          octx.fillStyle = g; octx.fillRect(0, h - fh, w, fh);
+          octx.fillStyle = "#000"; octx.fillRect(0, 0, w, h - fh);
+        }
+
+        return oc;
+      } catch (e) { return null; }
     }
 
     function loadAssetUrl(key, url, previewName) {
@@ -436,10 +469,13 @@
         slot.img = img;
         slot.crop = { x: res.x, y: res.y, w: res.w, h: res.h };
         slot.hasWhiteBg = res.hasWhiteBg;
+        slot.source = (!res.hasWhiteBg && ART_ASSETS[key].feather)
+          ? buildFeatheredSource(img, slot.crop, ART_ASSETS[key].feather)
+          : null;
         slot.ready = true;
         renderLayerList();
         if (key === "tier" || key === "summit") fitWholeTower(false);
-        if (res.hasWhiteBg) showToast(`⚠️ У ${key} белый фон — лучше сохранить PNG/WebP с прозрачностью!`);
+        if (res.hasWhiteBg) showToast(`⚠️ У ${key} белый фон — нужен прозрачный PNG/WebP!`);
       };
       img.onerror = () => { slot.ready = false; renderLayerList(); };
       img.src = url;
@@ -449,9 +485,15 @@
       return !!(assetStore[key] && assetStore[key].ready && assetStore[key].img);
     }
 
-    function drawTrimmed(slot, dx, dy, dw, dh) {
+    function drawTrimmed(slot, dx, dy, dw, dh, cropBottomFrac = 0) {
+      if (slot.source) {
+        const sh = slot.source.height * (1 - cropBottomFrac);
+        ctx.drawImage(slot.source, 0, 0, slot.source.width, sh, dx, dy, dw, dh);
+        return;
+      }
       const c = slot.crop;
-      ctx.drawImage(slot.img, c.x, c.y, c.w, c.h, dx, dy, dw, dh);
+      const ch = c.h * (1 - cropBottomFrac);
+      ctx.drawImage(slot.img, c.x, c.y, c.w, ch, dx, dy, dw, dh);
     }
 
     // --- Supabase ---
@@ -513,9 +555,9 @@
       angle: i * 0.48, radiusX: 170 + (i % 5) * 60, radiusY: 22 + (i % 3) * 14,
       speed: 0.2 + (i % 5) * 0.055, tierOffset: -28 + (i % 4) * 58, flap: i * 1.3
     }));
-    const clouds = Array.from({ length: 18 }, (_, i) => ({
-      x: -1050 + (i * 130) % 2100, yOffset: -60 - (i % 6) * 80,
-      scale: 0.72 + (i % 4) * 0.36, speed: 2.5 + (i % 5) * 1.4, warm: i % 2 === 0, front: i > 14
+    const clouds = Array.from({ length: 16 }, (_, i) => ({
+      x: -1050 + (i * 140) % 2100, yOffset: -60 - (i % 6) * 80,
+      scale: 0.72 + (i % 4) * 0.36, speed: 2.5 + (i % 5) * 1.4, warm: i % 2 === 0
     }));
     const workers = Array.from({ length: 18 }, (_, i) => ({
       floor: (i % 3) + 1, progress: (i * 0.19) % 1, dir: i % 2 === 0 ? 1 : -1,
@@ -588,10 +630,9 @@
       let o = ""; for (const [v, k] of map) while (n >= v) { o += k; n -= v; } return o || String(n);
     }
 
-    function tierWidth(f) { return 375 + 245 * Math.exp(-(f - 1) * 0.24); }
+    function tierWidth(f) { return 395 + 225 * Math.exp(-(f - 1) * 0.22); }
     function getTotalTiers() { return Math.max(1, Math.ceil(memes.length / PER_TIER)); }
 
-    // Реальная высота каждого яруса (сохраняет родные пропорции tier.webp!)
     function getTierStep(f) {
       if (hasArt("tier")) {
         const c = assetStore.tier.crop;
@@ -614,12 +655,12 @@
       if (hasArt("summit")) {
         const c = assetStore.summit.crop;
         const sumW = topB.drawW * ART_CONFIG.summitScaleX;
-        return topB.yTop + ART_CONFIG.summitOffsetY - sumW * (c.h / c.w);
+        const effH = c.h * (1 - ART_CONFIG.summitCropBottom);
+        return topB.yTop + ART_CONFIG.summitOffsetY - sumW * (effH / c.w);
       }
       return topB.yTop - 105;
     }
 
-    // Единая геометрия арки (для tier.webp — точно по 5 нарисованным сводам!)
     function computeArchRect(f, i) {
       const b = getTierBounds(f);
       if (hasArt("tier")) {
@@ -671,9 +712,9 @@
 
     function fitWholeTower(instant = false) {
       const tiers = getTotalTiers();
-      const topY = getSummitTopY(tiers) - 45;
-      const botY = 230;
-      const zoom = clamp(Math.min((viewH * 0.88) / (botY - topY), (viewW * 0.92) / 1080), 0.3, 1.25);
+      const topY = getSummitTopY(tiers) - 42;
+      const botY = 265;
+      const zoom = clamp(Math.min((viewH * 0.88) / (botY - topY), (viewW * 0.92) / 1180), 0.3, 1.25);
       const goal = { x: 0, y: (topY + botY) / 2, zoom };
       if (instant) { Object.assign(cam, goal); targetCam = null; } else targetCam = goal;
     }
@@ -685,7 +726,7 @@
     }
 
     function focusCourt() {
-      targetCam = { x: -120, y: 70, zoom: clamp(Math.min(viewW / 760, 1.25), 0.68, 1.3) };
+      targetCam = { x: -160, y: 95, zoom: clamp(Math.min(viewW / 780, 1.25), 0.68, 1.3) };
     }
 
     function updateMetrics() {
@@ -708,7 +749,7 @@
     function drawSkyScreenSpace() {
       if (hasArt("sky")) {
         const img = assetStore.sky.img;
-        const scale = Math.max((viewW * 1.14) / img.width, (viewH * 1.14) / img.height);
+        const scale = Math.max((viewW * 1.2) / img.width, (viewH * 1.2) / img.height);
         const dw = img.width * scale, dh = img.height * scale;
         const ox = clamp(-cam.x * 0.035, -(dw - viewW) * 0.45, (dw - viewW) * 0.45);
         const oy = clamp((-cam.y - 200) * 0.02, -(dh - viewH) * 0.45, (dh - viewH) * 0.45);
@@ -730,10 +771,20 @@
     }
 
     function drawLandscapeLayer(topY) {
-      for (const c of clouds) {
-        if (c.front) continue;
-        drawCloud(((c.x + time * c.speed + 1150) % 2300) - 1150, topY * 0.72 + c.yOffset, c.scale, c.warm, hasArt("sky") ? 0.14 : 0.55);
+      // Процедурные облака рисуем ТОЛЬКО если нет масляного неба sky.webp!
+      if (!hasArt("sky")) {
+        for (const c of clouds) {
+          drawCloud(((c.x + time * c.speed + 1150) % 2300) - 1150, topY * 0.72 + c.yOffset, c.scale, c.warm, 0.52);
+        }
       }
+
+      // Тёплая земляная подложка под горизонтом, чтобы небо никогда не светило снизу
+      const earthG = ctx.createLinearGradient(0, ART_CONFIG.landscapeBottomY - 60, 0, 900);
+      earthG.addColorStop(0, "rgba(58, 43, 24, 0)");
+      earthG.addColorStop(0.14, "rgba(44, 32, 18, 0.88)");
+      earthG.addColorStop(1, "rgba(22, 16, 10, 1)");
+      ctx.fillStyle = earthG;
+      ctx.fillRect(-3500, ART_CONFIG.landscapeBottomY - 60, 7000, 1200);
 
       if (hasArt("landscape")) {
         const slot = assetStore.landscape;
@@ -743,12 +794,25 @@
         return;
       }
 
-      // Процедурный фолбэк (пока landscape.webp не загружен)
       ctx.fillStyle = "#798683";
       ctx.beginPath(); ctx.moveTo(-1900, 120); ctx.quadraticCurveTo(-840, -64, -270, 16); ctx.lineTo(270, 24);
       ctx.quadraticCurveTo(860, -48, 1900, 58); ctx.lineTo(1900, 440); ctx.lineTo(-1900, 440); ctx.closePath(); ctx.fill();
       ctx.fillStyle = "#7f8f87"; ctx.fillRect(140, 24, 1760, 220);
       ctx.fillStyle = "#565130"; ctx.fillRect(-1900, 24, 2140, 420);
+    }
+
+    function drawTowerGroundShadow() {
+      const b1 = getTierBounds(1);
+      ctx.save();
+      const sg = ctx.createRadialGradient(0, 6, 30, 0, 6, b1.drawW * 0.56);
+      sg.addColorStop(0, "rgba(24, 14, 7, 0.65)");
+      sg.addColorStop(0.6, "rgba(32, 19, 9, 0.34)");
+      sg.addColorStop(1, "rgba(32, 19, 9, 0)");
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.ellipse(0, 6, b1.drawW * 0.56, 32, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
     }
 
     function drawProceduralTierBody(f, totalTiers) {
@@ -814,7 +878,6 @@
       ctx.save();
       const rad = w / 2, acx = x + rad, acy = y + rad;
 
-      // Процедурные каменные клинья рисуем ТОЛЬКО если нет готового tier.webp
       if (!overArt) {
         for (let k = 0; k < 9; k++) {
           const a0 = Math.PI + (k / 9) * Math.PI, a1 = Math.PI + ((k + 1) / 9) * Math.PI;
@@ -832,38 +895,32 @@
         ctx.fillStyle = isHovered ? "rgba(235, 198, 118, 0.34)" : "rgba(20, 13, 9, 0.56)";
         ctx.fill(); ctx.setLineDash([4, 3]); ctx.strokeStyle = "#f0c874"; ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]);
         ctx.fillStyle = "#f5d78f"; ctx.font = "bold 20px Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText("+", acx, y + h * 0.56);
+        ctx.fillText("+", acx, y + h * 0.58);
       } else {
         ctx.save(); ctx.clip();
         const loadedImg = meme.image_url ? getImage(meme.image_url) : null;
         if (loadedImg && loadedImg._ready && !loadedImg._error) {
           const sc = Math.max(w / loadedImg.width, h / loadedImg.height);
           ctx.drawImage(loadedImg, x + (w - loadedImg.width * sc) / 2, y + (h - loadedImg.height * sc) / 2, loadedImg.width * sc, loadedImg.height * sc);
-          ctx.fillStyle = "rgba(68, 42, 20, 0.09)"; ctx.fillRect(x, y, w, h);
+          ctx.fillStyle = "rgba(68, 42, 20, 0.08)"; ctx.fillRect(x, y, w, h);
         } else {
           const pal = MOTIF_PALETTES[meme.motif || "scroll"] || MOTIF_PALETTES.scroll;
           const tg = ctx.createLinearGradient(x, y, x, y + h);
           tg.addColorStop(0, pal[0]); tg.addColorStop(1, pal[1]);
           ctx.fillStyle = tg; ctx.fillRect(x, y, w, h);
-          drawMiniMotif(acx, y + h * 0.42, Math.min(w, h) * 0.25, meme.motif || "scroll", pal[2]);
-          if (cam.zoom > 0.72 && meme.caption) {
-            ctx.fillStyle = `rgba(248,232,198,${clamp((cam.zoom - 0.72) / 0.5, 0, 1)})`;
-            ctx.font = "bold 6.8px Georgia, serif"; ctx.textAlign = "center";
-            ctx.fillText(meme.caption.slice(0, 15) + (meme.caption.length > 15 ? "…" : ""), acx, y + h - 8);
-          }
+          drawMiniMotif(acx, y + h * 0.52, Math.min(w, h) * 0.25, meme.motif || "scroll", pal[2]);
         }
-        // Глубокая тень под сводом арки — чтобы мем выглядел встроенным внутрь камня!
+
+        // Тень свода арки и боковых откосов
         const ao = ctx.createLinearGradient(0, y, 0, y + h * 0.34);
         ao.addColorStop(0, "rgba(14, 9, 6, 0.72)"); ao.addColorStop(1, "rgba(14, 9, 6, 0)");
         ctx.fillStyle = ao; ctx.fillRect(x, y, w, h * 0.34);
         const sideS = ctx.createLinearGradient(x, 0, x + w, 0);
-        sideS.addColorStop(0, "rgba(14,9,6,0.38)"); sideS.addColorStop(0.18, "rgba(0,0,0,0)"); sideS.addColorStop(0.82, "rgba(0,0,0,0)"); sideS.addColorStop(1, "rgba(14,9,6,0.45)");
+        sideS.addColorStop(0, "rgba(14,9,6,0.38)"); sideS.addColorStop(0.2, "rgba(0,0,0,0)"); sideS.addColorStop(0.8, "rgba(0,0,0,0)"); sideS.addColorStop(1, "rgba(14,9,6,0.45)");
         ctx.fillStyle = sideS; ctx.fillRect(x, y, w, h);
         ctx.restore();
 
-        if (isHovered) {
-          ctx.strokeStyle = "#f7da92"; ctx.lineWidth = 2; ctx.stroke();
-        }
+        if (isHovered) { ctx.strokeStyle = "#f7da92"; ctx.lineWidth = 2; ctx.stroke(); }
       }
       ctx.restore();
     }
@@ -888,8 +945,9 @@
       if (hasArt("summit")) {
         const slot = assetStore.summit;
         const dw = topB.drawW * ART_CONFIG.summitScaleX;
-        const dh = dw * (slot.crop.h / slot.crop.w);
-        drawTrimmed(slot, -dw / 2, topB.yTop + ART_CONFIG.summitOffsetY - dh, dw, dh);
+        const effH = slot.crop.h * (1 - ART_CONFIG.summitCropBottom);
+        const dh = dw * (effH / slot.crop.w);
+        drawTrimmed(slot, -dw / 2, topB.yTop + ART_CONFIG.summitOffsetY - dh, dw, dh, ART_CONFIG.summitCropBottom);
         return;
       }
       ctx.save(); ctx.translate(topB.drawW * 0.2, topB.yTop + 2);
@@ -967,18 +1025,14 @@
       ctx.translate(-cam.x, -cam.y);
 
       drawLandscapeLayer(topY);
+      drawTowerGroundShadow();
       for (let f = 1; f <= tiers; f++) drawTier(f, tiers);
       if (!hasArt("tier")) drawProceduralWorkers(tiers);
       drawSummitLayer(tiers);
       drawBirds(tiers);
-
-      for (const c of clouds) {
-        if (!c.front) continue;
-        drawCloud(((c.x + time * c.speed * 1.4 + 1050) % 2100) - 1050, topY + 60 + c.yOffset * 0.25, c.scale * 0.78, true, 0.14);
-      }
-
       drawDustPuffs();
       drawForegroundLayer();
+
       ctx.restore();
 
       if (linenCanvas && !hasArt("sky")) {
@@ -1029,9 +1083,12 @@
       bindR("rAH", "vAH", "archScaleH", 2);
       bindR("rSumS", "vSumS", "summitScaleX", 2);
       bindR("rSumY", "vSumY", "summitOffsetY", 0);
+      bindR("rSumCrop", "vSumCrop", "summitCropBottom", 2);
+      bindR("rLandW", "vLandW", "landscapeWorldWidth", 0);
       bindR("rLandX", "vLandX", "landscapeOffsetX", 0);
       bindR("rLandY", "vLandY", "landscapeBottomY", 0);
       bindR("rFgW", "vFgW", "foregroundWorldWidth", 0);
+      bindR("rFgX", "vFgX", "foregroundOffsetX", 0);
       bindR("rFgY", "vFgY", "foregroundBottomY", 0);
 
       document.getElementById("btnCopyConfig").addEventListener("click", async () => {
